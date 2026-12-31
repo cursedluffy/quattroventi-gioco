@@ -6,7 +6,7 @@
    quindi se l'app si chiude a meta' scrittura l'altra copia resta valida. */
 Q.Save = (() => {
   const V1 = 'quattroventi.v1', SLOT = ['quattroventi.v2.a', 'quattroventi.v2.b'];
-  const S = { GUIDE: 3, ok: true, PISTE: 8 }; /* PISTE: versione dei tracciati */
+  const S = { GUIDE: 3, ok: true, PISTE: 9 }; /* PISTE: versione dei tracciati */
   let seq = 0, cur = -1, last = '';
 
   const obj = v => v && typeof v === 'object' && !Array.isArray(v) ? v : {};
@@ -54,7 +54,7 @@ Q.Save = (() => {
     for (const k of ['parts', 'best', 'ghost', 'stars', 'crowns']) D[k] = Object.assign({}, obj(D[k]));
     for (const k of ['stars', 'crowns']) for (const id of Object.keys(D[k])) D[k][id] = int(D[k][id], 0, 3);
     /* tracciati ridisegnati: tempi e fantasmi vecchi non sono confrontabili. Si conservano a parte; stelle e corone restano */
-    if (d.piste === 7) { D.best = Object.assign({}, D.best); D.ghost = Object.assign({}, D.ghost); delete D.best.tramontana; delete D.ghost.tramontana; D.piste = S.PISTE; } /* dalla 7 alla 8 cambia solo il Gasdotto */
+    if (d.piste === 7 || d.piste === 8) { D.best = Object.assign({}, D.best); D.ghost = Object.assign({}, D.ghost); delete D.best.tramontana; delete D.ghost.tramontana; D.piste = S.PISTE; } /* dalla 7 alla 9 cambia solo il Gasdotto */
     else if (d.piste !== S.PISTE) { if (Object.keys(D.best).length) D.vecchi = { piste: d.piste || 1, best: D.best }; D.best = {}; D.ghost = {}; D.piste = S.PISTE; }
     D.set.cars = [4, 6, 8].includes(+D.set.cars) ? +D.set.cars : 6;
     D.daily = Object.assign(f.daily, obj(D.daily));

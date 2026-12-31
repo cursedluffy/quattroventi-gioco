@@ -343,10 +343,10 @@ Q.Race = (() => {
 
     /* quota dell'auto sopra il suolo: sale con la rampa, stacca dal bordo, ricade per gravita' */
     height(c, l, dt) {
-      const T = this.T, y = this.ground(c.x, c.z, l), pit = T.pit ? T.pit(c.x, c.z) : false, g = pit ? -T.varco.dep : T.ramp ? T.ramp(l.s, l.off) : 0, v = Math.max(0, c.speed);
+      const T = this.T, y = this.ground(c.x, c.z, l), pit = T.pit ? T.pit(c.x, c.z) : null, g = pit ? -pit.dep : T.ramp ? T.ramp(l.s, l.off) : 0, v = Math.max(0, c.speed);
       if (c.fly) {
         c.flyT += dt; c.vy -= this.tp.grav * dt; c.air += c.vy * dt;
-        if (c.air <= g && (pit || c.air < -1.2)) { c.air = Math.max(c.air, -(T.varco ? T.varco.dep : 2)); c.wet = true; } /* salto corto: in acqua */
+        if (c.air <= g && (pit || c.air < -1.2)) { c.air = Math.max(c.air, -(pit || this.varco(c) || { dep: 2 }).dep); c.wet = true; } /* salto corto: in acqua */
         else if (c.air <= g) {
           c.air = g; c.fly = false; c.skOn = false;
           if (this.near(c, 70)) this.burst(c.x, y - .4, c.z, 7, this.dust, 4, .22);
@@ -385,7 +385,7 @@ Q.Race = (() => {
 
     /* rientro in pista: vicino a dove si era, gia' in movimento; la camera ci arriva scivolando */
     respawn(c) {
-      const V = this.T.varco; if (V && this.ds(c.s, V.s0) > -3 && this.ds(c.s, V.s1) < 3) this.over(c); /* mai rimettere un'auto sul bordo o sul vuoto */
+      const V = this.varco(c); if (V && this.ds(c.s, V.s0) > -3 && this.ds(c.s, V.s1) < 3) this.over(c); /* mai rimettere un'auto sul bordo o sul vuoto */
       const T = this.T, a = T.at(c.s), o = clamp(c.off, -T.W, T.W) * .5, v = clamp(c.speed * .6, 10, 18), x = a.x - a.tz * o, z = a.z + a.tx * o;
       if (c.isPlayer) { this.cam.lx += c.x - x; this.cam.lz += c.z - z; }
       c.x = c.px = x; c.z = c.pz = z; c.h = c.ph = a.th; c.vx = a.tx * v; c.vz = a.tz * v; c.speed = v; c.th = a.th;
@@ -394,11 +394,13 @@ Q.Race = (() => {
       this.burst(x, c.y, z, 10, this.smoke, 5, .3);
     }
 
+    /* il vuoto piu' vicino lungo il giro */
+    varco(c) { let b = null, m = 1e9; for (const v of this.T.varchi || []) { const d = Math.abs(this.ds(c.s, (v.s0 + v.s1) / 2)); if (d < m) { m = d; b = v; } } return b; }
     /* porta il segnaposto dell'auto subito oltre il vuoto */
-    over(c) { const T = this.T, s = T.varco.s1 + 7; c.prog += this.ds(s, c.s); c.s = s; c.i = Math.floor(s / T.ds) % T.N; }
+    over(c) { const T = this.T, s = this.varco(c).s1 + 7; c.prog += this.ds(s, c.s); c.s = s; c.i = Math.floor(s / T.ds) % T.N; }
     /* caduta in acqua: spruzzo e si riparte dall'altra sponda, perdendo circa un secondo */
     splash(c) {
-      const T = this.T, x = c.x, z = c.z, y = c.y, w = Q.mix(T.varco.col, [1, 1, 1], .55);
+      const T = this.T, x = c.x, z = c.z, y = c.y, w = Q.mix(this.varco(c).col, [1, 1, 1], .55);
       c.wet = false; c.tuffi = (c.tuffi || 0) + 1;
       if (!this.silent && this.near(c, 90)) for (let i = 0; i < 34; i++) { const a = Math.random() * TAU, k = 2 + Math.random() * 6; this.emit(x + Math.sin(a), y + .4, z + Math.cos(a), Math.sin(a) * k + c.vx * .12, 5 + Math.random() * 8, Math.cos(a) * k + c.vz * .12, .7 + Math.random() * .5, .3 + Math.random() * .3, w, 0, 17); }
       this.sound('splash', c); if (c.isPlayer) { this.shake = Math.max(this.shake, .4); this.events.push({ t: 'splash' }); }

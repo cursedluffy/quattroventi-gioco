@@ -15,12 +15,12 @@
     { id: 'scirocco', name: 'Deserto Rosso', laps: 3, cars: 6, thumb: [H(0x8fc4dd), H(0xe0a267), H(0xb5532f)],
       desc: 'La più veloce: curvoni tra mesas e motel, e la strada che decolla sopra l\'oasi.' },
     { id: 'tramontana', name: 'Gasdotto', laps: 4, cars: 6, thumb: [H(0xa9cfe0), H(0xe8c79a), H(0x7d9cc6)],
-      desc: 'Condotte che scavalcano la strada, serbatoi e gru: si salta lo scavo su una rampa di tubi.' },
+      desc: 'Condotte che scavalcano la strada, serbatoi e gru: due salti, uno lanciati dagli assi di legno.' },
     { id: 'libeccio', name: 'Fattoria', laps: 5, cars: 8, thumb: [H(0x93c6e0), H(0xe2bf5a), H(0xb23a2e)],
       desc: 'Strada bianca tra grano e stalle: tronchi e fieno per saltare il laghetto.' }
   ];
 
-  /* punti di controllo [x, z]; il traguardo e' sul primo punto */
+  /* punti di controllo [x, z]; il traguardo e' sul primo punto. rmin = raggio minimo al posto di R_MIN */
   const DEF = {
     maestrale: {
       seed: 11, sc: .96, W: 7.8, LIM: 16.8,
@@ -37,10 +37,11 @@
       flat: H(0xd9a06c), flat2: H(0xe6b684), steep: H(0xb9623a)
     },
     tramontana: {
-      seed: 41, sc: .86, W: 7.8, LIM: 17.2, vasca: [-70, 80],
-      ponti: [[.075, .2, .9, 0, 44, 60], [.31, -.25, .9, 0, 40, 60], [.505, .15, .9, 0, 90, 40], [.522, .15, .7, 1, 90, 40], [.655, -.2, .9, 0, 60, 40]],
-      bordo: [[.12, .2, 1, .7, 4.6, 0], [.36, .44, -1, .7, 4.6, 0], [.56, .62, -1, .6, 4.6, 1], [.9, .98, 1, .7, 4.6, 0]], /* condotte che scavalcano: [punto del giro, obliquita', raggio, ocra, lunghezza a terra dai due lati]; lungo la strada: [da, a, lato, raggio, distanza, ocra] */
-      pts: [[0, 0], [0, 84], [-34, 140], [-100, 150], [-142, 205], [-205, 226], [-262, 184], [-256, 114], [-204, 70], [-206, 8], [-266, -42], [-266, -106], [-218, -148], [-152, -142], [-88, -134], [-28, -122], [0, -68]],
+      seed: 41, sc: .325, rmin: 30, W: 7.8, LIM: 17.2, vasca: [-70, 80],
+      ponti: [[.325, -.2, .9, 0, 44, 60], [.452, .15, .9, 0, 90, 40], [.469, .15, .7, 1, 90, 40], [.625, -.25, .9, 0, 40, 60], [.775, .2, .9, 0, 60, 40]],
+      bordo: [[.11, .14, 1, .7, 4.6, 0], [.36, .42, 1, .7, 4.6, 0], [.53, .6, 1, .6, 4.6, 1], [.66, .72, -1, .6, 4.6, 1], [.9, .97, 1, .7, 4.6, 0]], /* condotte che scavalcano: [punto del giro, obliquita', raggio, ocra, lunghezza a terra dai due lati]; lungo la strada: [da, a, lato, raggio, distanza, ocra] */
+      /* ricalcato da un disegno a mano su carta a quadretti: [colonna, riga] in punti della foto, nel verso di marcia (rettilineo in basso, obliquo a destra, due gobbe, gradini a sinistra) */
+      pts: [[790, 910], [900, 908], [1050, 908], [1180, 910], [1285, 908], [1345, 880], [1380, 815], [1430, 722], [1480, 625], [1520, 540], [1547, 450], [1556, 398], [1505, 352], [1432, 335], [1370, 354], [1310, 398], [1268, 450], [1215, 500], [1172, 445], [1145, 365], [1110, 268], [1065, 190], [990, 152], [920, 188], [865, 268], [830, 345], [800, 393], [740, 415], [696, 445], [678, 490], [670, 555], [650, 615], [605, 652], [520, 665], [470, 698], [437, 745], [434, 795], [455, 850], [510, 900], [620, 914], [715, 913]].map(q => [790 - q[0], 910 - q[1]]),
       env: { sun: [.55, .8, -.4], sunC: [.72, .64, .53], ambS: [.5, .53, .62], ambG: [.4, .36, .33], fog: H(0xf0d9ba), fogR: [92, 278], sky: H(0x8cc3dc), skid: [.1, .1, .13], shSize: 62 },
       road: H(0x444b5a), line: H(0xf3e7cf), edge: H(0xf3e7cf), shoulder: H(0xcfa67a), kA: H(0xa8784e), kB: H(0xb98658), jside: H(0xc99a6b), post: H(0xe2703a),
       flat: H(0xe6c398), flat2: H(0xf0d3ab), steep: H(0xc78f62)
@@ -54,11 +55,15 @@
     }
   };
   /* un salto per pista, fatto con cio' che c'e' sul posto. n = campioni di rampa (4 m l'uno), h = altezza del bordo, pw = forma (1 dritta, di piu' = sale alla fine),
-     gap = campioni di vuoto, dep = profondita' dell'acqua, lungo = corso d'acqua lungo invece di uno specchio chiuso */
+     gap = campioni di vuoto, dep = profondita' dell'acqua, lungo = corso d'acqua lungo invece di uno specchio chiuso.
+     Una pista puo' averne piu' d'uno: in quel caso da = punto del giro in cui comincia la rampa; senza da si sceglie da solo il tratto piu' dritto */
   const JUMP = {
     maestrale: { kind: 'travi', n: 7, h: 2.9, pw: 1, gap: 4, dep: 2.6, lungo: 150, water: H(0x2b7f9c), bank: H(0x8d8b84) },
     scirocco: { kind: 'strada', n: 5, h: 2.1, pw: 1.5, gap: 4, dep: 2.1, lungo: 0, water: H(0x35aca8), bank: H(0xb98a52) },
-    tramontana: { kind: 'piastre', n: 7, h: 2.8, pw: 1, gap: 4, dep: 2.3, lungo: 84, water: H(0x46b3bd), bank: H(0xc08a5e) },
+    tramontana: [
+      { kind: 'strada', da: .045, n: 5, h: 2.3, pw: 1.5, gap: 4, dep: 2.1, lungo: 0, water: H(0x46b3bd), bank: H(0xc08a5e) },
+      { kind: 'assi', da: .207, n: 7, h: 2.8, pw: 1, gap: 4, dep: 2.3, lungo: 84, water: H(0x46b3bd), bank: H(0xc08a5e) }
+    ],
     libeccio: { kind: 'tronchi', n: 5, h: 2.3, pw: 1.25, gap: 4, dep: 2, lungo: 0, water: H(0x3f93ad), bank: H(0x8f7448) }
   };
   /* ---- curva chiusa ---- */
@@ -78,7 +83,7 @@
     const ux = b[0] - a[0], uz = b[1] - a[1], vx = c[0] - b[0], vz = c[1] - b[1];
     return 2 * (uz * vx - ux * vz) / (Math.hypot(ux, uz) * Math.hypot(vx, vz) * Math.hypot(ux + vx, uz + vz) || 1);
   };
-  const spline = ctl => {
+  const spline = (ctl, rmin) => {
     const M = ctl.length, d = [];
     for (let i = 0; i < M; i++) {
       const a = ctl[(i + M - 1) % M], b = ctl[i], c = ctl[(i + 1) % M], e = ctl[(i + 2) % M];
@@ -90,7 +95,7 @@
     let p = resample(d);
     for (let it = 0; it < 900; it++) {
       const N = p.length, w = new Float32Array(N); let bad = false;
-      for (let i = 0; i < N; i++) if (Math.abs(curv(p[(i + N - 1) % N], p[i], p[(i + 1) % N])) > 1 / (R_MIN + 1.5)) {
+      for (let i = 0; i < N; i++) if (Math.abs(curv(p[(i + N - 1) % N], p[i], p[(i + 1) % N])) > 1 / (rmin + 1.5)) {
         bad = true; for (let j = -3; j <= 3; j++) w[(i + j + N) % N] = Math.max(w[(i + j + N) % N], .5 - Math.abs(j) * .1);
       }
       if (!bad) break;
@@ -353,7 +358,7 @@
   Q.buildTrack = id => {
     const def = Q.TRACKS.find(t => t.id === id) || Q.TRACKS[0], D = DEF[def.id]; id = def.id;
     const { W, LIM } = D, r = Q.rng(D.seed), nz = noise(D.seed), PORTO = id === 'maestrale', SAND = id === 'scirocco', GAS = id === 'tramontana', FARM = id === 'libeccio';
-    const SG = D.sc, gr = spline(D.pts.map(q => [q[0] * SG, q[1] * SG])), raw = gr.map(q => [q[0] / K, q[1] / K]), N = raw.length, L = gr.L / K, ds = L / N, ix = i => ((i % N) + N) % N;
+    const SG = D.sc, RM = D.rmin || R_MIN, gr = spline(D.pts.map(q => [q[0] * SG, q[1] * SG]), RM), raw = gr.map(q => [q[0] / K, q[1] / K]), N = raw.length, L = gr.L / K, ds = L / N, ix = i => ((i % N) + N) % N;
 
     /* ---- campioni ---- */
     const p = raw.map((q, i) => {
@@ -367,8 +372,8 @@
     p.forEach((q, i) => q.line = -W * .6 * Q.clamp(kn[i] * 26 - kw[i] * 11, -1, 1));
     for (let it = 0; it < 3; it++) avg(q => q.line, 2).forEach((v, i) => p[i].line = v);
     let minSep = 1e9;
-    for (let i = 0; i < N; i++) for (let j = i + 1; j < N; j++) if (Math.min(j - i, N - j + i) * ds > 90 * SG / K) minSep = Math.min(minSep, Math.hypot(p[i].x - p[j].x, p[i].z - p[j].z));
-    if (minSep < 2 * W + 12 || minR * K < R_MIN) console.warn('Tracciato ' + id + ': distanza ' + minSep.toFixed(1) + ' m, raggio ' + minR.toFixed(1) + ' m');
+    for (let i = 0; i < N; i++) for (let j = i + 1; j < N; j++) if (Math.min(j - i, N - j + i) * ds > Math.max(77, 90 * SG) / K) minSep = Math.min(minSep, Math.hypot(p[i].x - p[j].x, p[i].z - p[j].z));
+    if (minSep < 2 * W + 12 || minR * K < RM) console.warn('Tracciato ' + id + ': distanza ' + minSep.toFixed(1) + ' m, raggio ' + minR.toFixed(1) + ' m');
 
     /* distanza dal bordo dell'asfalto */
     const edge = (x, z) => { let d = 1e18; for (const q of p) { const a = q.x - x, b = q.z - z, c = a * a + b * b; if (c < d) d = c; } return Math.sqrt(d) - W; };
@@ -382,21 +387,22 @@
       nx = Math.ceil((qx - bounds.minX) / G); nzz = Math.ceil((qz - bounds.minZ) / G); gw = nx + 13; gh = nzz + 13;
       bounds.minX = qx - nx * G; bounds.maxX = qx + 13 * G; bounds.minZ = qz - nzz * G; bounds.maxZ = qz + 13 * G;
     }
-    /* ---- salto: sul tratto piu' dritto, con spazio per la rincorsa e per atterrare. La strada si interrompe tra i campioni iA e iB ---- */
-    const J = Object.assign({}, JUMP[id], { h: JUMP[id].h / K }), RAISED = J.kind === 'strada', jumps = []; let i0 = 0;
-    {
+    /* ---- salti: dove dice da, oppure sul tratto piu' dritto, con spazio per la rincorsa e per atterrare. La strada si interrompe tra i campioni iA e iB ---- */
+    const jumps = [], lato = (i, o) => { const q = p[ix(i)]; return [q.x - q.tz * o, q.z + q.tx * o]; };
+    const salti = [].concat(JUMP[id]).map(spec => {
+    const J = Object.assign({}, spec, { h: spec.h / K }), RAISED = J.kind === 'strada'; let i0 = 0;
+    if (J.da !== undefined) i0 = Math.round(J.da * N); else {
       let bv = 1e9; const n0 = Math.round(44 / K / ds), n1 = Math.round(80 / K / ds), nn = Math.round(72 / K / ds);
       for (let i = nn; i < N - nn; i++) { let m = 0; for (let j = -n0; j <= n1; j++) { const v = Math.abs(p[ix(i + j)].k) * (j < -n0 / 2 || j > n1 * .75 ? .6 : 1); if (v > m) m = v; } if (m < bv) { bv = m; i0 = i; } }
     }
     const iA = i0 + J.n, iB = iA + J.gap, HH = Array.from({ length: J.n + 1 }, (_, k) => J.h * Math.pow(k / J.n, J.pw)), HW = J.kind === 'strada' ? W + 6 : W + 1;
-    jumps.push({ s: i0 * ds, len: J.n * ds, h: J.h, off: 0, hw: HW, sl: (HH[J.n] - HH[J.n - 1]) / ds, x: p[i0].x, z: p[i0].z });
+    const S0 = i0 * ds, SL = J.n * ds; jumps.push({ s: i0 * ds, len: J.n * ds, h: J.h, off: 0, hw: HW, sl: (HH[J.n] - HH[J.n - 1]) / ds, x: p[i0].x, z: p[i0].z });
     const fo = o => { const a = Math.abs(o); return J.kind === 'strada' ? 1 - Q.smooth(W + 1, W + 6, a) : a <= HW + .01 ? 1 : 0; };
     const prof = d => { const f = Q.clamp(d / ds, 0, J.n), k = Math.min(J.n - 1, f | 0); return Q.lerp(HH[k], HH[k + 1], f - k); };
-    const inRamp = s => { const d = ((s - jumps[0].s) % L + L) % L; return d <= jumps[0].len + 1e-6 ? d : -1; };
+    const inRamp = s => { const d = ((s - S0) % L + L) % L; return d <= SL + 1e-6 ? d : -1; };
     const ramp = (s, off) => { const d = inRamp(s); return d < 0 ? 0 : prof(d) * fo(off); };
     const slope = s => { const d = inRamp(s); if (d < 0) return 0; const k = Math.min(J.n - 1, d / ds | 0); return (HH[k + 1] - HH[k]) / ds; };
     /* pianta del vuoto: t = da un bordo (0) all'altro (1), o = distanza dal centro strada */
-    const lato = (i, o) => { const q = p[ix(i)]; return [q.x - q.tz * o, q.z + q.tx * o]; };
     const F = (t, o) => { const a = lato(iA, o), b = lato(iB, o); return [Q.lerp(a[0], b[0], t), Q.lerp(a[1], b[1], t)]; };
     const reach = s => {
       let u = W + 10;
@@ -412,7 +418,7 @@
       const b = VP[(i + 1) % VP.length]; let nx = b[1] - a[1], nz = a[0] - b[0]; const l = Math.hypot(nx, nz); nx /= l; nz /= l;
       if ((VC[0] - a[0]) * nx + (VC[1] - a[1]) * nz > 0) { nx = -nx; nz = -nz; } return [nx, nz, a[0] * nx + a[1] * nz];
     });
-    const pitD = (x, z) => { let m = -1e9; for (const q of planes) { const d = x * q[0] + z * q[1] - q[2]; if (d > m) m = d; } return m; }, pit = (x, z) => pitD(x, z) < 0;
+    const pitD = (x, z) => { let m = -1e9; for (const q of planes) { const d = x * q[0] + z * q[1] - q[2]; if (d > m) m = d; } return m; };
     /* toglie il vuoto da un poligono convesso e restituisce i pezzi che restano */
     const ritaglia = poly => {
       const out = []; let cur = poly;
@@ -423,6 +429,11 @@
       }
       return out;
     };
+    return { J, RAISED, i0, iA, iB, HH, S0, SL, fo, prof, inRamp, ramp, slope, F, U1, U2, VT, VP, VC, planes, pitD, ritaglia };
+    });
+    const pitD = (x, z) => { let m = 1e9; for (const v of salti) m = Math.min(m, v.pitD(x, z)); return m; }; /* distanza dal vuoto piu' vicino, negativa dentro */
+    /* s e' su una rampa, sul vuoto o entro m metri dopo? */
+    const sulSalto = (s, m) => salti.some(v => ((s - v.S0) % L + L) % L < v.SL + v.J.gap * ds + m);
     const base = (x, z) => SAND ? nz(x / 150, z / 150) * 7 : GAS ? nz(x / 160, z / 160) * 6 : FARM ? nz(x / 150 + 9, z / 150) * 5 : 0;
     let pond = null; /* stagno: il posto piu' vicino alla pista tra quelli oltre LIM */
     if (FARM || GAS) { const VS = (D.vasca || [-60, 45]).map(v => v / K); let b = 1e9; for (let x = bounds.minX + 40; x < bounds.maxX - 40; x += 6) for (let z = bounds.minZ + 40; z < bounds.maxZ - 40; z += 6) { const e = edge(x, z), v = e + Math.abs(x - VS[0]) * .2 + Math.abs(z - VS[1]) * .2; if (e > LIM - W + 11 && v < b && pitD(x, z) > 40) { b = v; pond = [x, z]; } } }
@@ -431,7 +442,8 @@
       if (SAND) y += Q.smooth(LIM - W + 4, 70, e) * nz(x / 24, z / 24) * 5;
       else if (GAS) y += Q.smooth(LIM - W + 4, 80, e) * nz(x / 30 + 7, z / 30) * 7;
       if (pond) y = Q.lerp(base(pond[0], pond[1]), y, Q.smooth(13, 27, Math.hypot(x - pond[0], z - pond[1])));
-      return PORTO ? y : Q.lerp(base(VC[0], VC[1]), y, Q.smooth(12, 36, pitD(x, z))); /* piano attorno all'acqua */
+      if (!PORTO) for (const v of salti) y = Q.lerp(base(v.VC[0], v.VC[1]), y, Q.smooth(12, 36, v.pitD(x, z))); /* piano attorno all'acqua */
+      return y;
     };
     const gi = (i, j) => j * (gw + 1) + i, hy = new Float32Array((gw + 1) * (gh + 1)), he = new Float32Array(hy.length);
     for (let j = 0; j <= gh; j++) for (let i = 0; i <= gw; i++) { const x = bounds.minX + i * G, z = bounds.minZ + j * G, e = he[gi(i, j)] = edge(x, z); hy[gi(i, j)] = field(x, z, e); }
@@ -463,9 +475,10 @@
     const lift = o => LIFT * (1 - Q.smooth(W, W + 2.2, Math.abs(o)));
     const pos = (s, off, dy = 0) => { const c = at(s), x = c.x - c.tz * off, z = c.z + c.tx * off; return [x, ground(x, z) + lift(off) + dy, z]; };
     const row = (i, off, dy = 0) => { const q = p[ix(i)], x = q.x - q.tz * off, z = q.z + q.tx * off; return [x, ground(x, z) + lift(off) + dy, z]; };
-    const YW = ground(VC[0], VC[1]) - J.dep;
-    const rowR = (i, o, dy = 0) => { const q = row(i, o, dy), k = i - i0; if (k >= 0 && k <= J.n) q[1] += HH[k] * fo(o); return q; };
-    const posR = (s, o, dy = 0) => { const q = pos(s, o, dy), d = inRamp(s); if (d >= 0) q[1] += prof(d) * fo(o); return q; };
+    for (const v of salti) v.YW = ground(v.VC[0], v.VC[1]) - v.J.dep;
+    /* come row e pos, ma sopra la rampa; con soloStrada valgono solo le rampe fatte dalla strada stessa */
+    const rowR = (i, o, dy = 0, soloStrada = false) => { const q = row(i, o, dy); for (const v of salti) { const k = i - v.i0; if (k >= 0 && k <= v.J.n && (!soloStrada || v.RAISED)) q[1] += v.HH[k] * v.fo(o); } return q; };
+    const posR = (s, o, dy = 0) => { const q = pos(s, o, dy); for (const v of salti) { const d = v.inRamp(s); if (d >= 0) q[1] += v.prof(d) * v.fo(o); } return q; };
     /* quadrilatero girato in modo che la normale guardi verso n */
     const ori = (g, a, b, c, d, col, n, k = 0) => {
       const u = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], v = [c[0] - a[0], c[1] - a[1], c[2] - a[2]];
@@ -502,8 +515,8 @@
     for (let c0 = 0; c0 < N; c0 += 14) {
       const g = new Q.Geo();
       for (let i = c0; i < Math.min(N, c0 + 14); i++) {
-        const rc = Q.shade(D.road, .965 + r() * .05), rr = RAISED ? rowR : row; if (i >= iA && i < iB) continue; /* qui la strada non c'e' */
-        const R0 = cols.map(o => rr(i, o)), R1 = cols.map(o => i + 1 === i0 && !RAISED ? row(i + 1, o) : rr(i + 1, o));
+        const rc = Q.shade(D.road, .965 + r() * .05), rr = (i, o, dy) => rowR(i, o, dy, true); if (salti.some(v => i >= v.iA && i < v.iB)) continue; /* qui la strada non c'e' */
+        const R0 = cols.map(o => rr(i, o)), R1 = cols.map(o => rr(i + 1, o));
         for (let c = 0; c < 9; c++) {
           let col = rc;
           if (c === 1 || c === 7) col = FARM ? Q.shade(D.edge, .92 + r() * .08) : SAND && r() < .2 ? rc : D.edge;
@@ -511,7 +524,7 @@
           else if (c === 3 || c === 5) col = Q.shade(rc, FARM ? .94 : 1.03);
           g.quad(R0[c], R0[c + 1], R1[c + 1], R1[c], col);
         }
-        for (const s of [-1, 1]) { const w = s > 0 ? wob : wob2; const sh = J.kind === 'strada' ? rowR : row; g.quad(sh(i, s * W), sh(i, s * (W + w[i]), .03), sh(i + 1, s * (W + w[ix(i + 1)]), .03), sh(i + 1, s * W), Q.shade(D.shoulder, .95 + r() * .08)); }
+        for (const s of [-1, 1]) { const w = s > 0 ? wob : wob2; g.quad(rr(i, s * W), rr(i, s * (W + w[i]), .03), rr(i + 1, s * (W + w[ix(i + 1)]), .03), rr(i + 1, s * W), Q.shade(D.shoulder, .95 + r() * .08)); }
       }
       push(g, true);
     }
@@ -529,31 +542,54 @@
       for (let i = 0; i < 14; i++) rod(g, [Q.lerp(A[0], B[0], i / 14), top, Q.lerp(A[2], B[2], i / 14)], [Q.lerp(A[0], B[0], (i + 1) / 14), top, Q.lerp(A[2], B[2], (i + 1) / 14)], .42, i & 1 ? INK : WHITE, 4, false);
       push(g);
     }
-    /* ---- salto: rampa, sponde e acqua ---- */
-    {
+    /* ---- salti: rampa, sponde e acqua ---- */
+    for (const { J, RAISED, i0, iA, HH, S0, fo, prof, F, VT, VP, VC, planes, YW } of salti) {
       const g = new Q.Geo(), UP = [0, 1, 0], sA = iA * ds, th = p[iA].th, fwd = [p[iA].tx, 0, p[iA].tz], lat = s => [-p[iA].tz * s, 0, p[iA].tx * s], WOODS = [H(0x9a7348), H(0x86623d), H(0xab8355), H(0x7a5a3a)];
       if (J.kind === 'strada') { /* la strada sale da sola su una duna: scarpate di sabbia ai lati */
         for (let i = i0; i < iA; i++) for (const s of [-1, 1]) { const O = [W + 1, W + 2.6, W + 4.4, W + 6.2]; for (let c = 0; c < 3; c++) ori(g, rowR(i, s * O[c], -.02), rowR(i, s * O[c + 1], -.05), rowR(i + 1, s * O[c + 1], -.05), rowR(i + 1, s * O[c], -.02), Q.mix(D.flat, D.flat2, r()), UP); }
-      } else if (J.kind === 'travi' || J.kind === 'piastre') { /* porto: travi di legno e ferro su due container messi di traverso; gasdotto: piastre di ferro su una catasta di tubi */
-        const FERRO = J.kind === 'piastre', LAM = [H(0x8f9aa8), H(0x7c8796), H(0x9aa5b2)], nb = 13, wB = 2 * (W + .6) / nb;
+        if (GAS) for (let b = 0; b < 14; b++) { const o = -W + b * W / 7, o1 = o + W / 7; ori(g, posR(sA - .8, o, .05), posR(sA - .8, o1, .05), posR(sA, o1, .05), posR(sA, o, .05), b & 1 ? INK : H(0xf2b92e), UP); } /* bordo a tacche: dall'alto fa vedere dove finisce la rampa */
+      } else if (J.kind === 'assi') { /* gasdotto: assi di legno messi per il lungo, paralleli alla strada, su cavalletti di legno */
+        const nb = 12, wB = 2 * (W + .6) / nb, BUIO = H(0x33251a), sl = (HH[J.n] - HH[J.n - 1]) / ds;
+        const oltre = (o, e, dy) => { const q = posR(sA, o, dy); return [q[0] + fwd[0] * e, q[1] + sl * e, q[2] + fwd[2] * e]; }; /* punto e metri dopo il bordo, lungo la pendenza */
         for (let i = i0; i < iA; i++) {
-          ori(g, rowR(i, -W - .5, .05), rowR(i, W + .5, .05), rowR(i + 1, W + .5, .05), rowR(i + 1, -W - .5, .05), INK, UP);
-          for (let b = 0; b < nb; b++) { const o = -W - .6 + b * wB + .07, o1 = o + wB - .14, c = FERRO ? (b === 0 || b === nb - 1 ? H(0xe2703a) : LAM[(b * 7 + i - i0) % 3]) : b % 4 === 1 ? H(0x8b939c) : WOODS[(b * 7 + (i - i0 >> 2)) % 4]; ori(g, rowR(i, o, .16), rowR(i, o1, .16), rowR(i + 1, o1, .16), rowR(i + 1, o, .16), Q.shade(c, .93 + r() * .1), UP); }
-          for (const s of [-1, 1]) {
-            const o = s * (W + .55), a = rowR(i, o, .16), b = rowR(i + 1, o, .16); ori(g, rowR(i, o, -.2), rowR(i + 1, o, -.2), b, a, FERRO ? H(0xe2703a) : WOODS[1], lat(s));
-            ori(g, row(i, s * (W - .1)), row(i + 1, s * (W - .1)), rowR(i + 1, s * (W - .1)), rowR(i, s * (W - .1)), H(0x3d3630), lat(s));
-            if (i > i0 && i < iA - 0) { const f = row(i, o, -.1), t = rowR(i, o); rod(g, f, t, .13, FERRO ? STEEL : WOODS[0]); rod(g, f, rowR(i + 1, o), .09, H(0x8b939c)); }
+          ori(g, rowR(i, -W - .5, .03), rowR(i, W + .5, .03), rowR(i + 1, W + .5, .03), rowR(i + 1, -W - .5, .03), BUIO, UP);
+          for (const s of [-1, 1]) ori(g, row(i, s * (W - .1)), row(i + 1, s * (W - .1)), rowR(i + 1, s * (W - .1)), rowR(i, s * (W - .1)), BUIO, lat(s));
+        }
+        for (let b = 0; b < nb; b++) { /* ogni fila e' fatta di assi lunghi circa tre campioni, con le giunte sfalsate; l'ultimo sporge un po' oltre il bordo */
+          const o = -W - .6 + b * wB + .06, o1 = o + wB - .12, cut = [i0]; for (let i = i0 + 1 + b % 3; i < iA; i += 3) cut.push(i); cut.push(iA);
+          for (let c = 0; c + 1 < cut.length; c++) {
+            const col = Q.shade(WOODS[r() * 4 | 0], .92 + r() * .16), dy = .15 + r() * .05, fine = c + 2 === cut.length, e = fine ? .1 + r() * .55 : 0;
+            for (let i = cut[c]; i < cut[c + 1]; i++) { const a = i * ds + (i === cut[c] && c ? .1 : 0), z = (i + 1) * ds; ori(g, posR(a, o, dy), posR(a, o1, dy), posR(z, o1, dy), posR(z, o, dy), col, UP); }
+            for (const [s, k] of [[cut[c] * ds + .45, 1], [cut[c + 1] * ds - .4, 1]]) for (const u of [.25, .75]) { const m = Q.lerp(o, o1, u); ori(g, posR(s, m - .07, dy + .02), posR(s, m + .07, dy + .02), posR(s + .14 * k, m + .07, dy + .02), posR(s + .14 * k, m - .07, dy + .02), BUIO, UP); } /* chiodi */
+            if (fine) { ori(g, oltre(o, 0, dy), oltre(o1, 0, dy), oltre(o1, e, dy), oltre(o, e, dy), col, UP); ori(g, oltre(o, e, dy), oltre(o1, e, dy), oltre(o1, e, dy - .22), oltre(o, e, dy - .22), Q.shade(col, .72), fwd); }
           }
         }
-        if (FERRO) { /* tubi di traverso sotto le piastre, e la condotta tranciata che sporge dalle due sponde */
-          const TB = [H(0x7d9cc6), H(0x6c8bb6), H(0xd9a441)]; for (let d = 8.4, k = 0; d < J.n * ds - .3; d += 1.06, k++) for (let y = .5; y + .5 < prof(d) - .12; y += .92) { const u = .2 + (k * 7 % 5) * .16, a = pos(jumps[0].s + d, -W - .55 - u, y), b = pos(jumps[0].s + d, W + .55 + u, y); rod(g, a, b, .5, TB[(k + (y > 1 ? 1 : 0)) % 3], 8); for (const e of [a, b]) { const m = pos(jumps[0].s + d, 0, y), n = Math.hypot(e[0] - m[0], e[2] - m[2]), h = [(e[0] - m[0]) / n, 0, (e[2] - m[2]) / n]; rod(g, e, [e[0] + h[0] * .02, e[1], e[2] + h[2] * .02], .36, INK, 8); } }
-          for (const o of [-W - 7, W + 8]) for (const [t0, t1] of [[-.35, .16], [1.35, .8]]) { const p0 = F(t0, o), p1 = F(t1, o), y = ground(p0[0], p0[1]) - 1.25, n = Math.hypot(p1[0] - p0[0], p1[1] - p0[1]), h = [(p1[0] - p0[0]) / n, (p1[1] - p0[1]) / n], P = v => [p1[0] + h[0] * v, y, p1[1] + h[1] * v]; rod(g, [p0[0], y, p0[1]], P(0), .85, TB[0], 9); rod(g, P(-.35), P(0), 1, H(0xe2703a), 9); rod(g, P(0), P(.03), .72, INK, 9); }
-        } else { const q = pos(sA - CW / 2 - .05, 0); g.m = Q.M.trs(q[0], 0, q[2], th + Math.PI, 0, 0, (2 * W + 1) / CL, (J.h - .2) / CH, 1); container(g, .02, CC[0]); g.m = null; }
+        for (const s of [-1, 1]) for (let i = i0; i < iA; i++) ori(g, rowR(i, s * (W + .58), -.12), rowR(i + 1, s * (W + .58), -.12), rowR(i + 1, s * (W + .58), .17), rowR(i, s * (W + .58), .17), WOODS[1], lat(s)); /* bordo laterale */
+        for (let i = i0 + 1; i <= iA; i++) { /* cavalletti: ritti, traversa che sporge e croci di rinforzo */
+          const q = i === iA ? .25 : 0, P = (o, dy) => { const v = pos(i * ds - q, o), h = prof((i - i0) * ds - q); v[1] += dy === null ? -.3 : h + dy; return v; };
+          rod(g, P(-W - 1.1, -.12), P(W + 1.1, -.12), .17, WOODS[3], 4);
+          for (let k = 0; k <= 4; k++) { const o = -W - .3 + k * (2 * W + .6) / 4; rod(g, P(o, null), P(o, -.1), .19, WOODS[k % 2], 4); if (k < 4 && i > i0 + 2) { const o1 = o + (2 * W + .6) / 4; rod(g, P(o, null), P(o1, -.25), .1, WOODS[2], 4, false); rod(g, P(o1, null), P(o, -.25), .1, WOODS[2], 4, false); } }
+          if (i > i0 + 1) for (const s of [-1, 1]) rod(g, row(i - 1, s * (W + .75), -.1), rowR(i, s * (W + .75), -.15), .11, WOODS[2], 4, false);
+        }
+        /* la condotta tranciata che sporge dalle due sponde dello scavo */
+        for (const o of [-W - 7, W + 8]) for (const [t0, t1] of [[-.35, .16], [1.35, .8]]) { const p0 = F(t0, o), p1 = F(t1, o), y = ground(p0[0], p0[1]) - 1.25, n = Math.hypot(p1[0] - p0[0], p1[1] - p0[1]), h = [(p1[0] - p0[0]) / n, (p1[1] - p0[1]) / n], P = v => [p1[0] + h[0] * v, y, p1[1] + h[1] * v]; rod(g, [p0[0], y, p0[1]], P(0), .85, H(0x7d9cc6), 9); rod(g, P(-.35), P(0), 1, H(0xe2703a), 9); rod(g, P(0), P(.03), .72, INK, 9); }
+      } else if (J.kind === 'travi') { /* porto: travi di legno e ferro su due container messi di traverso */
+        const nb = 13, wB = 2 * (W + .6) / nb;
+        for (let i = i0; i < iA; i++) {
+          ori(g, rowR(i, -W - .5, .05), rowR(i, W + .5, .05), rowR(i + 1, W + .5, .05), rowR(i + 1, -W - .5, .05), INK, UP);
+          for (let b = 0; b < nb; b++) { const o = -W - .6 + b * wB + .07, o1 = o + wB - .14, c = b % 4 === 1 ? H(0x8b939c) : WOODS[(b * 7 + (i - i0 >> 2)) % 4]; ori(g, rowR(i, o, .16), rowR(i, o1, .16), rowR(i + 1, o1, .16), rowR(i + 1, o, .16), Q.shade(c, .93 + r() * .1), UP); }
+          for (const s of [-1, 1]) {
+            const o = s * (W + .55), a = rowR(i, o, .16), b = rowR(i + 1, o, .16); ori(g, rowR(i, o, -.2), rowR(i + 1, o, -.2), b, a, WOODS[1], lat(s));
+            ori(g, row(i, s * (W - .1)), row(i + 1, s * (W - .1)), rowR(i + 1, s * (W - .1)), rowR(i, s * (W - .1)), H(0x3d3630), lat(s));
+            if (i > i0 && i < iA - 0) { const f = row(i, o, -.1), t = rowR(i, o); rod(g, f, t, .13, WOODS[0]); rod(g, f, rowR(i + 1, o), .09, H(0x8b939c)); }
+          }
+        }
+        { const q = pos(sA - CW / 2 - .05, 0); g.m = Q.M.trs(q[0], 0, q[2], th + Math.PI, 0, 0, (2 * W + 1) / CL, (J.h - .2) / CH, 1); container(g, .02, CC[0]); g.m = null; }
         for (let b = 0; b < nb; b++) { const o = -W - .6 + b * wB, o1 = o + wB; ori(g, posR(sA - .7, o, .19), posR(sA - .7, o1, .19), posR(sA, o1, .19), posR(sA, o, .19), b & 1 ? INK : D.edge, UP); }
       } else { /* tronchi affiancati sopra una catasta di balle di fieno */
         const HAY = H(0xe0bc58);
-        for (let d = .4; d < J.n * ds - .1; d += .74) { let o = -W - .9 - r() * .5; for (let k = 0; k < 3; k++) { const o1 = k < 2 ? -W + (k + 1) * W * .667 + (r() - .5) * 2 : W + .9 + r() * .5, s = jumps[0].s + d; rod(g, pos(s, o, prof(d) - .28), pos(s, o1, prof(d) - .28), .4, WOODS[r() * 4 | 0], 6, true); o = o1; } }
-        for (let d = 7; d < J.n * ds; d += 1.95) for (const s of [-1, 1]) for (let y = 0; y + .5 < prof(d) - .3; y += .92) { const q = pos(jumps[0].s + d + .4, s * (W - .1), y - .1); g.at(q[0], q[1], q[2], th).box(0, 0, 0, 1.5, .9, 1.85, Q.shade(HAY, .88 + r() * .2)); g.m = null; }
+        for (let d = .4; d < J.n * ds - .1; d += .74) { let o = -W - .9 - r() * .5; for (let k = 0; k < 3; k++) { const o1 = k < 2 ? -W + (k + 1) * W * .667 + (r() - .5) * 2 : W + .9 + r() * .5, s = S0 + d; rod(g, pos(s, o, prof(d) - .28), pos(s, o1, prof(d) - .28), .4, WOODS[r() * 4 | 0], 6, true); o = o1; } }
+        for (let d = 7; d < J.n * ds; d += 1.95) for (const s of [-1, 1]) for (let y = 0; y + .5 < prof(d) - .3; y += .92) { const q = pos(S0 + d + .4, s * (W - .1), y - .1); g.at(q[0], q[1], q[2], th).box(0, 0, 0, 1.5, .9, 1.85, Q.shade(HAY, .88 + r() * .2)); g.m = null; }
         for (let o = -W + .6; o < W; o += 1.98) for (let y = 0; y < J.h - .7; y += .92) { const q = pos(sA - .75, o + (y ? .4 : 0), y - .1); g.at(q[0], q[1], q[2], th).box(0, 0, 0, 1.9, .9, 1.3, Q.shade(HAY, .88 + r() * .2)); g.m = null; }
       }
       /* sponde: dal ciglio fino sotto il pelo dell'acqua */
@@ -561,9 +597,10 @@
       VT.forEach((a, e) => {
         const b = VT[(e + 1) % VT.length], A = VP[e], B = VP[(e + 1) % VP.length], pl = planes[e], len = Math.hypot(B[0] - A[0], B[1] - A[1]), m = Math.max(1, Math.round(len / 3)), inn = [-pl[0], .3, -pl[1]], lip = a[0] === 0 && b[0] === 0, far_ = a[0] === 1 && b[0] === 1;
         const P = u => { const x = Q.lerp(A[0], B[0], u), z = Q.lerp(A[1], B[1], u), o = Q.lerp(a[1], b[1], u), road = lip || far_; return { x, z, o, y: ground(x, z) + (road ? lift(o) : 0) + (lip && RAISED ? J.h * fo(o) : 0) - .01 }; };
-        for (let k = 0; k < m; k++) {
+        for (let k = 0, ins0 = 0; k < m; k++) {
           const q = P(k / m), q1 = P((k + 1) / m), on = (lip || far_) && Math.abs(q.o + q1.o) / 2 < W + 1, ins = PORTO ? 0 : on ? .5 : 2.2, dn = v => [v.x - pl[0] * ins, YW - .5, v.z - pl[1] * ins], c = Q.shade(J.bank, .9 + r() * .14);
           ori(g, [q.x, q.y, q.z], [q1.x, q1.y, q1.z], dn(q1), dn(q), c, inn);
+          if (GAS && k && ins !== ins0) { const T = [q.x, q.y, q.z], A1 = dn(q), B1 = [q.x - pl[0] * ins0, YW - .5, q.z - pl[1] * ins0]; g.tri(T, A1, B1, c).tri(T, B1, A1, c); } ins0 = ins; /* chiude la fessura dove la sponda cambia pendenza */
           if (PORTO && !(on && lip)) { const ou = v => [v.x + pl[0] * .6, v.y + .07, v.z + pl[1] * .6]; if (!on) ori(g, [q.x, q.y + .07, q.z], [q1.x, q1.y + .07, q1.z], ou(q1), ou(q), k & 1 ? INK : D.edge, UP); if (!on && k % 4 === 2 && Math.abs(q.o) > W + 4) { g.at(q.x + pl[0] * 1.3, q.y, q.z + pl[1] * 1.3); S.bitta(g); g.m = null; } }
         }
         ori(w, [cy[0], YW, cy[1]], [cy[0], YW, cy[1]], [A[0], YW, A[1]], [B[0], YW, B[1]], J.water, UP, 3);
@@ -573,7 +610,7 @@
     }
 
     /* ---- terreno a blocchi, forato dove passa l'acqua ---- */
-    const terra = (g, v, col) => { for (const q of v.every(a => pitD(a[0], a[2]) > 12) ? [v] : ritaglia(v)) for (let i = 1; i < q.length - 1; i++) g.tri(q[0], q[i], q[i + 1], col); };
+    const terra = (g, v, col) => { for (const q of salti.reduce((l, b) => l.flatMap(t => t.every(a => b.pitD(a[0], a[2]) > 12) ? [t] : b.ritaglia(t)), [v])) for (let i = 1; i < q.length - 1; i++) g.tri(q[0], q[i], q[i + 1], col); };
     for (let J = 0; J < gh; J += 8) for (let K = 0; K < gw; K += 8) {
       const g = new Q.Geo(), w = new Q.Geo();
       for (let j = J; j < Math.min(gh, J + 8); j++) for (let i = K; i < Math.min(gw, K + 8); i++) {
@@ -597,7 +634,7 @@
     const cells = new Map(), placed = [], anim = [], extra = [], props = []; let last = null, FUOCO = null;
     const parte = f => { const g = new Q.Geo(); f(g); g.m = null; const m = g.mesh(); if (m) extra.push(m); return m; };
     const cell = (x, z) => { const k = Math.floor(x / 64) + ',' + Math.floor(z / 64); let g = cells.get(k); if (!g) cells.set(k, g = new Q.Geo()); return g; };
-    for (let i = i0; i <= iB + 1; i++) for (const s of [-1, 1]) { const q = lato(i, s * (W + 3)); placed.push([q[0], q[1], 3.4]); } /* fianchi della rampa liberi */
+    for (const v of salti) for (let i = v.i0; i <= v.iB + 1; i++) for (const s of [-1, 1]) { const q = lato(i, s * (W + 3)); placed.push([q[0], q[1], 3.4]); } /* fianchi delle rampe liberi */
     const libero = (x, z, rad) => { for (const o of placed) { const a = o[0] - x, b = o[1] - z, c = o[2] + rad; if (a * a + b * b < c * c) return false; } return true; };
     const free = (x, z, rad) => pitD(x, z) > rad * .7 + 1.5 && libero(x, z, rad);
     /* un oggetto alto h non deve coprire l'asfalto visto dalla camera, che guarda verso +x +z dall'alto */
@@ -654,7 +691,7 @@
 
     if (SAND || GAS) { /* linea telefonica sul lato esterno */
       let prev = null; const o = OUT * (W + 7);
-      for (let s = L * (GAS ? .2 : .52); s < L * (GAS ? .56 : .97); s += 27) {
+      for (let s = L * (GAS ? .29 : .52); s < L * (GAS ? .6 : .97); s += 27) {
         const q = pos(s, o), g = cell(q[0], q[2]), h = at(s).th; if (pitD(q[0], q[2]) < 2) continue; g.at(q[0], q[1], q[2], h); S.palo(g); g.m = null; placed.push([q[0], q[2], .8]); solid({ x: q[0], z: q[2], c: .35 });
         const tip = [-1.1, 1.1].map(u => [q[0] + Math.cos(h) * u, q[1] + 6.85, q[2] - Math.sin(h) * u]);
         if (prev) for (let k = 0; k < 2; k++) for (let i = 0; i < 4; i++) { const f = u => { const a = prev[k], b = tip[k]; return [Q.lerp(a[0], b[0], u), Q.lerp(a[1], b[1], u) - 3.2 * u * (1 - u), Q.lerp(a[2], b[2], u)]; }; rod(g, f(i / 4), f((i + 1) / 4), .05, INK, 3, false); }
@@ -712,7 +749,7 @@
 
     /* ---- macchinari al lavoro e parti che si muovono ---- */
     {
-      const M = Q.M, anima = (x, z, R, mesh, f) => { if (mesh) anim.push({ x, z, r: R, f: t => ({ mesh, m: f(t) }) }); };
+      const M = Q.M, { F, U1, U2, iA, VP, planes, YW } = salti[0], anima = (x, z, R, mesh, f) => { if (mesh) anim.push({ x, z, r: R, f: t => ({ mesh, m: f(t) }) }); };
       /* mezzo che va avanti e indietro, dove le auto non arrivano */
       const giro = (fr, mesh, amp, vel) => { if (!mark('giro', fr, [LIM - W + 3, LIM - W + 6, LIM - W + 10, LIM - W + 15])) return; const q0 = last; anima(q0.x, q0.z, 20, mesh, t => { const a = t * vel + fr * 40, u = Math.sin(a) * amp, h = q0.yaw + Math.PI * (1 - Q.smooth(-.3, .3, Math.cos(a))), x = q0.x + Math.sin(q0.yaw) * u, z = q0.z + Math.cos(q0.yaw) * u; return M.trs(x, ground(x, z) + .03, z, h); }); };
       const ventola = parte(g => { for (let i = 0; i < 12; i++) { const a = i / 12 * PI2, c = Math.cos(a), s = Math.sin(a), p = (u, v, z) => [c * u - s * v, s * u + c * v, z]; g.quad(p(.4, -.1, 0), p(2.1, -.36, .12), p(2.1, .36, -.12), p(.4, .1, 0), i % 3 ? WHITE : ROSSO); } disco(g, 0, 0, .05, .45, 8, INK); });
@@ -758,10 +795,10 @@
     /* ---- cartelli stradali e oggettini sul ciglio: si buttano giu' passandoci sopra ---- */
     {
       const GRANDI = /curva|pericolo|salto|limite|direzione/, reti = {}, metti = (n, s, off, giraY = Math.PI) => {
-        const c = at(s), x = c.x - c.tz * off, z = c.z + c.tx * off, d = ((s - jumps[0].s) % L + L) % L; if (pitD(x, z) < 1.6 || edge(x, z) < .5 || d < jumps[0].len + J.gap * ds + 2 || !libero(x, z, .5)) return false;
+        const c = at(s), x = c.x - c.tz * off, z = c.z + c.tx * off; if (pitD(x, z) < 1.6 || edge(x, z) < .5 || sulSalto(s, 2) || !libero(x, z, .5)) return false;
         if (!reti[n]) reti[n] = parte(g => { g.at(0, 0, 0, 0, GRANDI.test(n) ? 1.45 : 1.2); PR[n](g, r); }); props.push({ x, y: ground(x, z), z, yaw: c.th + giraY, k: K, mesh: reti[n] }); placed.push([x, z, 1.1]); return true;
       };
-      const js = jumps[0].s; for (const d of [58, 30]) for (const s of [-1, 1]) metti('salto', js - d, s * (W + 2.4));
+      for (const j of jumps) for (const d of [58, 30]) for (const s of [-1, 1]) metti('salto', j.s - d, s * (W + 2.4));
       metti('limite', 34, -W - 2.4); metti('direzione', 62, W + 3); metti('limite', L * .55, W + 2.4); metti('direzione', L * .47, -W - 3);
       for (let i = 0; i < N; i++) { /* prima di ogni curva stretta: pericolo; lungo l'esterno: frecce */
         const k = kn[i], k0 = kn[ix(i - 1)]; if (Math.abs(k) < .019 || Math.abs(k0) >= .019) continue;
@@ -776,7 +813,7 @@
 
     /* ---- la strada nell'ambiente: rattoppi, binari, sabbia e paglia sull'asfalto ---- */
     {
-      const g = new Q.Geo(), via = s => { const d = ((s - jumps[0].s) % L + L) % L; return d > jumps[0].len + J.gap * ds + 6 && d < L - 8 && s > 6 && s < L - 32; };
+      const g = new Q.Geo(), via = s => !sulSalto(s, 6 + 1e-9) && !salti.some(v => ((s - v.S0) % L + L) % L >= L - 8) && s > 6 && s < L - 32;
       const macchia = (s, o, l, w, c, dy = .035) => { const n = Math.max(1, Math.round(l / 3)); for (let i = 0; i < n; i++) g.quad(pos(s + l * i / n, o - w / 2, dy), pos(s + l * i / n, o + w / 2, dy), pos(s + l * (i + 1) / n, o + w / 2, dy), pos(s + l * (i + 1) / n, o - w / 2, dy), c); };
       const lingua = (s, side, l, f, c, dy = .075) => { const n = 8, q = []; for (let i = 0; i <= n; i++) q.push(W - f * Math.sin(Math.PI * i / n) * (.8 + r() * .3)); for (let i = 0; i < n; i++) { const a = s + l * i / n, b = s + l * (i + 1) / n; for (const [e, e1, y, y1] of [[0, W, dy, dy], [W, W + 1.2, dy, .12], [W + 1.2, W + 2.6, .12, .03]]) g.quad(pos(a, side * (e || q[i]), y), pos(a, side * e1, y1), pos(b, side * e1, y1), pos(b, side * (e || q[i + 1]), y), Q.shade(c, .98 + r() * .03)); } };
       const N1 = L / 13 | 0; for (let i = 0; i < N1; i++) {
@@ -859,13 +896,13 @@
     for (const a of anim) { const f = a.f; a.x *= K; a.z *= K; a.r = (a.r || 0) * K; a.f = t => { const o = f(t), m = o.m; for (let i = 0; i < 15; i++) if ((i & 3) < 3) m[i] *= K; return o; }; }
     for (const j of jumps) for (const k of ['s', 'len', 'h', 'hw', 'x', 'z']) j[k] *= K;
     /* p e' gia' ingrandita: seg e locate lavorano direttamente in misure di gara */
-    const LG = L * K, dG = ds * K, WG = W * K, LMG = LIM * K;
+    const LG = L * K, dG = ds * K, WG = W * K, LMG = LIM * K, varchi = salti.map(v => ({ s0: v.iA * dG, s1: v.iB * dG, dep: v.J.dep * K, col: v.J.water }));
     return {
       id, def, env: D.env, N, L: LG, ds: dG, p, W: WG, LIM: LMG, statics, anim, props, jumps, bounds: Object.fromEntries(Object.entries(bounds).map(([k, v]) => [k, v * K])), minR: minR * K, minSep: minSep * K,
-      varco: { s0: iA * dG, s1: iB * dG, dep: J.dep * K, col: J.water },
-      ramp: (s, off) => { let d = ((s - jumps[0].s) % LG + LG) % LG; return d > jumps[0].len + 1e-6 ? 0 : prof(d / K) * fo(off / K) * K; },
-      slope: s => { const d = ((s - jumps[0].s) % LG + LG) % LG; if (d > jumps[0].len + 1e-6) return 0; const k = Math.min(J.n - 1, d / dG | 0); return (HH[k + 1] - HH[k]) / ds; },
-      pit: (x, z) => pitD(x / K, z / K) < 0,
+      varchi, /* un vuoto per salto, in ordine lungo il giro */
+      ramp: (s, off) => { for (const v of salti) { const d = v.inRamp(s / K); if (d >= 0) return v.prof(d) * v.fo(off / K) * K; } return 0; },
+      slope: s => { for (const v of salti) if (v.inRamp(s / K) >= 0) return v.slope(s / K); return 0; },
+      pit: (x, z) => { const i = salti.findIndex(v => v.pitD(x / K, z / K) < 0); return i < 0 ? null : varchi[i]; }, /* il vuoto sotto quel punto */
       start: i => inizio[i],
       at: s => { const f = (((s % LG) + LG) % LG) / dG, i = Math.floor(f); return seg(i % N, f - i); },
       locate: (x, z, hint) => locate(x, z, hint, dG, LMG),
