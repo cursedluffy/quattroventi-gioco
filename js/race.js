@@ -9,7 +9,7 @@ Q.Race = (() => {
   const REF_V = 38;                         /* velocita' di riferimento per la carica */
   const AUTO = 1.22;                        /* ingrandimento delle auto in gara, in proporzione alla strada */
   const r2 = v => Math.round(v * 100) / 100;
-  const W1 = [1, 1, 1], LEAF = [[.55, .72, .2], [.95, .68, .18], [.86, .42, .14], [.72, .78, .28]];
+  const W1 = [1, 1, 1], ACQUA = [.72, .9, .93], LEAF = [[.55, .72, .2], [.95, .68, .18], [.86, .42, .14], [.72, .78, .28]];
   /* fiamma: giallo appena esce, poi arancio, poi rosso (u = eta' da 0 a 1) */
   const fire = (u, o) => { const a = Math.min(1, u * 2.2), b = clamp(u * 2 - .8, 0, 1); o[0] = lerp(1.5, 1.05, b); o[1] = lerp(lerp(1.15, .5, a), .13, b); o[2] = lerp(lerp(.35, .08, a), .05, b); return o; }, FC = [0, 0, 0];
 
@@ -235,12 +235,14 @@ Q.Race = (() => {
         if (c.spin <= 0) c.inv = 2;
       }
 
-      const W = T.W, fly = c.fly, out = fly ? 0 : Math.abs(c.off) - W, rough = out > .3, spun = c.spin > 0; /* in aria: niente aderenza, niente carica */
+      const W = T.W, fly = c.fly, out = fly || T.rampetta && T.rampetta(c.x, c.z) ? 0 : Math.abs(c.off) - W, guado = !fly && !!T.guado && T.guado(c.x, c.z), rough = out > .3, spun = c.spin > 0; /* in aria: niente aderenza, niente carica */
       const h0 = c.h, v0 = Math.hypot(c.vx, c.vz), dr = I.drift && v0 > 8 && !spun && !fly && Math.abs(c.slip) < 1.1;
 
       /* velocita' massima del momento */
       let vm = P.vmax + 6 * S.vel + .68 * pt.motore;
       if (rough) vm *= lerp(1, Math.min(.97, P.rough + .05 * pt.offroad), smooth(-1.5, 5, out)); /* piu' si esce, piu' si rallenta */
+      if (out > 1.5 && T.molle && T.molle(c.x, c.z)) { vm *= .5; if (!this.silent && v0 > 8 && this.near(c, 75)) this.emit(c.x + (Math.random() - .5) * 2, c.y + .3, c.z + (Math.random() - .5) * 2, c.vx * .3, 2 + Math.random() * 3, c.vz * .3, .7, .4, this.dust, 1.2, 0); }
+      if (guado) { vm *= .72; if (!this.silent && v0 > 6 && this.near(c, 75)) for (let i = 0; i < 2; i++) { const a = Math.random() * TAU; this.emit(c.x + Math.sin(a) * 1.4, c.y + .5, c.z + Math.cos(a) * 1.4, c.vx * .35 + Math.sin(a) * 3, 3 + Math.random() * 3, c.vz * .35 + Math.cos(a) * 3, .5, .3, ACQUA, 0, 14); } }
       if (!fly && !spun) vm *= 1 - P.lose * Math.min(1, Math.abs(c.slip) / P.slipMax); /* segue l'angolo, quindi cala e torna gradualmente */
       if (c.boost > 0) vm *= 1 + P.nitroV + .018 * pt.turbo;
       if (!c.isPlayer) {
@@ -343,12 +345,13 @@ Q.Race = (() => {
 
     /* quota dell'auto sopra il suolo: sale con la rampa, stacca dal bordo, ricade per gravita' */
     height(c, l, dt) {
-      const T = this.T, y = this.ground(c.x, c.z, l), pit = T.pit ? T.pit(c.x, c.z) : null, g = pit ? -pit.dep : T.ramp ? T.ramp(l.s, l.off) : 0, v = Math.max(0, c.speed);
+      const T = this.T, q = T.rampetta ? T.rampetta(c.x, c.z) : null, y = this.ground(c.x, c.z, l), pit = T.pit ? T.pit(c.x, c.z) : null, g = pit ? -pit.dep : Math.max(T.ramp ? T.ramp(l.s, l.off) : 0, q ? q.h : 0), v = Math.max(0, c.speed);
       if (c.fly) {
         c.flyT += dt; c.vy -= this.tp.grav * dt; c.air += c.vy * dt;
         if (c.air <= g && (pit || c.air < -1.2)) { c.air = Math.max(c.air, -(pit || this.varco(c) || { dep: 2 }).dep); c.wet = true; } /* salto corto: in acqua */
         else if (c.air <= g) {
           c.air = g; c.fly = false; c.skOn = false;
+          if (Math.abs(c.off) > T.W + .3 && T.molle && T.molle(c.x, c.z)) { c.vx *= .6; c.vz *= .6; c.speed *= .6; } /* salto corto: si pianta nella sabbia */
           if (this.near(c, 70)) this.burst(c.x, y - .4, c.z, 7, this.dust, 4, .22);
           if (c.isPlayer && c.flyT > .25) { this.shake = Math.max(this.shake, .22); this.sound('hit', c, .35); this.events.push({ t: 'land', time: c.flyT }); }
         }
@@ -357,7 +360,7 @@ Q.Race = (() => {
         if (c.isPlayer && v > 12) this.events.push({ t: 'jump' });
       } else {
         const up = Math.min(g, c.air + 14 * dt); /* chi sale di lato sulla rampa non scatta in alto */
-        c.slope = g > 0 ? T.slope ? T.slope(l.s) : this.jumps[0].h / this.jumps[0].len : 0; c.air = up;
+        c.slope = q && q.h > 0 ? q.sl * Math.cos(c.h - q.th) : g > 0 ? T.slope ? T.slope(l.s) : this.jumps[0].h / this.jumps[0].len : 0; c.air = up;
       }
       const want = c.fly ? Math.atan2(c.vy, Math.max(v, 12)) * .6 : g > 0 ? Math.atan(c.slope) : 0;
       c.tilt = damp(c.tilt, want, c.fly ? 6 : 16, dt); c.y = y + c.air;
@@ -610,13 +613,18 @@ Q.Race = (() => {
         if (this.state !== 'run' || i >= (G.length / 3 | 0) - 1) continue;
         const x = lerp(G[a], G[a + 3], u), z = lerp(G[a + 1], G[a + 4], u), h = G[a + 2] + wrap(G[a + 5] - G[a + 2]) * u;
         const l = T.locate(x, z, i ? g.hint : undefined); g.hint = l.i;
-        g.pose = [x, this.ground(x, z, l) + this.hop(l), z, h];
+        g.pose = [x, this.ground(x, z, l) + this.hop(l, x, z, h), z, h];
       }
     }
 
     /* altezza di un fantasma sulla rampa e nel volo dopo, a velocita' tipica */
-    hop(l) {
+    hop(l, x, z, h) {
       const L = this.T.L, V = 42;
+      for (const c of this.T.rampette || []) { /* scorciatoia: si prende con il nitro */
+        const dx = x - c.x, dz = z - c.z, a = dx * Math.sin(c.th) + dz * Math.cos(c.th), b = dz * Math.sin(c.th) - dx * Math.cos(c.th); if (a < 0 || a > 80 || Math.abs(b) > c.hw + 2 || Math.cos(h - c.th) < .8) continue;
+        if (a <= c.len) return c.h * a / c.len;
+        const t = (a - c.len) / 54; return Math.max(0, c.h + 54 * c.h / c.len * t - this.tp.grav * t * t / 2);
+      }
       for (const j of this.jumps) {
         const d = ((l.s - j.s) % L + L) % L; if (d > 60 || Math.abs(l.off - j.off) > j.hw + 2) continue;
         if (d <= j.len) return this.T.ramp(l.s, l.off);

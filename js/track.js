@@ -15,7 +15,7 @@
     { id: 'scirocco', name: 'Deserto Rosso', laps: 3, cars: 6, thumb: [H(0x8fc4dd), H(0xe0a267), H(0xb5532f)],
       desc: 'La più veloce: curvoni tra mesas e motel, e la strada che decolla sopra l\'oasi.' },
     { id: 'tramontana', name: 'Gasdotto', laps: 4, cars: 6, thumb: [H(0xa9cfe0), H(0xe8c79a), H(0x7d9cc6)],
-      desc: 'Condotte che scavalcano la strada, serbatoi e gru: due salti, uno lanciati dagli assi di legno.' },
+      desc: 'Condotte che scavalcano la strada, serbatoi e gru: due salti e una scorciatoia, da prendere con il nitro.' },
     { id: 'libeccio', name: 'Fattoria', laps: 5, cars: 8, thumb: [H(0x93c6e0), H(0xe2bf5a), H(0xb23a2e)],
       desc: 'Strada bianca tra grano e stalle: tronchi e fieno per saltare il laghetto.' }
   ];
@@ -37,11 +37,13 @@
       flat: H(0xd9a06c), flat2: H(0xe6b684), steep: H(0xb9623a)
     },
     tramontana: {
-      seed: 41, sc: .325, rmin: 30, W: 7.8, LIM: 17.2, vasca: [-70, 80],
-      ponti: [[.325, -.2, .9, 0, 44, 60], [.452, .15, .9, 0, 90, 40], [.469, .15, .7, 1, 90, 40], [.625, -.25, .9, 0, 40, 60], [.775, .2, .9, 0, 60, 40]],
-      bordo: [[.11, .14, 1, .7, 4.6, 0], [.36, .42, 1, .7, 4.6, 0], [.53, .6, 1, .6, 4.6, 1], [.66, .72, -1, .6, 4.6, 1], [.9, .97, 1, .7, 4.6, 0]], /* condotte che scavalcano: [punto del giro, obliquita', raggio, ocra, lunghezza a terra dai due lati]; lungo la strada: [da, a, lato, raggio, distanza, ocra] */
-      /* ricalcato da un disegno a mano su carta a quadretti: [colonna, riga] in punti della foto, nel verso di marcia (rettilineo in basso, obliquo a destra, due gobbe, gradini a sinistra) */
-      pts: [[790, 910], [900, 908], [1050, 908], [1180, 910], [1285, 908], [1345, 880], [1380, 815], [1430, 722], [1480, 625], [1520, 540], [1547, 450], [1556, 398], [1505, 352], [1432, 335], [1370, 354], [1310, 398], [1268, 450], [1215, 500], [1172, 445], [1145, 365], [1110, 268], [1065, 190], [990, 152], [920, 188], [865, 268], [830, 345], [800, 393], [740, 415], [696, 445], [678, 490], [670, 555], [650, 615], [605, 652], [520, 665], [470, 698], [437, 745], [434, 795], [455, 850], [510, 900], [620, 914], [715, 913]].map(q => [790 - q[0], 910 - q[1]]),
+      seed: 41, sc: .325, rmin: 30, W: 7.8, LIM: 17.2,
+      ponti: [[.05, -.25, .9, 0, 60, 40], [.206, .15, .7, 1, 40, 90], [.223, .15, .9, 0, 40, 90], [.35, -.2, .9, 0, 60, 44], [.55, .2, .9, 0, 60, 40]],
+      bordo: [[.075, .145, 1, .6, 4.6, 1], [.255, .315, 1, .7, 4.6, 0], [.505, .535, 1, .7, 4.6, 0], [.705, .775, 1, .7, 4.6, 0]], /* condotte che scavalcano: [punto del giro, obliquita', raggio, ocra, lunghezza a terra dai due lati]; lungo la strada: [da, a, lato, raggio, distanza, ocra] */
+      /* ricalcato da un disegno a mano su carta a quadretti: [colonna, riga] in punti della foto, nel verso di marcia: traguardo in alto a sinistra, due gobbe, obliquo a destra,
+         rettilineo in basso, curva a sinistra. Negli stessi punti: lago [colonna, riga, semiassi], ruspa, scorciatoia (centro della rampetta, dove punta; lunghezza, mezza larghezza e altezza in misure di gara) */
+      foto: [790, 910], lago: [596, 785, 95, 61], ruspa: [1447, 410], scorciatoia: { da: [718, 545], a: [802, 402], len: 12, hw: 3.9, h: .75 },
+      pts: [[826, 350], [865, 268], [920, 188], [990, 152], [1065, 190], [1110, 268], [1145, 365], [1172, 445], [1215, 500], [1268, 450], [1310, 398], [1370, 354], [1432, 335], [1505, 352], [1556, 398], [1547, 450], [1520, 540], [1480, 625], [1430, 722], [1380, 815], [1345, 880], [1285, 908], [1180, 910], [1050, 908], [900, 908], [790, 910], [715, 913], [620, 914], [510, 900], [455, 850], [434, 795], [437, 745], [470, 698], [520, 665], [605, 652], [650, 615], [670, 555], [678, 490], [696, 445], [740, 415], [800, 393]].map(q => [790 - q[0], 910 - q[1]]),
       env: { sun: [.55, .8, -.4], sunC: [.72, .64, .53], ambS: [.5, .53, .62], ambG: [.4, .36, .33], fog: H(0xf0d9ba), fogR: [92, 278], sky: H(0x8cc3dc), skid: [.1, .1, .13], shSize: 62 },
       road: H(0x444b5a), line: H(0xf3e7cf), edge: H(0xf3e7cf), shoulder: H(0xcfa67a), kA: H(0xa8784e), kB: H(0xb98658), jside: H(0xc99a6b), post: H(0xe2703a),
       flat: H(0xe6c398), flat2: H(0xf0d3ab), steep: H(0xc78f62)
@@ -61,8 +63,8 @@
     maestrale: { kind: 'travi', n: 7, h: 2.9, pw: 1, gap: 4, dep: 2.6, lungo: 150, water: H(0x2b7f9c), bank: H(0x8d8b84) },
     scirocco: { kind: 'strada', n: 5, h: 2.1, pw: 1.5, gap: 4, dep: 2.1, lungo: 0, water: H(0x35aca8), bank: H(0xb98a52) },
     tramontana: [
-      { kind: 'strada', da: .045, n: 5, h: 2.3, pw: 1.5, gap: 4, dep: 2.1, lungo: 0, water: H(0x46b3bd), bank: H(0xc08a5e) },
-      { kind: 'assi', da: .207, n: 7, h: 2.8, pw: 1, gap: 4, dep: 2.3, lungo: 84, water: H(0x46b3bd), bank: H(0xc08a5e) }
+      { kind: 'assi', da: .41, n: 7, h: 2.8, pw: 1, gap: 4, dep: 2.3, lungo: 84, water: H(0x46b3bd), bank: H(0xc08a5e) },
+      { kind: 'strada', da: .605, n: 5, h: 2.3, pw: 1.5, gap: 4, dep: 2.1, lungo: 0, water: H(0x46b3bd), bank: H(0xc08a5e) }
     ],
     libeccio: { kind: 'tronchi', n: 5, h: 2.3, pw: 1.25, gap: 4, dep: 2, lungo: 0, water: H(0x3f93ad), bank: H(0x8f7448) }
   };
@@ -351,7 +353,7 @@
   const DRESS = {
     maestrale: { one: [['magazzino', .1], ['magazzino', .62], ['camion', .05], ['camion', .36], ['camion', .8], ['muletto', .16], ['muletto', .7], ['ufficio', .03], ['ufficio', .5], ['serbatoio', .22], ['serbatoio', .235], ['serbatoio', .92], ['guardiola', .97], ['guardiola', .72], ['torreRadio', .3], ['tubi', .44], ['tubi', .85], ['bobina', .12], ['bobina', .56]], near: [['pallet', 4], ['bobina', 2], ['tubi', 1], ['faroTorre', 3], ['muletto', 1], ['camion', 2]], far: [['magazzino', 3], ['camion', 2], ['pallet', 3], ['faroTorre', 2]], step: 24, n: 70 },
     scirocco: { one: [['stazione', .06], ['mesa', .17], ['mesa', .3], ['mesa', .45], ['mesa', .58], ['mesa', .72], ['mesa', .9], ['guglia', .22], ['guglia', .5], ['relitto', .1], ['relitto', .65], ['ossa', .36], ['cartello', .95], ['motel', .12], ['cartellone', .03], ['cartellone', .4], ['cartellone', .8], ['torreAcqua', .15], ['torreAcqua', .62], ['casa', .27], ['casa', .29], ['casa', .55], ['roulotte', .35], ['roulotte', .77]], near: [['roccia', 4], ['cactus', 5], ['arbusto', 8], ['guglia', .4], ['ossa', .3]], far: [['mesa', 2], ['guglia', 2], ['roccia', 5], ['cactus', 6], ['arbusto', 7]], step: 5, n: 330 },
-    tramontana: { one: [['compressori', .13], ['sfera', .21], ['sfera', .235], ['colonna', .05], ['colonna', .07], ['colonna', .44], ['colonna', .6], ['colonna', .62], ['fiaccola', .3], ['fiaccola', .72], ['roulotte', .37], ['roulotte', .85], ['ufficioCantiere', .53], ['contenitore', .17], ['contenitore', .55], ['contenitore', .9], ['valvole', .1], ['valvole', .4], ['valvole', .67], ['valvole', .8], ['tubi', .03], ['tubi', .33], ['tubi', .58], ['tubi', .93], ['spezzone', .15], ['spezzone', .27], ['spezzone', .48], ['spezzone', .75], ['camion', .46], ['ribaltabile', .65], ['fariCantiere', .5], ['fariCantiere', .78], ['mucchio', .64], ['relitto', .87], ['torreRadio', .96], ['rupe', .25], ['rupe', .42], ['rupe', .7]], near: [['alberoSecco', 4], ['arbusto', 6], ['sasso', 5], ['spezzone', .5]], far: [['rupe', 2.4], ['alberoSecco', 5], ['arbusto', 7], ['sasso', 7], ['spezzone', .8], ['contenitore', .4]], step: 5, n: 330 },
+    tramontana: { one: [['compressori', .545], ['sfera', .465], ['sfera', .44], ['colonna', .625], ['colonna', .605], ['colonna', .235], ['colonna', .075], ['colonna', .055], ['fiaccola', .375], ['fiaccola', .955], ['roulotte', .305], ['roulotte', .825], ['ufficioCantiere', .145], ['contenitore', .505], ['contenitore', .125], ['contenitore', .775], ['valvole', .575], ['valvole', .275], ['valvole', .005], ['valvole', .875], ['tubi', .645], ['tubi', .345], ['tubi', .095], ['tubi', .745], ['spezzone', .525], ['spezzone', .405], ['spezzone', .195], ['spezzone', .925], ['camion', .215], ['ribaltabile', .025], ['fariCantiere', .175], ['fariCantiere', .895], ['mucchio', .035], ['relitto', .805], ['torreRadio', .715], ['rupe', .425], ['rupe', .255], ['rupe', .975]], near: [['alberoSecco', 4], ['arbusto', 6], ['sasso', 5], ['spezzone', .5]], far: [['rupe', 2.4], ['alberoSecco', 5], ['arbusto', 7], ['sasso', 7], ['spezzone', .8], ['contenitore', .4]], step: 5, n: 330 },
     libeccio: { one: [['granaio', .05], ['silo', .075], ['silo', .085], ['stalla', .36], ['granaio', .68], ['silo', .7], ['trattore', .12], ['trattore', .5], ['balle', .2], ['balle', .6], ['spaventapasseri', .3], ['spaventapasseri', .8], ['casale', .16], ['casale', .56], ['serra', .26], ['serra', .92], ['pozzo', .14], ['pozzo', .66], ['pollaio', .4], ['pollaio', .78], ['carro', .09], ['carro', .45], ['arnie', .33], ['arnie', .86]], near: [['balla', 4], ['albero', 3], ['cespuglio', 5], ['girasoli', 2], ['balle', 1]], far: [['albero', 9], ['balla', 5], ['mucca', 4], ['steccato', 3], ['cespuglio', 5], ['stalla', .3]], step: 9, n: 260 }
   };
   const choose = (l, r) => { let t = r() * l.reduce((a, b) => a + b[1], 0); for (const e of l) if ((t -= e[1]) <= 0) return e[0]; return l[0][0]; };
@@ -435,13 +437,16 @@
     /* s e' su una rampa, sul vuoto o entro m metri dopo? */
     const sulSalto = (s, m) => salti.some(v => ((s - v.S0) % L + L) % L < v.SL + v.J.gap * ds + m);
     const base = (x, z) => SAND ? nz(x / 150, z / 150) * 7 : GAS ? nz(x / 160, z / 160) * 6 : FARM ? nz(x / 150 + 9, z / 150) * 5 : 0;
-    let pond = null; /* stagno: il posto piu' vicino alla pista tra quelli oltre LIM */
-    if (FARM || GAS) { const VS = (D.vasca || [-60, 45]).map(v => v / K); let b = 1e9; for (let x = bounds.minX + 40; x < bounds.maxX - 40; x += 6) for (let z = bounds.minZ + 40; z < bounds.maxZ - 40; z += 6) { const e = edge(x, z), v = e + Math.abs(x - VS[0]) * .2 + Math.abs(z - VS[1]) * .2; if (e > LIM - W + 11 && v < b && pitD(x, z) > 40) { b = v; pond = [x, z]; } } }
+    const daFoto = q => [(D.foto[0] - q[0]) * SG / K, (D.foto[1] - q[1]) * SG / K]; /* dai punti della foto alle misure al naturale */
+    let pond = null, PX = 1, PZ = 1; /* stagno: dove dice lago, allungato di PX e PZ, oppure il posto piu' vicino alla pista tra quelli oltre LIM */
+    const pondD = (x, z) => Math.hypot((x - pond[0]) / PX, (z - pond[1]) / PZ);
+    if (D.lago) { pond = daFoto(D.lago); PX = D.lago[2] * SG / K / 9.6; PZ = D.lago[3] * SG / K / 9.6; }
+    else if (FARM) { const VS = [-60, 45].map(v => v / K); let b = 1e9; for (let x = bounds.minX + 40; x < bounds.maxX - 40; x += 6) for (let z = bounds.minZ + 40; z < bounds.maxZ - 40; z += 6) { const e = edge(x, z), v = e + Math.abs(x - VS[0]) * .2 + Math.abs(z - VS[1]) * .2; if (e > LIM - W + 11 && v < b && pitD(x, z) > 40) { b = v; pond = [x, z]; } } }
     const field = (x, z, e) => {
       let y = base(x, z);
       if (SAND) y += Q.smooth(LIM - W + 4, 70, e) * nz(x / 24, z / 24) * 5;
       else if (GAS) y += Q.smooth(LIM - W + 4, 80, e) * nz(x / 30 + 7, z / 30) * 7;
-      if (pond) y = Q.lerp(base(pond[0], pond[1]), y, Q.smooth(13, 27, Math.hypot(x - pond[0], z - pond[1])));
+      if (pond) y = Q.lerp(base(pond[0], pond[1]), y, Q.smooth(13, 27, pondD(x, z)));
       if (!PORTO) for (const v of salti) y = Q.lerp(base(v.VC[0], v.VC[1]), y, Q.smooth(12, 36, v.pitD(x, z))); /* piano attorno all'acqua */
       return y;
     };
@@ -635,6 +640,15 @@
     const parte = f => { const g = new Q.Geo(); f(g); g.m = null; const m = g.mesh(); if (m) extra.push(m); return m; };
     const cell = (x, z) => { const k = Math.floor(x / 64) + ',' + Math.floor(z / 64); let g = cells.get(k); if (!g) cells.set(k, g = new Q.Geo()); return g; };
     for (const v of salti) for (let i = v.i0; i <= v.iB + 1; i++) for (const s of [-1, 1]) { const q = lato(i, s * (W + 3)); placed.push([q[0], q[1], 3.4]); } /* fianchi delle rampe liberi */
+    /* scorciatoia: rampetta di tronchi sul bordo interno della curva. Da x,z (inizio) verso th; corridoio di volo sgombro */
+    const rampette = [];
+    if (D.scorciatoia) {
+      const c = D.scorciatoia, m = daFoto(c.da), t = daFoto(c.a), th = Math.atan2(t[0] - m[0], t[1] - m[1]), len = c.len / K, R = { th, len, hw: c.hw / K, h: c.h / K, sn: Math.sin(th), cs: Math.cos(th) };
+      R.x = m[0] - R.sn * len / 2; R.z = m[1] - R.cs * len / 2; rampette.push(R);
+      for (let a = -8; a < Math.hypot(t[0] - R.x, t[1] - R.z); a += 3) placed.push([R.x + R.sn * a, R.z + R.cs * a, 4.2]);
+    }
+    if (D.lago) for (const u of [-1, -.5, 0, .5, 1]) { const a = 9.6 * PX, b = 9.6 * PZ; placed.push([pond[0] + u * Math.max(0, a - b), pond[1], b + 2.5]); }
+    if (D.ruspa) placed.push([...daFoto(D.ruspa), 7]);
     const libero = (x, z, rad) => { for (const o of placed) { const a = o[0] - x, b = o[1] - z, c = o[2] + rad; if (a * a + b * b < c * c) return false; } return true; };
     const free = (x, z, rad) => pitD(x, z) > rad * .7 + 1.5 && libero(x, z, rad);
     /* un oggetto alto h non deve coprire l'asfalto visto dalla camera, che guarda verso +x +z dall'alto */
@@ -691,7 +705,7 @@
 
     if (SAND || GAS) { /* linea telefonica sul lato esterno */
       let prev = null; const o = OUT * (W + 7);
-      for (let s = L * (GAS ? .29 : .52); s < L * (GAS ? .6 : .97); s += 27) {
+      for (let s = L * (GAS ? .085 : .52); s < L * (GAS ? .385 : .97); s += 27) {
         const q = pos(s, o), g = cell(q[0], q[2]), h = at(s).th; if (pitD(q[0], q[2]) < 2) continue; g.at(q[0], q[1], q[2], h); S.palo(g); g.m = null; placed.push([q[0], q[2], .8]); solid({ x: q[0], z: q[2], c: .35 });
         const tip = [-1.1, 1.1].map(u => [q[0] + Math.cos(h) * u, q[1] + 6.85, q[2] - Math.sin(h) * u]);
         if (prev) for (let k = 0; k < 2; k++) for (let i = 0; i < 4; i++) { const f = u => { const a = prev[k], b = tip[k]; return [Q.lerp(a[0], b[0], u), Q.lerp(a[1], b[1], u) - 3.2 * u * (1 - u), Q.lerp(a[2], b[2], u)]; }; rod(g, f(i / 4), f((i + 1) / 4), .05, INK, 3, false); }
@@ -714,7 +728,7 @@
           for (const v of [-1.9, 1.9]) { rod(g, P(u, gy - .4, v), P(u, Y - R * .6, v * .22), .15, STEEL, 4); rod(g, P(u, gy + 2.6, v * .68), P(u, gy + 2.6, 0), .1, STEEL, 4); } g.at(F0[0], gy - .5, F0[2], a).box(0, 0, 0, 5, .75, 1.9, CEM); g.m = null;
           let v = u, y = y0; const nuovi = [[F0[0], F0[2], 2.6]];
           for (let k = 0; k * 4 < len; k++) {
-            const w = v + s * 4, c = P(w, 0), m = P((v + w) / 2, 0); if (ed(w) < 5.4 || pitD(c[0], c[2]) < 4 || !libero(m[0], m[2], 1.6) || c[0] < bounds.minX + 8 || c[2] < bounds.minZ + 8 || c[0] > bounds.maxX - 8 || c[2] > bounds.maxZ - 8 || pond && Math.hypot(m[0] - pond[0], m[2] - pond[1]) < 13) break;
+            const w = v + s * 4, c = P(w, 0), m = P((v + w) / 2, 0); if (ed(w) < 5.4 || pitD(c[0], c[2]) < 4 || !libero(m[0], m[2], 1.6) || c[0] < bounds.minX + 8 || c[2] < bounds.minZ + 8 || c[0] > bounds.maxX - 8 || c[2] > bounds.maxZ - 8 || pond && pondD(m[0], m[2]) < 13) break;
             const y1 = G0(w) + 1.1, A = P(v, y), B = P(w, y1), h = cell(m[0], m[2]); rod(h, A, B, R, Q.shade(col, k & 1 ? 1 : .96), 9, false); if (k & 1) flangia(h, A, B, R, .96); if (k % 2 === 0) { h.at(m[0], ground(m[0], m[2]) - .5, m[2], a).box(0, 0, 0, R * 2.4, 1.1, .8, CEM); h.m = null; }
             solidBox(m[0], m[2], R + .1, 2.1, a); nuovi.push([m[0], m[2], 2.6]); v = w; y = y1;
           }
@@ -739,12 +753,18 @@
     }
 
     if (pond) {
-      const [x, z] = pond, y = ground(x, z) + .07, g = new Q.Geo(), b = new Q.Geo(), n = 14, R = i => 8.6 + 1.3 * Math.sin(i / n * PI2 * 2 + 1) + .7 * Math.sin(i / n * PI2 * 3), P = (i, k = 0) => [x + Math.cos(i / n * PI2) * (R(i) + k), y, z + Math.sin(i / n * PI2) * (R(i) + k)];
+      const [x, z] = pond, y = ground(x, z) + .07, g = new Q.Geo(), b = new Q.Geo(), n = D.lago ? 22 : 14, R = i => 8.6 + 1.3 * Math.sin(i / n * PI2 * 2 + 1) + .7 * Math.sin(i / n * PI2 * 3), P = (i, k = 0) => [x + Math.cos(i / n * PI2) * (R(i) * PX + k), y, z + Math.sin(i / n * PI2) * (R(i) * PZ + k)];
       for (let i = 0; i < n; i++) {
         g.tri([x, y, z], P(i + 1), P(i), GAS ? H(0x46b3bd) : H(0x3f93ad), 3); b.quad(P(i, -.1), P(i + 1, -.1), P(i + 1, 1.6), P(i, 1.6), GAS ? H(0xc99a6b) : H(0xb79a66));
         if (GAS && i % 3 === 0) { const q = P(i, 1.6); b.at(q[0], q[1], q[2]); S.sasso(b, r); b.m = null; } else if (!GAS && i % 2) { const q = P(i, .9); b.at(q[0], q[1], q[2]); for (let k = 0; k < 5; k++) b.cone((r() - .5) * 1.4, -.1, (r() - .5) * 1.4, .08, 0, 1 + r() * .7, 3, H(0x6f8f3f)); b.cone(.8, -.2, .3, .5, .3, .5, 5, H(0xa8a294)); b.m = null; }
       }
       push(g, true); push(b); placed.push([x, z, 12]);
+    }
+    for (const c of rampette) { /* tronchi per il lungo, appoggiati su tronchi di traverso */
+      const g = new Q.Geo(), T = [H(0x9a7348), H(0x86623d), H(0xab8355), H(0x7a5a3a)], P = (a, b, y) => { const x = c.x + c.sn * a - c.cs * b, z = c.z + c.cs * a + c.sn * b; return [x, ground(x, z) + y, z]; }, q = a => c.h * a / c.len, n = 7, R = c.hw / n;
+      for (let i = 0; i < n; i++) { const b = -c.hw + R * (2 * i + 1), e = r() * .5, col = T[(i * 3 + 1) % 4]; for (let k = 0; k < 4; k++) { const a0 = k ? c.len * k / 4 : -.5 - r() * .3, a1 = k < 3 ? c.len * (k + 1) / 4 : c.len + e; rod(g, P(a0, b, q(a0) - R + .06), P(a1, b, q(a1) - R + .06), R * 1.04, col, 8, true); } const f = P(c.len + e, b, q(c.len + e) - R + .06); rod(g, f, [f[0] + c.sn * .03, f[1], f[2] + c.cs * .03], R * .72, H(0xd9b67e), 8); }
+      for (const u of [.45, .72, .97]) { const a = c.len * u, top = q(a) - 2 * R; for (let y = top - .26; y > -.3; y -= .5) rod(g, P(a, -c.hw - .5, y), P(a, c.hw + .5, y), .27, T[3], 7); for (const s of [-1, 1]) rod(g, P(a, s * (c.hw + .25), -.4), P(a, s * (c.hw + .25), q(a) + .35), .15, T[0], 5); }
+      push(g);
     }
 
     /* ---- macchinari al lavoro e parti che si muovono ---- */
@@ -774,7 +794,11 @@
         }
         for (const fr of [.29, .82]) pompaPetrolio(fr);
         const ruspa = parte(g => { for (const s of [-1.1, 1.1]) g.box(s, 0, 0, .6, 1, 3.8, INK); g.box(0, .7, .4, 1.7, 1, 2.6, CANTIERE).box(0, 1.6, -.9, 1.6, 1.3, 1.4, GLASS).box(0, 2.9, -.9, 1.8, .14, 1.6, CANTIERE).box(0, 0, 2.7, 3.6, 1.3, .3, STEEL).box(0, 3, -.9, .3, .25, .3, H(0xff9a2a), 1); for (const s of [-1.1, 1.1]) rod(g, [s, .6, .5], [s, .5, 2.6], .12, CANTIERE, 4); });
-        giro(.35, ruspa, 7, .5); giro(.88, ruspa, 7, .45);
+        giro(.325, ruspa, 7, .5); giro(.795, ruspa, 7, .45);
+        if (D.ruspa) { /* al lavoro dentro la curva, a portata delle auto: e' un ostacolo solido */
+          const [x, z] = daFoto(D.ruspa), h = 2.2, sn = Math.sin(h), cs = Math.cos(h), k = cell(x, z); solidBox(x, z, 2.3, 4.2, h); for (const [u, v] of [[-1.2, 7.2], [1.6, 7.8]]) { const a = x + sn * v + cs * u, b = z + cs * v - sn * u; k.at(a, ground(a, b), b); S.mucchio(k, r); k.m = null; }
+          anima(x, z, 12, ruspa, t => { const u = 1.1 * Math.sin(t * .8); return M.trs(x + sn * u, ground(x, z) + .03 + .02 * Math.sin(t * 40), z + cs * u, h, 0, 0, 1.35); });
+        }
         /* scintille dei saldatori sulle condotte */
         const lampo = parte(g => g.box(0, 0, 0, .5, .5, .5, H(0xdff2ff), 1)); for (const e of D.bordo) for (const f of [Q.lerp(e[0], e[1], .3), Q.lerp(e[0], e[1], .8)]) { const c = row(Math.round(f * N), e[2] * OUT * (W + e[4]), 1.1); anima(c[0], c[2], 4, lampo, t => { const on = Math.sin(t * .9 + f * 90) > 0 && Math.sin(t * 61 + f * 7) * Math.sin(t * 37) > .1; const s = on ? .6 + .7 * Math.abs(Math.sin(t * 83)) : .001; return M.trs(c[0], c[1], c[2], t * 9, 0, 0, s); }); }
       } else if (PORTO) {
@@ -899,6 +923,12 @@
     const LG = L * K, dG = ds * K, WG = W * K, LMG = LIM * K, varchi = salti.map(v => ({ s0: v.iA * dG, s1: v.iB * dG, dep: v.J.dep * K, col: v.J.water }));
     return {
       id, def, env: D.env, N, L: LG, ds: dG, p, W: WG, LIM: LMG, statics, anim, props, jumps, bounds: Object.fromEntries(Object.entries(bounds).map(([k, v]) => [k, v * K])), minR: minR * K, minSep: minSep * K,
+      rampette: rampette.map(c => ({ x: c.x * K, z: c.z * K, th: c.th, len: c.len * K, hw: c.hw * K, h: c.h * K })),
+      /* rampetta sotto quel punto (o la sabbia battuta subito prima): quota, pendenza, direzione */
+      rampetta: rampette.length ? (x, z) => { for (const c of rampette) { const dx = x / K - c.x, dz = z / K - c.z, a = dx * c.sn + dz * c.cs, b = dz * c.sn - dx * c.cs; if (Math.abs(b) <= c.hw + .3 && a > -8 && a <= c.len) return { h: Math.max(0, a / c.len) * c.h * K, sl: a > 0 ? c.h / c.len : 0, th: c.th }; } return null; } : null,
+      /* sabbia molle tra la rampetta e la strada: chi salta corto, o taglia senza saltare, affonda */
+      molle: rampette.length ? (x, z) => { for (const c of rampette) { const dx = x / K - c.x, dz = z / K - c.z, a = (dx * c.sn + dz * c.cs) * K, b = (dz * c.sn - dx * c.cs) * K; if (a > c.len * K && a < 62 && Math.abs(b) < 11) return true; } return false; } : null,
+      guado: D.lago ? (x, z) => pondD(x / K, z / K) < 8.6 : null, /* acqua bassa: si passa, ma piano */
       varchi, /* un vuoto per salto, in ordine lungo il giro */
       ramp: (s, off) => { for (const v of salti) { const d = v.inRamp(s / K); if (d >= 0) return v.prof(d) * v.fo(off / K) * K; } return 0; },
       slope: s => { for (const v of salti) if (v.inRamp(s / K) >= 0) return v.slope(s / K); return 0; },
@@ -906,7 +936,7 @@
       start: i => inizio[i],
       at: s => { const f = (((s % LG) + LG) % LG) / dG, i = Math.floor(f); return seg(i % N, f - i); },
       locate: (x, z, hint) => locate(x, z, hint, dG, LMG),
-      surf: (x, z, l) => (ground(x / K, z / K) + LIFT * (1 - Q.smooth(W, W + 2.2, Math.abs(l.off) / K))) * K,
+      surf: (x, z, l) => (ground(x / K, z / K) + LIFT * (1 - Q.smooth(W, W + 2.2, Math.abs(l.off) / K)) - (D.lago ? .4 * (1 - Q.smooth(7.6, 9.2, pondD(x / K, z / K))) : 0)) * K,
       hit: (x, z, rad) => { const h = hit(x / K, z / K, rad / K); if (h) h.over *= K; return h; },
       free() { statics.concat(extra).forEach(Q.R.free); statics.length = extra.length = anim.length = props.length = 0; }
     };
