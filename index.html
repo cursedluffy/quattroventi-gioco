@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#14233b">
+<title>Quattroventi</title>
+<meta name="claude:search" content="Quattroventi, gioco di corse arcade low poly originale con visuale isometrica. Gare da quattro a otto auto su quattro piste: porto con i container, deserto rosso, gasdotto e fattoria. Le derapate caricano il nitro. Ha carriera a stelle, gara veloce, prova a tempo con tre corone, sfida del giorno e officina. L'auto accelera da sola: si gioca in orizzontale toccando i lati dello schermo, oppure con la tastiera.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<canvas id="gl" aria-label="Scena di gioco"></canvas>
+
+<div id="hud" hidden>
+  <div id="hFuoco" aria-hidden="true"></div>
+  <div id="pads">
+    <!-- due colonne ai lati: freccia di sterzo in basso, nitro subito sopra tra due linee sottili. Si puo' toccare ovunque nella zona -->
+    <svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs>
+      <linearGradient id="oro" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ffc21f"/><stop offset="1" stop-color="#fff0a0"/></linearGradient>
+      <symbol id="frec" viewBox="0 0 64 56"><path fill="#fff" d="M30 3 3 28l27 25V38h31V18H30z"/></symbol>
+      <symbol id="nitro" viewBox="0 0 64 88"><path fill="url(#oro)" d="M35 1c3 9 13 14 17 26-6-5-13-7-20-7s-15 3-20 8C13 19 20 16 23 8c2 3 3 5 5 6 4-3 5-8 7-13z"/><circle cx="32" cy="54" r="27" fill="none" stroke="url(#oro)" stroke-width="5.5"/><path fill="url(#oro)" d="M34 35c2 8 11 12 11 22a13 13 0 0 1-26 0c0-6 4-9 6-13 1 3 2 5 4 6 3-5 2-10 5-15z"/></symbol>
+    </defs></svg>
+    <div class="pad" id="padL">
+      <div class="zona alta" id="bTurboL" aria-label="Nitro"><b class="tasto"><svg aria-hidden="true"><use href="#nitro"/></svg></b></div>
+      <div class="zona" id="stL" aria-label="Sterza a sinistra"><b class="tasto"><svg aria-hidden="true"><use href="#frec"/></svg></b></div>
+    </div>
+    <div class="pad" id="padR">
+      <div class="zona alta" id="bTurboR" aria-label="Nitro"><b class="tasto"><svg aria-hidden="true"><use href="#nitro"/></svg></b></div>
+      <div class="zona" id="stR" aria-label="Sterza a destra"><b class="tasto"><svg aria-hidden="true"><use href="#frec"/></svg></b></div>
+    </div>
+  </div>
+  <div id="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <div id="hInfo">
+    <div id="hPos"><b id="hPosN">1</b><span id="hPosT">/4</span></div>
+    <div id="hLap">Giro <b id="hLapN">1/3</b></div>
+  </div>
+  <div id="hTime"><b id="hTimeN">0:00.00</b><small id="hBest"></small></div>
+  <canvas id="hMap" width="240" height="240" aria-hidden="true"></canvas>
+  <button id="bPause" aria-label="Pausa"></button>
+  <button id="bAgain" aria-label="Ricomincia"></button>
+  <div id="hVela" aria-label="Carica del nitro">
+    <div class="pen"><i></i></div><div class="pen"><i></i></div><div class="pen"><i></i></div>
+  </div>
+  <div id="hBig" aria-live="polite"></div>
+  <div id="hToast" aria-live="polite"></div>
+  <div id="hWrong">Contromano</div>
+  <div id="hTip" aria-live="polite" hidden></div>
+</div>
+
+<main id="screen"></main>
+
+<div id="rotate"><div><svg viewBox="0 0 64 64" width="72" height="72" fill="none" stroke="#f3e9d2" stroke-width="3"><rect x="8" y="24" width="48" height="28" rx="3"/><path d="M18 16c4-7 18-9 26-2M44 14l1-8M44 14l-8 1" stroke="#ffc53a"/></svg><p>Ruota il telefono in orizzontale<br>o tocca qui</p></div></div>
+
+<script src="js/core.js"></script>
+<script src="js/carmesh.js"></script>
+<script src="js/models.js"></script>
+<script src="js/track.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/tune.js"></script>
+<script src="js/race.js"></script>
+<script src="js/progress.js"></script>
+<script src="js/net.js"></script>
+<script src="js/ui.js"></script>
+</body>
+</html>
