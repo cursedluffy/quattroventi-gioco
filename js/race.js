@@ -651,10 +651,10 @@ Q.Race = (() => {
       C.fov = damp(C.fov, .95 + v * .0022 + (p.boost > 0 ? .09 : 0) - (p.drift ? .04 : 0), 5, dt);
     }
 
-    /* angolo fisso a 45 gradi sulla pianta: segue l'auto senza ruotare e anticipa nella direzione di marcia.
+    /* angolo fisso sulla pianta (T.vista, di norma 45 gradi): segue l'auto senza ruotare e anticipa nella direzione di marcia.
        Verso il basso dello schermo si vede meno strada, quindi li' l'anticipo e' maggiore. */
     cameraIso(dt) {
-      const p = this.player, C = this.cam, v = p.speed, P = this.tp, YAW = Math.PI / 4, EL = .84, FOV = .42;
+      const p = this.player, C = this.cam, v = p.speed, P = this.tp, YAW = this.T.vista === undefined ? Math.PI / 4 : this.T.vista, EL = .84, FOV = .42;
       this.shake = Math.max(0, this.shake - dt * 1.8);
       C.end = this.state === 'end' ? Math.min(1, C.end + dt * .7) : 0;
       const e = smooth(0, 1, C.end), intro = this.state === 'count' ? smooth(1.2, 3.6, this.countdown) : 0, s = Math.sin(YAW), c = Math.cos(YAW);

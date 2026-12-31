@@ -7,7 +7,7 @@
      collisioni) si ingrandisce di K, cosi' curve e velocita' della gara restano le stesse e auto e scenario si vedono grandi.
      Punti di controllo (moltiplicati per sc), R_MIN e altezze di JUMP sono invece in misure di gara */
   const K = 1.5;
-  const VX = Math.SQRT1_2, VZ = Math.SQRT1_2;                 /* direzione orizzontale dello sguardo della camera */
+  const VISTA = Math.PI / 4;                                  /* direzione in cui guarda la camera, sulla pianta; una pista puo' averne una sua (vista) */
 
   Q.TRACKS = [
     { id: 'maestrale', name: 'Porto Container', laps: 4, cars: 4, thumb: [H(0x2f86a6), H(0xb9b8b0), H(0xd9532f)],
@@ -37,14 +37,14 @@
       flat: H(0xd9a06c), flat2: H(0xe6b684), steep: H(0xb9623a)
     },
     tramontana: {
-      seed: 41, sc: .325, rmin: 30, W: 7.8, LIM: 17.2,
-      ponti: [[.05, -.25, .9, 0, 60, 40], [.206, .15, .7, 1, 40, 90], [.223, .15, .9, 0, 40, 90], [.35, -.2, .9, 0, 60, 44], [.55, .2, .9, 0, 60, 40]],
-      bordo: [[.075, .145, 1, .6, 4.6, 1], [.255, .315, 1, .7, 4.6, 0], [.505, .535, 1, .7, 4.6, 0], [.705, .775, 1, .7, 4.6, 0]], /* condotte che scavalcano: [punto del giro, obliquita', raggio, ocra, lunghezza a terra dai due lati]; lungo la strada: [da, a, lato, raggio, distanza, ocra] */
+      seed: 41, sc: .325, rmin: 30, W: 7.8, LIM: 17.2, vista: .05, /* quasi come la minimappa: il rettilineo in basso si vede orizzontale */
+      ponti: [[.048, -.25, .9, 0, 60, 40], [.198, .15, .7, 1, 40, 90], [.214, .15, .9, 0, 40, 90], [.335, -.2, .9, 0, 60, 44], [.529, .2, .9, 0, 60, 40]],
+      bordo: [[.072, .139, 1, .6, 4.6, 1], [.245, .302, 1, .7, 4.6, 0], [.485, .514, 1, .7, 4.6, 0], [.678, .745, 1, .7, 4.6, 0]], /* condotte che scavalcano: [punto del giro, obliquita', raggio, ocra, lunghezza a terra dai due lati]; lungo la strada: [da, a, lato, raggio, distanza, ocra] */
       /* ricalcato da un disegno a mano su carta a quadretti: [colonna, riga] in punti della foto, nel verso di marcia: traguardo in alto a sinistra, due gobbe, obliquo a destra,
          rettilineo in basso, curva a sinistra. Negli stessi punti: lago [colonna, riga, semiassi], ruspa, scorciatoia (centro della rampetta, dove punta; lunghezza, mezza larghezza e altezza in misure di gara) */
-      foto: [790, 910], lago: [596, 785, 95, 61], ruspa: [1447, 410], scorciatoia: { da: [718, 545], a: [802, 402], len: 12, hw: 3.9, h: .75 },
-      pts: [[826, 350], [865, 268], [920, 188], [990, 152], [1065, 190], [1110, 268], [1145, 365], [1172, 445], [1215, 500], [1268, 450], [1310, 398], [1370, 354], [1432, 335], [1505, 352], [1556, 398], [1547, 450], [1520, 540], [1480, 625], [1430, 722], [1380, 815], [1345, 880], [1285, 908], [1180, 910], [1050, 908], [900, 908], [790, 910], [715, 913], [620, 914], [510, 900], [455, 850], [434, 795], [437, 745], [470, 698], [520, 665], [605, 652], [650, 615], [670, 555], [678, 490], [696, 445], [740, 415], [800, 393]].map(q => [790 - q[0], 910 - q[1]]),
-      env: { sun: [.55, .8, -.4], sunC: [.72, .64, .53], ambS: [.5, .53, .62], ambG: [.4, .36, .33], fog: H(0xf0d9ba), fogR: [92, 278], sky: H(0x8cc3dc), skid: [.1, .1, .13], shSize: 62 },
+      foto: [790, 910], lago: [580, 806, 70, 42], ruspa: [1447, 410], scorciatoia: { da: [651, 566], a: [796, 380], len: 12, hw: 3.9, h: 1.15 },
+      pts: [[886, 212], [908, 169], [948, 92], [1010, 38], [1082, 68], [1124, 160], [1152, 290], [1177, 420], [1215, 500], [1268, 450], [1310, 398], [1370, 354], [1432, 335], [1505, 352], [1556, 398], [1547, 450], [1520, 540], [1480, 625], [1430, 722], [1380, 815], [1345, 880], [1285, 908], [1180, 910], [1050, 908], [900, 908], [790, 910], [715, 912], [620, 912], [530, 898], [462, 852], [442, 790], [470, 730], [525, 704], [578, 680], [602, 625], [596, 560], [610, 484], [662, 430], [734, 414], [786, 386], [820, 338]].map(q => [790 - q[0], 910 - q[1]]),
+      env: { sun: [.68, .8, .04], sunC: [.72, .64, .53], ambS: [.5, .53, .62], ambG: [.4, .36, .33], fog: H(0xf0d9ba), fogR: [92, 278], sky: H(0x8cc3dc), skid: [.1, .1, .13], shSize: 62 },
       road: H(0x444b5a), line: H(0xf3e7cf), edge: H(0xf3e7cf), shoulder: H(0xcfa67a), kA: H(0xa8784e), kB: H(0xb98658), jside: H(0xc99a6b), post: H(0xe2703a),
       flat: H(0xe6c398), flat2: H(0xf0d3ab), steep: H(0xc78f62)
     },
@@ -63,8 +63,8 @@
     maestrale: { kind: 'travi', n: 7, h: 2.9, pw: 1, gap: 4, dep: 2.6, lungo: 150, water: H(0x2b7f9c), bank: H(0x8d8b84) },
     scirocco: { kind: 'strada', n: 5, h: 2.1, pw: 1.5, gap: 4, dep: 2.1, lungo: 0, water: H(0x35aca8), bank: H(0xb98a52) },
     tramontana: [
-      { kind: 'assi', da: .41, n: 7, h: 2.8, pw: 1, gap: 4, dep: 2.3, lungo: 84, water: H(0x46b3bd), bank: H(0xc08a5e) },
-      { kind: 'strada', da: .605, n: 5, h: 2.3, pw: 1.5, gap: 4, dep: 2.1, lungo: 0, water: H(0x46b3bd), bank: H(0xc08a5e) }
+      { kind: 'assi', da: .393, n: 7, h: 2.8, pw: 1, gap: 4, dep: 2.3, lungo: 84, water: H(0x46b3bd), bank: H(0xc08a5e) },
+      { kind: 'strada', da: .583, n: 5, h: 2.3, pw: 1.5, gap: 4, dep: 2.1, lungo: 0, water: H(0x46b3bd), bank: H(0xc08a5e) }
     ],
     libeccio: { kind: 'tronchi', n: 5, h: 2.3, pw: 1.25, gap: 4, dep: 2, lungo: 0, water: H(0x3f93ad), bank: H(0x8f7448) }
   };
@@ -353,13 +353,14 @@
   const DRESS = {
     maestrale: { one: [['magazzino', .1], ['magazzino', .62], ['camion', .05], ['camion', .36], ['camion', .8], ['muletto', .16], ['muletto', .7], ['ufficio', .03], ['ufficio', .5], ['serbatoio', .22], ['serbatoio', .235], ['serbatoio', .92], ['guardiola', .97], ['guardiola', .72], ['torreRadio', .3], ['tubi', .44], ['tubi', .85], ['bobina', .12], ['bobina', .56]], near: [['pallet', 4], ['bobina', 2], ['tubi', 1], ['faroTorre', 3], ['muletto', 1], ['camion', 2]], far: [['magazzino', 3], ['camion', 2], ['pallet', 3], ['faroTorre', 2]], step: 24, n: 70 },
     scirocco: { one: [['stazione', .06], ['mesa', .17], ['mesa', .3], ['mesa', .45], ['mesa', .58], ['mesa', .72], ['mesa', .9], ['guglia', .22], ['guglia', .5], ['relitto', .1], ['relitto', .65], ['ossa', .36], ['cartello', .95], ['motel', .12], ['cartellone', .03], ['cartellone', .4], ['cartellone', .8], ['torreAcqua', .15], ['torreAcqua', .62], ['casa', .27], ['casa', .29], ['casa', .55], ['roulotte', .35], ['roulotte', .77]], near: [['roccia', 4], ['cactus', 5], ['arbusto', 8], ['guglia', .4], ['ossa', .3]], far: [['mesa', 2], ['guglia', 2], ['roccia', 5], ['cactus', 6], ['arbusto', 7]], step: 5, n: 330 },
-    tramontana: { one: [['compressori', .545], ['sfera', .465], ['sfera', .44], ['colonna', .625], ['colonna', .605], ['colonna', .235], ['colonna', .075], ['colonna', .055], ['fiaccola', .375], ['fiaccola', .955], ['roulotte', .305], ['roulotte', .825], ['ufficioCantiere', .145], ['contenitore', .505], ['contenitore', .125], ['contenitore', .775], ['valvole', .575], ['valvole', .275], ['valvole', .005], ['valvole', .875], ['tubi', .645], ['tubi', .345], ['tubi', .095], ['tubi', .745], ['spezzone', .525], ['spezzone', .405], ['spezzone', .195], ['spezzone', .925], ['camion', .215], ['ribaltabile', .025], ['fariCantiere', .175], ['fariCantiere', .895], ['mucchio', .035], ['relitto', .805], ['torreRadio', .715], ['rupe', .425], ['rupe', .255], ['rupe', .975]], near: [['alberoSecco', 4], ['arbusto', 6], ['sasso', 5], ['spezzone', .5]], far: [['rupe', 2.4], ['alberoSecco', 5], ['arbusto', 7], ['sasso', 7], ['spezzone', .8], ['contenitore', .4]], step: 5, n: 330 },
+    tramontana: { one: [['compressori', .524], ['sfera', .446], ['sfera', .422], ['colonna', .602], ['colonna', .583], ['colonna', .226], ['colonna', .072], ['colonna', .053], ['fiaccola', .359], ['fiaccola', .926], ['roulotte', .292], ['roulotte', .781], ['ufficioCantiere', .139], ['contenitore', .485], ['contenitore', .12], ['contenitore', .745], ['valvole', .554], ['valvole', .264], ['valvole', .005], ['valvole', .818], ['tubi', .621], ['tubi', .33], ['tubi', .091], ['tubi', .716], ['spezzone', .505], ['spezzone', .388], ['spezzone', .187], ['spezzone', .877], ['camion', .207], ['ribaltabile', .024], ['fariCantiere', .168], ['fariCantiere', .832], ['mucchio', .034], ['relitto', .767], ['torreRadio', .688], ['rupe', .408], ['rupe', .245], ['rupe', .959]], near: [['alberoSecco', 4], ['arbusto', 6], ['sasso', 5], ['spezzone', .5]], far: [['rupe', 2.4], ['alberoSecco', 5], ['arbusto', 7], ['sasso', 7], ['spezzone', .8], ['contenitore', .4]], step: 5, n: 330 },
     libeccio: { one: [['granaio', .05], ['silo', .075], ['silo', .085], ['stalla', .36], ['granaio', .68], ['silo', .7], ['trattore', .12], ['trattore', .5], ['balle', .2], ['balle', .6], ['spaventapasseri', .3], ['spaventapasseri', .8], ['casale', .16], ['casale', .56], ['serra', .26], ['serra', .92], ['pozzo', .14], ['pozzo', .66], ['pollaio', .4], ['pollaio', .78], ['carro', .09], ['carro', .45], ['arnie', .33], ['arnie', .86]], near: [['balla', 4], ['albero', 3], ['cespuglio', 5], ['girasoli', 2], ['balle', 1]], far: [['albero', 9], ['balla', 5], ['mucca', 4], ['steccato', 3], ['cespuglio', 5], ['stalla', .3]], step: 9, n: 260 }
   };
   const choose = (l, r) => { let t = r() * l.reduce((a, b) => a + b[1], 0); for (const e of l) if ((t -= e[1]) <= 0) return e[0]; return l[0][0]; };
   Q.buildTrack = id => {
     const def = Q.TRACKS.find(t => t.id === id) || Q.TRACKS[0], D = DEF[def.id]; id = def.id;
     const { W, LIM } = D, r = Q.rng(D.seed), nz = noise(D.seed), PORTO = id === 'maestrale', SAND = id === 'scirocco', GAS = id === 'tramontana', FARM = id === 'libeccio';
+    const VX = D.vista === undefined ? Math.SQRT1_2 : Math.sin(D.vista), VZ = D.vista === undefined ? Math.SQRT1_2 : Math.cos(D.vista);
     const SG = D.sc, RM = D.rmin || R_MIN, gr = spline(D.pts.map(q => [q[0] * SG, q[1] * SG]), RM), raw = gr.map(q => [q[0] / K, q[1] / K]), N = raw.length, L = gr.L / K, ds = L / N, ix = i => ((i % N) + N) % N;
 
     /* ---- campioni ---- */
@@ -705,7 +706,7 @@
 
     if (SAND || GAS) { /* linea telefonica sul lato esterno */
       let prev = null; const o = OUT * (W + 7);
-      for (let s = L * (GAS ? .085 : .52); s < L * (GAS ? .385 : .97); s += 27) {
+      for (let s = L * (GAS ? .082 : .52); s < L * (GAS ? .369 : .97); s += 27) {
         const q = pos(s, o), g = cell(q[0], q[2]), h = at(s).th; if (pitD(q[0], q[2]) < 2) continue; g.at(q[0], q[1], q[2], h); S.palo(g); g.m = null; placed.push([q[0], q[2], .8]); solid({ x: q[0], z: q[2], c: .35 });
         const tip = [-1.1, 1.1].map(u => [q[0] + Math.cos(h) * u, q[1] + 6.85, q[2] - Math.sin(h) * u]);
         if (prev) for (let k = 0; k < 2; k++) for (let i = 0; i < 4; i++) { const f = u => { const a = prev[k], b = tip[k]; return [Q.lerp(a[0], b[0], u), Q.lerp(a[1], b[1], u) - 3.2 * u * (1 - u), Q.lerp(a[2], b[2], u)]; }; rod(g, f(i / 4), f((i + 1) / 4), .05, INK, 3, false); }
@@ -780,7 +781,7 @@
         const casa = parte(g => { g.box(0, 0, -.5, 2.7, 1.2, 3.4, CANTIERE).box(0, .1, -2.2, 2.7, 1.1, .7, INK).box(-.8, 1.2, .3, 1.1, 1.3, 1.5, GLASS).box(-.8, 2.5, .3, 1.2, .14, 1.6, CANTIERE).box(.7, 1.2, -1, .9, .4, 1.2, INK); });
         const braccio = parte(g => { rod(g, [.35, 0, 0], [.35, 1.1, 2.6], .3, CANTIERE, 4); rod(g, [.35, 1.1, 2.6], [.35, .3, 5], .26, CANTIERE, 4); rod(g, [.35, -.2, .5], [.35, .9, 2.4], .1, STEEL, 5); });
         const avam = parte(g => { rod(g, [.35, 0, -.4], [.35, 0, 2.6], .2, CANTIERE, 4); g.box(.35, -.75, 2.5, 1.3, 1, .9, INK).box(.35, -.75, 3, 1.3, .2, .3, STEEL); });
-        for (const fr of [.16, .5, .69]) if (mark('escavatore', fr, [6, 9, 13, 18])) {
+        for (const fr of [.154, .48, .664]) if (mark('escavatore', fr, [6, 9, 13, 18])) {
           const o = last, ph = fr * 60, k = cell(o.x, o.z), per = 9; for (const [a, d] of [[0, 6.6], [1.9, 6.4]]) { const x = o.x + Math.sin(o.yaw + Math.PI + a) * d, z = o.z + Math.cos(o.yaw + Math.PI + a) * d; if (edge(x, z) > 2) { k.at(x, ground(x, z), z); S.mucchio(k, r); k.m = null; } }
           const moto = t => { const u = ((t + ph) % per) / per, sw = Q.smooth(.32, .48, u) - Q.smooth(.68, .86, u), al = Q.smooth(.2, .34, u) - Q.smooth(.84, .98, u), cu = Q.smooth(.05, .28, u) - Q.smooth(.5, .62, u), B = M.trs(o.x, o.y + 1, o.z, o.yaw + Math.PI + 1.9 * sw); return [B, M.mul(B, M.trs(0, .8, 1.1, 0, -.15 - .45 * al)), -.1 + cu * .75]; };
           anima(o.x, o.z, 10, casa, t => moto(t)[0]); anima(o.x, o.z, 10, braccio, t => moto(t)[1]); anima(o.x, o.z, 10, avam, t => { const m = moto(t); return M.mul(m[1], M.trs(0, .3, 5, 0, 1.25 + m[2])); });
@@ -788,13 +789,13 @@
         /* autogru cingolata: la torretta gira e il braccio cala un tubo */
         const torretta = parte(g => { g.box(0, 0, -.6, 3, 1.7, 4.4, GIALLO).box(0, .2, -3, 3.1, 1.5, .9, INK).box(-1, 1.7, 1, 1.2, 1.4, 1.5, GLASS).box(-1, 3.1, 1, 1.3, .14, 1.6, GIALLO); const A = [.5, .9, 1.4], B = [.5, 11.6, 8.6]; for (const s of [-.42, .42]) for (const h of [-.3, .3]) rod(g, [A[0] + s, A[1] + h, A[2] - h], [B[0] + s * .5, B[1] + h * .5, B[2] - h * .5], .09, GIALLO, 4); for (let i = 0; i < 9; i++) { const u = i / 9, v = (i + 1) / 9, s = i & 1 ? .4 : -.4, p = (t, k) => [A[0] + k * (1 - t * .5), Q.lerp(A[1], B[1], t), Q.lerp(A[2], B[2], t)]; rod(g, p(u, s), p(v, -s), .06, GIALLO, 3, false); } rod(g, [.5, 3, -2.4], B, .05, INK, 3, false); rod(g, [.5, 1.6, -2.4], [.5, 3, -2.4], .12, GIALLO, 4); });
         const cavo = parte(g => rod(g, [0, -1, 0], [0, 0, 0], .06, INK, 3, false)), carico = parte(g => { rod(g, [-2.6, -1.3, 0], [2.6, -1.3, 0], .6, H(0x7d9cc6), 9); for (const s of [-1, 1]) { rod(g, [s * 1.7, -.8, 0], [0, 0, 0], .05, INK, 3, false); rod(g, [s * 2.6, -1.3, 0], [s * 2.63, -1.3, 0], .46, INK, 9); } });
-        for (const fr of [.08, .47, .74]) if (mark('autogru', fr, [6, 9, 13, 17])) {
+        for (const fr of [.077, .451, .712]) if (mark('autogru', fr, [6, 9, 13, 17])) {
           const o = last, ph = fr * 50, m = t => { const y = o.yaw + Math.PI + 1.05 * Math.sin(t * .19 + ph), s = Math.sin(y), c = Math.cos(y); return [y, o.x + c * .5 + s * 8.6, o.z - s * .5 + c * 8.6, 5.6 + 3 * Math.sin(t * .43 + ph)]; }, H0 = o.y + 1.2;
           anima(o.x, o.z, 14, torretta, t => M.trs(o.x, H0, o.z, m(t)[0])); anima(o.x, o.z, 14, cavo, t => { const q = m(t); return M.trs(q[1], H0 + 11.6, q[2], 0, 0, 0, 1, q[3], 1); }); anima(o.x, o.z, 14, carico, t => { const q = m(t); return M.trs(q[1], H0 + 11.6 - q[3], q[2], q[0] + .35 * Math.sin(t * .5 + ph)); });
         }
-        for (const fr of [.29, .82]) pompaPetrolio(fr);
+        for (const fr of [.278, .78]) pompaPetrolio(fr);
         const ruspa = parte(g => { for (const s of [-1.1, 1.1]) g.box(s, 0, 0, .6, 1, 3.8, INK); g.box(0, .7, .4, 1.7, 1, 2.6, CANTIERE).box(0, 1.6, -.9, 1.6, 1.3, 1.4, GLASS).box(0, 2.9, -.9, 1.8, .14, 1.6, CANTIERE).box(0, 0, 2.7, 3.6, 1.3, .3, STEEL).box(0, 3, -.9, .3, .25, .3, H(0xff9a2a), 1); for (const s of [-1.1, 1.1]) rod(g, [s, .6, .5], [s, .5, 2.6], .12, CANTIERE, 4); });
-        giro(.325, ruspa, 7, .5); giro(.795, ruspa, 7, .45);
+        giro(.311, ruspa, 7, .5); giro(.76, ruspa, 7, .45);
         if (D.ruspa) { /* al lavoro dentro la curva, a portata delle auto: e' un ostacolo solido */
           const [x, z] = daFoto(D.ruspa), h = 2.2, sn = Math.sin(h), cs = Math.cos(h), k = cell(x, z); solidBox(x, z, 2.3, 4.2, h); for (const [u, v] of [[-1.2, 7.2], [1.6, 7.8]]) { const a = x + sn * v + cs * u, b = z + cs * v - sn * u; k.at(a, ground(a, b), b); S.mucchio(k, r); k.m = null; }
           anima(x, z, 12, ruspa, t => { const u = 1.1 * Math.sin(t * .8); return M.trs(x + sn * u, ground(x, z) + .03 + .02 * Math.sin(t * 40), z + cs * u, h, 0, 0, 1.35); });
@@ -922,7 +923,7 @@
     /* p e' gia' ingrandita: seg e locate lavorano direttamente in misure di gara */
     const LG = L * K, dG = ds * K, WG = W * K, LMG = LIM * K, varchi = salti.map(v => ({ s0: v.iA * dG, s1: v.iB * dG, dep: v.J.dep * K, col: v.J.water }));
     return {
-      id, def, env: D.env, N, L: LG, ds: dG, p, W: WG, LIM: LMG, statics, anim, props, jumps, bounds: Object.fromEntries(Object.entries(bounds).map(([k, v]) => [k, v * K])), minR: minR * K, minSep: minSep * K,
+      id, def, env: D.env, vista: D.vista === undefined ? VISTA : D.vista, N, L: LG, ds: dG, p, W: WG, LIM: LMG, statics, anim, props, jumps, bounds: Object.fromEntries(Object.entries(bounds).map(([k, v]) => [k, v * K])), minR: minR * K, minSep: minSep * K,
       rampette: rampette.map(c => ({ x: c.x * K, z: c.z * K, th: c.th, len: c.len * K, hw: c.hw * K, h: c.h * K })),
       /* rampetta sotto quel punto (o la sabbia battuta subito prima): quota, pendenza, direzione */
       rampetta: rampette.length ? (x, z) => { for (const c of rampette) { const dx = x / K - c.x, dz = z / K - c.z, a = dx * c.sn + dz * c.cs, b = dz * c.sn - dx * c.cs; if (Math.abs(b) <= c.hw + .3 && a > -8 && a <= c.len) return { h: Math.max(0, a / c.len) * c.h * K, sl: a > 0 ? c.h / c.len : 0, th: c.th }; } return null; } : null,
