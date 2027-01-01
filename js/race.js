@@ -9,7 +9,7 @@ Q.Race = (() => {
   const REF_V = 38;                         /* velocita' di riferimento per la carica */
   const AUTO = 1.22;                        /* ingrandimento delle auto in gara, in proporzione alla strada */
   const r2 = v => Math.round(v * 100) / 100;
-  const W1 = [1, 1, 1], ACQUA = [.72, .9, .93], LEAF = [[.55, .72, .2], [.95, .68, .18], [.86, .42, .14], [.72, .78, .28]];
+  const W1 = [1, 1, 1], LEAF = [[.55, .72, .2], [.95, .68, .18], [.86, .42, .14], [.72, .78, .28]];
   /* fiamma: giallo appena esce, poi arancio, poi rosso (u = eta' da 0 a 1) */
   const fire = (u, o) => { const a = Math.min(1, u * 2.2), b = clamp(u * 2 - .8, 0, 1); o[0] = lerp(1.5, 1.05, b); o[1] = lerp(lerp(1.15, .5, a), .13, b); o[2] = lerp(lerp(.35, .08, a), .05, b); return o; }, FC = [0, 0, 0];
 
@@ -235,14 +235,13 @@ Q.Race = (() => {
         if (c.spin <= 0) c.inv = 2;
       }
 
-      const W = T.W, fly = c.fly, out = fly || T.rampetta && T.rampetta(c.x, c.z) ? 0 : Math.abs(c.off) - W, guado = !fly && !!T.guado && T.guado(c.x, c.z), rough = out > .3, spun = c.spin > 0; /* in aria: niente aderenza, niente carica */
+      const W = T.W, fly = c.fly, out = fly || T.rampetta && T.rampetta(c.x, c.z) ? 0 : Math.abs(c.off) - W, rough = out > .3, spun = c.spin > 0; /* in aria: niente aderenza, niente carica */
       const h0 = c.h, v0 = Math.hypot(c.vx, c.vz), dr = I.drift && v0 > 8 && !spun && !fly && Math.abs(c.slip) < 1.1;
 
       /* velocita' massima del momento */
       let vm = P.vmax + 6 * S.vel + .68 * pt.motore;
       if (rough) vm *= lerp(1, Math.min(.97, P.rough + .05 * pt.offroad), smooth(-1.5, 5, out)); /* piu' si esce, piu' si rallenta */
       if (out > 1.5 && c.boost <= 0 && T.molle && T.molle(c.x, c.z)) { vm *= .5; if (!this.silent && v0 > 8 && this.near(c, 75)) this.emit(c.x + (Math.random() - .5) * 2, c.y + .3, c.z + (Math.random() - .5) * 2, c.vx * .3, 2 + Math.random() * 3, c.vz * .3, .7, .4, this.dust, 1.2, 0); }
-      if (guado) { vm *= .72; if (!this.silent && v0 > 6 && this.near(c, 75)) for (let i = 0; i < 2; i++) { const a = Math.random() * TAU; this.emit(c.x + Math.sin(a) * 1.4, c.y + .5, c.z + Math.cos(a) * 1.4, c.vx * .35 + Math.sin(a) * 3, 3 + Math.random() * 3, c.vz * .35 + Math.cos(a) * 3, .5, .3, ACQUA, 0, 14); } }
       if (!fly && !spun) vm *= 1 - P.lose * Math.min(1, Math.abs(c.slip) / P.slipMax); /* segue l'angolo, quindi cala e torna gradualmente */
       if (c.boost > 0) vm *= 1 + P.nitroV + .018 * pt.turbo;
       if (!c.isPlayer) {
@@ -403,11 +402,11 @@ Q.Race = (() => {
     over(c) { const T = this.T, s = this.varco(c).s1 + 7; c.prog += this.ds(s, c.s); c.s = s; c.i = Math.floor(s / T.ds) % T.N; }
     /* caduta in acqua, o nello scavo asciutto: spruzzo e si riparte dall'altra sponda, perdendo circa un secondo */
     splash(c) {
-      const T = this.T, x = c.x, z = c.z, y = c.y, V = this.varco(c), w = Q.mix(V.col, [1, 1, 1], V.secco ? .3 : .55);
+      const T = this.T, x = c.x, z = c.z, y = c.y, V = T.pit && T.pit(x, z) || this.varco(c), w = Q.mix(V.col, [1, 1, 1], V.petrolio ? .04 : V.secco ? .3 : .55);
       c.wet = false; c.tuffi = (c.tuffi || 0) + 1;
       if (!this.silent && this.near(c, 90)) for (let i = 0; i < 34; i++) { const a = Math.random() * TAU, k = 2 + Math.random() * 6; this.emit(x + Math.sin(a), y + .4, z + Math.cos(a), Math.sin(a) * k + c.vx * .12, 5 + Math.random() * 8, Math.cos(a) * k + c.vz * .12, .7 + Math.random() * .5, .3 + Math.random() * .3, w, 0, 17); }
-      this.sound(V.secco ? 'wall' : 'splash', c); if (c.isPlayer) { this.shake = Math.max(this.shake, .4); this.events.push({ t: 'splash', secco: V.secco }); }
-      c.speed = 0; c.boost = 0; this.over(c); this.respawn(c);
+      this.sound(V.secco ? 'wall' : 'splash', c); if (c.isPlayer) { this.shake = Math.max(this.shake, .4); this.events.push({ t: 'splash', secco: V.secco, petrolio: V.petrolio }); }
+      c.speed = 0; c.boost = 0; if (!V.lago) this.over(c); this.respawn(c); /* dal laghetto si riparte dal punto di pista piu' vicino */
     }
 
     laps_(c, dt) {
@@ -506,6 +505,9 @@ Q.Race = (() => {
     /* aria viva attorno alla camera, leggera: polvere, sabbia nel vento, foglie, gabbiani. Dipende solo dal tempo */
     ambient(time, put) {
       const R = this.amb, f = this.cam.foc, y0 = f[1], B = 130, id = this.T.def.id, w = (v, c) => c + (((v - c) % B) + B * 1.5) % B - B / 2;
+      for (const [i, q] of (this.T.gas || []).entries()) if (Math.hypot(q[0] - f[0], q[2] - f[2]) < 85) for (let j = 0; j < 4; j++) { /* gas che sale dalla pozza di greggio */
+        const u = (time * .24 + i * .37 + j * .25) % 1, s = (.35 + u * 1.5) * Math.sin(Math.PI * Math.min(1, u * 1.08)), a = i * 2.1 + j + time * .5; put(q[0] + Math.sin(a) * u * 1.3 + u * 1.6, q[1] + .3 + u * 7.5, q[2] + Math.cos(a) * u * 1.3, s, s, s, .55 + u * .2, .58 + u * .17, .42 + u * .2, a);
+      }
       if (id === 'tramontana') for (let i = 0; i < 70; i++) { /* polvere chiara sospesa, che scorre piano */
         const a = i * 4, v = 3 + R[a + 3] * 3, k = Math.sin((time * .22 + R[a + 2]) * Math.PI * 2) * .5 + .5, s = (.09 + R[a + 3] * .1) * k + .01;
         put(w(R[a] * B - time * v * .5, f[0]), y0 + .5 + R[a + 2] * 7 + Math.sin(time * .9 + i) * .6, w(R[a + 1] * B + time * v * .8, f[2]), s, s, s, 1.12, 1.02, .88, i);

@@ -39,10 +39,10 @@
     tramontana: {
       seed: 41, sc: .325, rmin: 27.5, W: 7.8, LIM: 17.2, vista: .05, /* quasi come la minimappa: il rettilineo in basso si vede orizzontale */
       /* quote della strada lungo il giro [punto del giro, metri]: alla pari del traguardo in alto, un po' piu' su dopo il salto di assi, giu' dopo quello in basso e poi su piano piano fino al traguardo */
-      quota: [[0, 0], [.1, .1], [.24, .7], [.34, .8], [.385, .9], [.413, 2.5], [.5, 3], [.56, 2.7], [.592, 1.5], [.66, -1.9], [.72, -2.5], [.845, -2.2], [.91, -1.1], [.975, 0]],
+      quota: [[0, 0], [.1, .1], [.24, .7], [.34, .8], [.385, .9], [.413, 2.5], [.5, 3], [.577, 2.8], [.612, 1.4], [.66, -1.9], [.72, -2.5], [.845, -2.2], [.91, -1.1], [.975, 0]],
       /* tubazioni del gasdotto segnate a mano, negli stessi punti: nodo = incrocio in mezzo, angolo = giunzione dentro la prima curva; le altre si agganciano ai due salti */
       tubi: { angolo: [996, 157], bordo: [[867, 393], [750, 550]], nodo: [716, 646], alto: [1940, 384], sinistra: [40, 325], t1: [980, 659], t2: [1032, 659] },
-      ferrovia: [[1674, 30, 571, 90, 1], [318, 12, 600, 240, -1]], /* binari di fianco alla pista: colonna, ampiezza della curva, riga e passo; verso del treno */
+      ferrovia: [[1674, 30, 571, 90, 1], [362, 32, 368, 95, -1]], /* binari di fianco alla pista: colonna, ampiezza della curva, riga e passo; verso del treno */
       /* ricalcato da un disegno a mano su carta a quadretti: [colonna, riga] in punti della foto, nel verso di marcia: traguardo in alto a sinistra, due gobbe, obliquo a destra,
          rettilineo in basso, curva a sinistra. Negli stessi punti: lago [colonna, riga, semiassi], scorciatoia (centro della rampetta, dove punta; lunghezza, mezza larghezza e altezza in misure di gara) */
       foto: [790, 910], lago: [567, 810, 72, 42], scorciatoia: { da: [651, 566], a: [796, 380], len: 12, hw: 3.9, h: 1.5 },
@@ -55,7 +55,9 @@
         ['tubiGrossi', 1128, 41, 1149, 74], ['tubiGrossi', 1304, 946, 1301, 970], ['catasta', 940, 336, 964, 399],
         ['ramoSepolto', 1136, 262, 1150, 238], ['ramo', 1146, 158, 1161, 134], ['tronco', 1164, 198, 1193, 231], ['tronco', 1319, 719, 1322, 753], ['ramo', 1383, 907, 1390, 918], ['tronco', 1395, 895, 1397, 937],
         ['pinoSecco', 973, 188], ['alberoRami', 1009, 203], ['alberoRami', 956, 219], ['pinoSecco', 885, 343], ['alberoRami', 864, 386], ['alberoRami', 1186, 300], ['pinoSecco', 563, 423], ['alberoRami', 542, 453],
-        ['alberoRami', 515, 586], ['pinoSecco', 431, 683], ['pinoSecco', 368, 747], ['alberoRami', 365, 803], ['pinoSecco', 372, 870], ['alberoRami', 678, 667], ['alberoRami', 1336, 716], ['pinoSecco', 1261, 824]
+        ['alberoRami', 515, 586], ['pinoSecco', 431, 683], ['pinoSecco', 368, 747], ['alberoRami', 365, 803], ['pinoSecco', 372, 870], ['alberoRami', 678, 667], ['alberoRami', 1336, 716], ['pinoSecco', 1261, 824],
+        /* cantiere del petrolio, sul lato interno accanto alla pozza (queste non sono sul disegno) */
+        ['pozzoPetrolio', 1338, 690, -.5], ['pozzoPetrolio', 1292, 742, .35], ['pozzoPetrolio', 1240, 690, -.2], ['serbatoioOlio', 1283, 672], ['serbatoioOlio', 1262, 658], ['fusti', 1318, 738], ['fusti', 1268, 720], ['fusti', 1350, 744], ['fariCantiere', 1310, 660], ['fariCantiere', 1226, 742], ['ufficioCantiere', 1192, 706, .1], ['bagni', 1196, 738, .1], ['generatore', 1222, 664, .3]
       ],
       pts: [[886, 212], [908, 169], [938, 108], [975, 68], [1030, 56], [1082, 85], [1104, 150], [1112, 250], [1121, 345], [1146, 402], [1199, 431], [1258, 416], [1328.8, 382.5], [1359, 361.4], [1392.2, 345.2], [1428.1, 337.2], [1464.8, 340.6], [1498.7, 354.9], [1525.4, 380.1], [1541, 413.4], [1543.9, 450.1], [1537, 486.3], [1526.1, 521.6], [1512.9, 556.1], [1497.5, 589.7], [1481.1, 622.8], [1464.4, 655.8], [1447.5, 688.6], [1430.3, 721.3], [1412.9, 753.9], [1395.4, 786.5], [1378.2, 819.2], [1360.8, 851.7], [1337.5, 880.3], [1306.3, 899.8], [1270.6, 908.7], [1233.7, 910.6], [1196.8, 910.2], [1159.8, 909.8], [1122.9, 909.2], [1085.9, 908.5], [1049, 908], [1012, 907.8], [975.1, 907.8], [938.1, 907.8], [901.2, 908], [864.2, 908.5], [827.3, 909.2], [790.4, 910], [753.4, 911], [716.5, 912], [600, 912], [520, 908], [455, 876], [430, 815], [452, 750], [505, 718], [555, 706], [590, 672], [602, 625], [597.5, 578.3], [597.5, 541.4], [603.4, 505], [618.5, 471.5], [643.4, 444.4], [675.5, 426.4], [711.6, 418.5], [747.1, 408.7], [769.1, 397.7], [797, 373.7], [817.2, 342.8], [835, 310.4], [852.2, 277.7], [869.1, 244.9]].map(q => [790 - q[0], 910 - q[1]]),
       env: { sun: [.68, .8, .04], sunC: [.72, .64, .53], ambS: [.5, .53, .62], ambG: [.4, .36, .33], fog: H(0xf0d9ba), fogR: [92, 278], sky: H(0x8cc3dc), skid: [.1, .1, .13], shSize: 62 },
@@ -71,14 +73,14 @@
     }
   };
   /* un salto per pista, fatto con cio' che c'e' sul posto. n = campioni di rampa (4 m l'uno), h = altezza del bordo, pw = forma (1 dritta, di piu' = sale alla fine),
-     gap = campioni di vuoto, dep = profondita' dell'acqua, lungo = corso d'acqua lungo invece di uno specchio chiuso, secco = scavo senz'acqua, largo cosi' oltre la strada.
+     gap = campioni di vuoto, dep = profondita' dell'acqua, lungo = corso d'acqua lungo invece di uno specchio chiuso, petrolio = pozza di greggio e canale = vasca di cemento su misura per il tubo, larghi cosi' oltre la strada.
      Una pista puo' averne piu' d'uno: in quel caso da = punto del giro in cui comincia la rampa; senza da si sceglie da solo il tratto piu' dritto */
   const JUMP = {
     maestrale: { kind: 'travi', n: 7, h: 2.9, pw: 1, gap: 4, dep: 2.6, lungo: 150, water: H(0x2b7f9c), bank: H(0x8d8b84) },
     scirocco: { kind: 'strada', n: 5, h: 2.1, pw: 1.5, gap: 4, dep: 2.1, lungo: 0, water: H(0x35aca8), bank: H(0xb98a52) },
     tramontana: [
-      { kind: 'assi', da: .367, n: 5, h: 3, pw: 1, gap: 7, dep: 1.7, secco: 8, lungo: 0, water: H(0xb98556), bank: H(0xc08a5e) },
-      { kind: 'strada', da: .5445, n: 5, h: 2.6, pw: 1.5, gap: 7, dep: 2.1, secco: 14, lungo: 0, water: H(0xb98556), bank: H(0xc08a5e) }
+      { kind: 'assi', da: .367, n: 5, h: 3, pw: 1, gap: 7, dep: .9, petrolio: 9, lungo: 0, water: H(0x17130f), bank: H(0x5e4733) },
+      { kind: 'strada', da: .5445, n: 5, h: 2.6, pw: 1.5, gap: 2, dep: 2.06, canale: 9, lungo: 0, water: H(0xa39b8c), bank: H(0xb7aa98) }
     ],
     libeccio: { kind: 'tronchi', n: 5, h: 2.3, pw: 1.25, gap: 4, dep: 2, lungo: 0, water: H(0x3f93ad), bank: H(0x8f7448) }
   };
@@ -174,7 +176,7 @@
   const disco = (g, x, y, z, R, n, c, k = 0) => { for (let i = 0; i < n; i++) { const a = i / n * PI2, b = (i + 1) / n * PI2; g.tri([x, y, z], [x + Math.cos(a) * R, y + Math.sin(a) * R, z], [x + Math.cos(b) * R, y + Math.sin(b) * R, z], c, k); } };
   const ROSSO = H(0xd2342a), GIALLO = H(0xf6bf2a), GOMMA = H(0x2a2c31), CANTIERE = H(0xf0a52a);
   /* ---- pezzi comuni dei modelli. Quelli piatti guardano verso +z: con() li sposta e li gira ---- */
-  const CEM = H(0xb7aa98), PANNA = H(0xf4efe6), ZINCO = H(0xc9ccd0), SCURO = H(0x33363d), LUCE = H(0xffe2a0);
+  const CEM = H(0xb7aa98), FERRO_ = H(0x8d5a3c), PANNA = H(0xf4efe6), ZINCO = H(0xc9ccd0), SCURO = H(0x33363d), LUCE = H(0xffe2a0);
   const con = (g, x, y, z, a, f, sx = 1, sy = 1, sz = 1) => { const m = g.m, s = Q.M.trs(x, y, z, a, 0, 0, sx, sy, sz); g.m = m ? Q.M.mul(m, s) : s; f(); g.m = m; };
   /* numeri casuali propri del modello, presi dalla posizione: non spostano il resto dello scenario */
   const mio = g => Q.rng(g.m ? 1 + Math.abs(Math.round(g.m[12] * 13.7 + g.m[14] * 91.3)) : 7);
@@ -311,6 +313,17 @@
       con(g, 0, 0, .55, 0, () => scaletta(g, 2.2, 8, .4, ZINCO)); g.box(0, 7.7, 0, 1.3, .1, 1.3, WOOD); const R = H(0x8a4a30); g.box(0, 8.5, -.1, .5, .55, 1.1, R).frus(0, 9.05, -.1, .5, 1.1, .2, .9, .16, Q.shade(R, 1.15)); rod(g, [0, 8.75, -.6], [0, 8.75, -2.1], .06, STEEL, 5); for (const s of [1, -1]) { const P = [[0, 8.3, -1.7], [0, 9.3, -1.7], [0, 9.6, -2.9], [0, 8, -2.9]].map(p => [s * .03, p[1], p[2]]); if (s > 0) g.quad(P[0], P[1], P[2], P[3], ROSSO); else g.quad(P[3], P[2], P[1], P[0], ROSSO); }
       rod(g, [0, 8.5, 0], [0, 0, 0], .05, INK, 4, false); g.cone(0, -.2, 0, .3, .22, .9, 8, R); rod(g, [0, .5, 0], [1.4, .75, 0], .07, STEEL, 6); g.cone(2.4, -.1, 0, 1.3, 1.3, .95, 14, ZINCO, 0, H(0x9aa2a9)).cone(2.4, .84, 0, 1.2, 1.2, .025, 14, H(0x4f9fb8)); for (const y of [.15, .5]) g.cone(2.4, y, 0, 1.33, 1.33, .07, 14, STEEL);
     },
+    bagni(g) { /* tre bagni chimici in fila */
+      for (let i = 0; i < 3; i++) con(g, (i - 1) * 1.5, 0, (i & 1) * .12, 0, () => { const c = i === 1 ? H(0x3f9a6a) : H(0x2f7fb8), d = Q.shade(c, .8); g.box(0, 0, 0, 1.3, .16, 1.3, SCURO).box(0, .16, 0, 1.2, 2.05, 1.2, c).box(0, .24, .61, .84, 1.85, .05, Q.shade(c, 1.15)).box(.3, 1.1, .65, .1, .18, .05, WHITE).box(0, 1.72, .645, .34, .22, .03, WHITE); for (const s of [-1, 1]) { g.box(s * .6, .16, .6, .1, 2.05, .1, d).box(s * .6, .16, -.6, .1, 2.05, .1, d).box(s * .61, 1.75, 0, .04, .22, .7, SCURO); } g.frus(0, 2.2, 0, 1.34, 1.34, 1, 1, .26, WHITE); rod(g, [.42, 2.2, -.42], [.42, 2.85, -.42], .07, PANNA, 6); });
+    },
+    fusti(g) { /* fusti di greggio su un bancale, uno rovesciato che perde */
+      g.box(0, 0, 0, 2.3, .16, 1.5, WOOD); const F = (x, y, z, c) => { g.cone(x, y, z, .36, .36, 1, 10, c); for (const k of [.03, .48, .93]) g.cone(x, y + k, z, .39, .39, .07, 10, Q.shade(c, .75)); g.cone(x + .14, y + 1, z, .06, .06, .05, 5, ZINCO); }; const C = [H(0x26292e), H(0xc8432b), H(0x2f77a8)]; for (let i = 0; i < 3; i++) for (let j = 0; j < 2; j++) F((i - 1) * .76, .16, (j - .5) * .76, C[(i + j) % 3]); F(-.36, 1.18, 0, C[0]); F(.4, 1.18, .05, C[1]);
+      rod(g, [1.9, .37, -.3], [1.5, .37, .65], .36, C[2], 10); for (let j = 0; j < 9; j++) { const P = k => { const a = k / 9 * PI2, q = .8 + .15 * Math.sin(a * 2 + 1); return [1.9 + Math.cos(a) * q, .05, .9 + Math.sin(a) * q * .8]; }; g.tri([1.9, .05, .9], P(j + 1), P(j), H(0x1d1813)); }
+    },
+    serbatoioOlio(g) { /* serbatoio tondo e basso, cupola e scala */
+      const c = H(0xe9e4d8); g.cone(0, -.3, 0, 2.5, 2.5, .5, 16, CEM).cone(0, .2, 0, 2.15, 2.15, 3.1, 16, c).cone(0, 1.2, 0, 2.18, 2.18, .45, 16, H(0xc9562e)).cone(0, 3.3, 0, 2.15, 1.5, .5, 16, Q.shade(c, .95)).cone(0, 3.8, 0, 1.5, .3, .25, 16, c).cone(0, 4, 0, .3, .3, .25, 8, SCURO); con(g, 0, 0, 2.2, 0, () => scaletta(g, .2, 3.4, .5, ZINCO)); rod(g, [-2, .7, .8], [-3, .7, 1.2], .18, FERRO_, 8); rod(g, [-3, .7, 1.2], [-3, -.2, 1.2], .18, FERRO_, 8); rod(g, [-2.5, .7, 1], [-2.4, .7, .96], .32, ROSSO, 9);
+    },
+    generatore(g) { g.box(0, 0, 0, 3.4, .25, 1.7, SCURO).box(0, .25, 0, 3.2, 1.5, 1.5, H(0xf2b92e)).box(0, 1.75, 0, 3.3, .1, 1.6, Q.shade(H(0xf2b92e), .8)); for (const s of [-1, 1]) for (let i = 0; i < 6; i++) g.box(-1.1 + i * .3, .6, s * .76, .18, .8, .05, INK); g.box(1, .7, .77, .7, .7, .05, PANNA); rod(g, [-1, 1.8, 0], [-1, 2.6, 0], .1, SCURO, 7); },
     roulotte(g) {
       const a = H(0x2f9a94), W1 = Q.shade(WHITE, .93); g.loft([[-2.5, 1, .8, .62, 2.35], [-2.2, 1.14, 1, .55, 2.66], [2, 1.14, 1, .55, 2.66], [2.5, 1, .74, .7, 2.2]], WHITE); g.box(0, .5, 0, 2.1, .16, 4.7, INK); for (const s of [-1, 1]) con(g, s * 1.13, 0, 0, s * Math.PI / 2, () => { g.box(0, .95, -.02, 4.4, .38, .08, a).box(0, .84, -.02, 4.4, .07, .08, H(0xe8a93a)); });
       for (const [s, z] of [[1, -1.35], [-1, -1.2], [-1, 1.1]]) con(g, s * 1.07, 1.55, z, s * Math.PI / 2, () => { finestra(g, 1, .66, ZINCO); for (const k of [-1, 1]) g.box(k * .36, .03, .08, .2, .6, .03, H(0xf0c46a)); }); con(g, 1.1, .6, .2, Math.PI / 2, () => porta(g, .72, 1.75, W1, ZINCO)); con(g, 0, 1.45, 2.36, 0, () => finestra(g, 1.1, .55, ZINCO)); g.box(1.45, .2, .2, .6, .14, .7, STEEL);
@@ -593,27 +606,12 @@
     catasta(g, r) { const R = .66, T = [H(0x7a5a3f), H(0x6b4c3a), H(0x866548)]; for (let y = 0; y < 4; y++) for (let i = 0; i < 4 - y; i++) { const x = (i - (3 - y) / 2) * R * 2.02, h = R - .06 + y * R * 1.75, d = (r() - .5) * .5, q = R * (.9 + r() * .1); rod(g, [x, h, d - 4.2], [x, h, d + 4.2], q, pick(T, r), 8, false); for (const s of [-1, 1]) { rod(g, [x, h, d + s * 4.2], [x, h, d + s * 4.23], q * .97, H(0xd9b67e), 8); rod(g, [x, h, d + s * 4.23], [x, h, d + s * 4.25], q * .5, H(0xc79d63), 6); } } for (const s of [-1, 1]) for (const z of [-2.6, 2.6]) rod(g, [s * R * 4.5, -.4, z], [s * R * 4.3, 1.5, z], .13, WOOD, 5); },
     /* come tubi, ma con tubi piu' larghi */
     tubiGrossi(g, r) { const c = pick([H(0x4f7f9a), H(0xb5b9bc), H(0xc9a24a)], r), R = .69; for (let y = 0; y < 4; y++) for (let i = 0; i < 4 - y; i++) { const x = (i - (3 - y) / 2) * R * 2.06, h = R + y * R * 1.77; rod(g, [x, h, -3.5], [x, h, 3.5], R, c, 10, false); for (const s of [-1, 1]) { rod(g, [x, h, s * 3.3], [x, h, s * 3.52], R * 1.05, Q.shade(c, .8), 10); disco(g, x, h, s * 3.54, R * .8, 10, INK); if (s < 0) for (let k = 0; k < 10; k++) { const a = k / 10 * PI2, b = (k + 1) / 10 * PI2; g.tri([x, h, -3.55], [x + Math.cos(b) * R * .8, h + Math.sin(b) * R * .8, -3.55], [x + Math.cos(a) * R * .8, h + Math.sin(a) * R * .8, -3.55], INK); } } } },
-    capannone(g, r) {
-      const c = pick([H(0xdbd7cc), H(0xd9cdb6), H(0xc5ced1)], r), a = pick([H(0x2f6f9f), H(0xc9562e)], r), w = 12, l = 18, h = 4.5, V = H(0xa9aeb2), LU = H(0xcfeaf4), q = mio(g);
-      g.box(0, -.7, 0, w + 2, .8, l + 2, CEM).box(0, .1, 0, w, h + .55, l, Q.shade(c, .84)); parapetto(g, h + .6, w + .12, l + .12, .62, a, ZINCO);
-      for (const s of [-1, 1]) con(g, s * (w / 2 + .02), .1, 0, s * Math.PI / 2, () => { /* fianchi */
-        pannelli(g, l, h, 9, c); g.box(0, h, 0, l + .12, 1.1, .14, a).box(0, h - .04, .02, l + .14, .1, .16, PANNA); con(g, 0, 3.55, .05, 0, () => nastro(g, l - 1.4, .7, 18));
-        for (const x of [-5.6, 0, 5.6]) con(g, x, 0, .05, 0, () => { carico(g, 2.8, 2.55, x ? H(0xe9e6dd) : H(0xe0a23a)); g.box(1.95, 1.3, .06, .5, .5, .06, WHITE).box(1.95, 1.43, .1, .24, .24, .03, a); }); for (const x of [-l / 2 + .2, -2.8, 2.8, l / 2 - .2]) rod(g, [x, 0, .16], [x, h, .16], .1, ZINCO, 6, false);
-      });
-      con(g, 0, .1, l / 2 + .02, 0, () => { /* facciata: portone grande e uffici a vetri */
-        pannelli(g, w, h, 6, c); g.box(0, h, 0, w + .12, 1.1, .14, a).box(0, h - .04, .02, w + .14, .1, .16, PANNA); con(g, -2.2, 0, .05, 0, () => carico(g, 4.4, 3.2, H(0x66727c)));
-        con(g, 3.9, 0, .06, 0, () => { g.box(0, 0, 0, 3.3, 4.2, .14, SCURO); for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) { const lit = j === 1 && i < 2; g.box(-1.04 + i * 1.04, .1 + j * 1.37, .05, .92, 1.24, .12, lit ? LUCE : GLASS, lit ? 1 : 0); } g.box(0, 2.35, .65, 3.6, .14, 1.3, a).box(0, .9, .14, .07, .5, .08, ZINCO); });
-        g.box(-2.2, h + .22, .12, 4.6, .62, .05, WHITE).box(-3.8, h + .33, .16, .8, .4, .03, a).box(-1.6, h + .43, .16, 2.8, .18, .03, SCURO);
-      });
-      con(g, 0, .1, -l / 2 - .02, Math.PI, () => { /* retro */
-        pannelli(g, w, h, 6, c); g.box(0, h, 0, w + .12, 1.1, .14, a).box(0, h - .04, .02, w + .14, .1, .16, PANNA); con(g, -2, 3.4, .05, 0, () => nastro(g, 6.6, .75, 8)); con(g, -4.2, 0, .06, 0, () => porta(g, 1.1, 2.2, a)); con(g, 4.6, 0, .25, 0, () => scaletta(g, .3, h + 1.5, .6, ZINCO)); g.box(1, .05, .55, 2, 1.5, .9, ZINCO).box(1, .3, 1.02, 1.5, 1, .05, SCURO);
-      });
-      const n = 7, p = (l - .5) / n, X = w / 2 - .3; for (let i = 0; i < n; i++) { /* volte di cemento e, fra l'una e l'altra, strisce di lucernari */
-        const z = -l / 2 + .25 + i * p, arco = (z0, z1, x0, x1, y, al, m, k) => { const P = j => [y + Math.sin(Math.PI * j / m) * al, Q.lerp(z0, z1, j / m)]; for (let j = 0; j < m; j++) { const [y0, u] = P(j), [y1, v] = P(j + 1); g.quad([x0, y1, v], [x1, y1, v], [x1, y0, u], [x0, y0, u], k); if (j && j < m) { g.tri([x1, y, (z0 + z1) / 2], [x1, y0, u], [x1, y1, v], k).tri([x0, y, (z0 + z1) / 2], [x0, y1, v], [x0, y0, u], k); } } };
-        arco(z + .42, z + p - .42, -X, X, h + .66, .5, 5, Q.shade(V, i & 1 ? 1 : 1.07)); if (i) { for (const s of [-1, 1]) arco(z - .4, z + .4, s > 0 ? .45 : -X + .5, s > 0 ? X - .5 : -.45, h + .68, .42, 4, LU); for (let k = 0; k < 7; k++) g.box(-X + .5 + k * (2 * X - 1) / 6, h + .68, z, .09, .46, .84, PANNA); }
-      }
-      for (const [x, i] of [[-3, 1], [2.8, 4]]) { const z = -l / 2 + .25 + (i + .5) * p; g.box(x, h + 1, z, 1.7, .95, 1.4, ZINCO).cone(x, h + 1.95, z, .5, .5, .08, 10, SCURO); for (let k = 0; k < 3; k++) g.box(x, h + 1.25 + k * .2, z - .72, 1.4, .09, .06, SCURO); rod(g, [x + .85, h + 1.3, z], [x + 2, h + 1.3, z], .12, STEEL, 6); } for (const [x, i] of [[3, 0], [-3.4, 3], [0, 5], [-3.6, 6]]) { const z = -l / 2 + .25 + (i + .5) * p; g.cone(x, h + .9, z, .3, .3, .6, 8, STEEL).cone(x, h + 1.5, z, .5, .15, .28, 8, ZINCO); }
-      for (const s of [-1, 1]) { const z = s * 2.8 + (q() - .5) * .3; for (let i = 0; i < 3; i++) g.box(s * 6.65, .1 + i * .15, z, .95, .08, .95, i & 1 ? H(0xa8825a) : WOOD); g.box(s * 6.65, .55, z, .78, .7, .78, H(0xc79d63)).box(s * 6.65, .55, z, .82, .1, .82, WOOD); }
+    capannone(g, r) { /* hangar semplice: volta a botte liscia con poche nervature, portone tondo davanti */
+      const c = pick([H(0xdfe3e3), H(0xe6dcc6), H(0xd2dadd)], r), a = pick([H(0x2f6f9f), H(0xc9562e)], r), w = 6, l = 9, hh = 5.7, n = 12, P = (i, k = 1) => { const t = i / n * Math.PI; return [-Math.cos(t) * w * k, Math.pow(Math.sin(t), .8) * hh * k]; };
+      g.box(0, -1.6, 0, w * 2 + 1.2, 1.7, l * 2 + 1.2, CEM); const arco = (z0, z1, k, col) => { for (let i = 0; i < n; i++) { const [x0, y0] = P(i, k), [x1, y1] = P(i + 1, k); g.quad([x0, y0 + .1, z1], [x1, y1 + .1, z1], [x1, y1 + .1, z0], [x0, y0 + .1, z0], col); } }, faccia = (z, k, col, s) => { for (let i = 0; i < n; i++) { const [x0, y0] = P(i, k), [x1, y1] = P(i + 1, k); s > 0 ? g.tri([0, .1, z], [x1, y1 + .1, z], [x0, y0 + .1, z], col) : g.tri([0, .1, z], [x0, y0 + .1, z], [x1, y1 + .1, z], col); } };
+      arco(-l, l, 1, c); for (const z of [-l + .3, -l / 3, l / 3, l - .3]) { arco(z - .3, z + .3, 1.035, a); faccia(z + .3, 1.035, a, 1); faccia(z - .3, 1.035, a, -1); }
+      faccia(l + .02, 1, Q.shade(c, .9), 1); faccia(-l - .02, 1, Q.shade(c, .9), -1); faccia(l + .08, .66, Q.shade(c, .7), 1); faccia(l + .12, .6, H(0x66727c), 1); g.box(0, .1, l + .1, .12, 3.3, .08, Q.shade(c, .7)); for (const s of [-1, 1]) g.cone(s * 4.5, 1.6, l + .02, .01, .01, .01, 3, c).box(s * 4.6, 1.3, l + .06, .9, .8, .08, GLASS);
+      for (const z of [-5.4, 0, 5.4]) g.cone(0, hh, z, .7, .7, .45, 12, ZINCO).cone(0, hh + .45, z, .85, .2, .35, 12, Q.shade(ZINCO, .9));
     },
     sasso(g, r) { S.roccia(g, r, pick([H(0xd2a47c), H(0xc48f68), H(0xdcb48c)], r)); },
     rupe(g, r) {
@@ -673,7 +671,7 @@
   /* ingombri: r = raggio per non sovrapporsi, h = altezza che puo' coprire la strada, b = scatola solida [mezza x, mezza z], c = cerchio solido */
   const I = {
     ufficio: { r: 7, h: 5.6, b: [6.1, 2.4] }, serbatoio: { r: 6.4, h: 7.4, c: 5.2 }, guardiola: { r: 2.6, h: 3.4, b: [1.4, 1.4] }, bobina: { r: 1.7, h: 2.3, c: 1.1 }, tubi: { r: 3.9, h: 3.7, b: [2.1, 3.5] }, torreRadio: { r: 2.6, h: 16, c: 1.8 },
-    motel: { r: 12, h: 4, b: [9.7, 3.2] }, torreAcqua: { r: 3, h: 11, c: 2.1 }, pompaVento: { r: 3.4, h: 11, c: 1.5 }, roulotte: { r: 3.4, h: 2.9, b: [1.2, 2.6] }, cartellone: { r: 4.8, h: 6.5, b: [4.2, .5] }, casa: { r: 5.5, h: 4.9, b: [3.8, 3.3] }, palma: { r: 1.7, h: 6.4, c: .4 }, tenda: { r: 2.7, h: 3, c: 2.1 }, pozzoPetrolio: { r: 4.6, h: 6, b: [1.3, 3.8] },
+    motel: { r: 12, h: 4, b: [9.7, 3.2] }, torreAcqua: { r: 3, h: 11, c: 2.1 }, pompaVento: { r: 3.4, h: 11, c: 1.5 }, roulotte: { r: 3.4, h: 2.9, b: [1.2, 2.6] }, bagni: { r: 2.8, h: 2.9, b: [2.2, .75] }, fusti: { r: 1.9, h: 2.2, b: [1.2, .8] }, serbatoioOlio: { r: 2.9, h: 4.2, c: 2.5 }, generatore: { r: 2.2, h: 2.6, b: [1.7, .85] }, cartellone: { r: 4.8, h: 6.5, b: [4.2, .5] }, casa: { r: 5.5, h: 4.9, b: [3.8, 3.3] }, palma: { r: 1.7, h: 6.4, c: .4 }, tenda: { r: 2.7, h: 3, c: 2.1 }, pozzoPetrolio: { r: 4.6, h: 6, b: [1.3, 3.8] },
     ufficioCantiere: { r: 4.4, h: 3.3, b: [3.6, 1.6] }, fariCantiere: { r: 1.4, h: 6.8, c: .8 }, mucchio: { r: 3.4, h: 1.7, c: 2.2 }, ribaltabile: { r: 4.4, h: 3.2, b: [1.3, 3.8] }, escavatore: { r: 7, h: 4, c: 2.3 }, autogru: { r: 6, h: 5, c: 2.9 },
     serra: { r: 8, h: 3.1, b: [3.5, 7.1] }, pozzo: { r: 1.8, h: 3.7, c: 1.3 }, casale: { r: 8, h: 8.4, b: [5.2, 5.5] }, pollaio: { r: 3.4, h: 3.5, b: [1.8, 1.4] }, carro: { r: 3, h: 2, b: [1.2, 2.1] }, arnie: { r: 3, h: 1.5, b: [2.8, .6] },
     giro: { r: 11, h: 3 },    magazzino: { r: 16, h: 8.5, b: [8, 13] }, camion: { r: 6.5, h: 3.6, b: [1.25, 7] }, muletto: { r: 2, h: 2.3, b: [.7, 1.5] }, pallet: { r: 2.4, h: 1.9, b: [2.2, .65] }, faroTorre: { r: 1.2, h: 16, c: .7 }, bitta: { r: .7, h: .8, c: .5 }, coni: { r: 2, h: .8 },
@@ -687,7 +685,7 @@
   const DRESS = {
     maestrale: { one: [['magazzino', .1], ['magazzino', .62], ['camion', .05], ['camion', .36], ['camion', .8], ['muletto', .16], ['muletto', .7], ['ufficio', .03], ['ufficio', .5], ['serbatoio', .22], ['serbatoio', .235], ['serbatoio', .92], ['guardiola', .97], ['guardiola', .72], ['torreRadio', .3], ['tubi', .44], ['tubi', .85], ['bobina', .12], ['bobina', .56]], near: [['pallet', 4], ['bobina', 2], ['tubi', 1], ['faroTorre', 3], ['muletto', 1], ['camion', 2]], far: [['magazzino', 3], ['camion', 2], ['pallet', 3], ['faroTorre', 2]], step: 24, n: 70 },
     scirocco: { one: [['stazione', .06], ['mesa', .17], ['mesa', .3], ['mesa', .45], ['mesa', .58], ['mesa', .72], ['mesa', .9], ['guglia', .22], ['guglia', .5], ['relitto', .1], ['relitto', .65], ['ossa', .36], ['cartello', .95], ['motel', .12], ['cartellone', .03], ['cartellone', .4], ['cartellone', .8], ['torreAcqua', .15], ['torreAcqua', .62], ['casa', .27], ['casa', .29], ['casa', .55], ['roulotte', .35], ['roulotte', .77]], near: [['roccia', 4], ['cactus', 5], ['arbusto', 8], ['guglia', .4], ['ossa', .3]], far: [['mesa', 2], ['guglia', 2], ['roccia', 5], ['cactus', 6], ['arbusto', 7]], step: 5, n: 330 },
-    tramontana: { one: [['compressori', .519], ['sfera', .443], ['sfera', .42], ['colonna', .595], ['colonna', .576], ['colonna', .231], ['colonna', .069], ['colonna', .051], ['fiaccola', .359], ['fiaccola', .928], ['roulotte', .295], ['roulotte', .785], ['ufficioCantiere', .129], ['contenitore', .481], ['contenitore', .111], ['contenitore', .74], ['valvole', .548], ['valvole', .267], ['valvole', .005], ['valvole', .823], ['tubiGrossi', .613], ['tubiGrossi', .331], ['tubiGrossi', .085], ['tubiGrossi', .705], ['spezzone', .5], ['spezzone', .387], ['spezzone', .191], ['spezzone', .881], ['camion', .212], ['ribaltabile', .024], ['fariCantiere', .161], ['fariCantiere', .837], ['mucchio', .033], ['relitto', .77], ['torreRadio', .678], ['rupe', .406], ['rupe', .249], ['rupe', .96]], near: [['alberoSecco', 4], ['arbusto', 6], ['sasso', 5], ['spezzone', .5]], far: [['rupe', 2.4], ['alberoSecco', 5], ['arbusto', 7], ['sasso', 7], ['spezzone', .8], ['contenitore', .4]], step: 5, n: 330 },
+    tramontana: { one: [['compressori', .519], ['sfera', .443], ['sfera', .42], ['colonna', .595], ['colonna', .576], ['colonna', .231], ['colonna', .069], ['colonna', .051], ['fiaccola', .359], ['fiaccola', .928], ['bagni', .47], ['bagni', .785], ['bagni', .955], ['ufficioCantiere', .129], ['contenitore', .481], ['contenitore', .111], ['contenitore', .74], ['valvole', .548], ['valvole', .267], ['valvole', .005], ['valvole', .823], ['tubiGrossi', .613], ['tubiGrossi', .331], ['tubiGrossi', .085], ['tubiGrossi', .705], ['spezzone', .5], ['spezzone', .387], ['spezzone', .191], ['spezzone', .881], ['camion', .212], ['ribaltabile', .024], ['fariCantiere', .161], ['fariCantiere', .837], ['mucchio', .033], ['relitto', .77], ['torreRadio', .678], ['rupe', .406], ['rupe', .249], ['rupe', .96]], near: [['alberoSecco', 4], ['arbusto', 6], ['sasso', 5], ['spezzone', .5]], far: [['rupe', 2.4], ['alberoSecco', 5], ['arbusto', 7], ['sasso', 7], ['spezzone', .8], ['contenitore', .4]], step: 5, n: 330 },
     libeccio: { one: [['granaio', .05], ['silo', .075], ['silo', .085], ['stalla', .36], ['granaio', .68], ['silo', .7], ['trattore', .12], ['trattore', .5], ['balle', .2], ['balle', .6], ['spaventapasseri', .3], ['spaventapasseri', .8], ['casale', .16], ['casale', .56], ['serra', .26], ['serra', .92], ['pozzo', .14], ['pozzo', .66], ['pollaio', .4], ['pollaio', .78], ['carro', .09], ['carro', .45], ['arnie', .33], ['arnie', .86]], near: [['balla', 4], ['albero', 3], ['cespuglio', 5], ['girasoli', 2], ['balle', 1]], far: [['albero', 9], ['balla', 5], ['mucca', 4], ['steccato', 3], ['cespuglio', 5], ['stalla', .3]], step: 9, n: 260 }
   };
   const choose = (l, r) => { let t = r() * l.reduce((a, b) => a + b[1], 0); for (const e of l) if ((t -= e[1]) <= 0) return e[0]; return l[0][0]; };
@@ -725,6 +723,17 @@
       bounds.minX = qx - nx * G; bounds.maxX = qx + 13 * G; bounds.minZ = qz - nzz * G; bounds.maxZ = qz + 13 * G;
     }
     /* ---- salti: dove dice da, oppure sul tratto piu' dritto, con spazio per la rincorsa e per atterrare. La strada si interrompe tra i campioni iA e iB ---- */
+    /* vuoti nel terreno a pianta convessa: distanza dal bordo (negativa dentro) e taglio di un poligono, che restituisce i pezzi fuori dal vuoto */
+    const distanza = planes => (x, z) => { let m = -1e9; for (const q of planes) { const d = x * q[0] + z * q[1] - q[2]; if (d > m) m = d; } return m; };
+    const taglio = planes => poly => {
+      const out = []; let cur = poly;
+      for (const q of planes) {
+        const D0 = cur.map(v => v[0] * q[0] + v[2] * q[1] - q[2]), A = [], B = [];
+        cur.forEach((v, i) => { const j = (i + 1) % cur.length, a = D0[i], b = D0[j], w = cur[j]; (a > 0 ? A : B).push(v); if (a > 0 !== b > 0) { const u = a / (a - b), m = [0, 1, 2].map(k => Q.lerp(v[k], w[k], u)); A.push(m); B.push(m); } });
+        if (A.length > 2) out.push(A); cur = B; if (cur.length < 3) break;
+      }
+      return out;
+    };
     const jumps = [], lato = (i, o) => { const q = p[ix(i)]; return [q.x - q.tz * o, q.z + q.tx * o]; };
     const salti = [].concat(JUMP[id]).map(spec => {
     const J = Object.assign({}, spec, { h: spec.h / K }), RAISED = J.kind === 'strada'; let i0 = 0;
@@ -749,23 +758,13 @@
       }
       return u;
     };
-    const U1 = J.lungo ? reach(-1) : W + (J.secco || 26), U2 = J.lungo ? reach(1) : W + (J.secco || 26), w1 = W + (J.secco && !RAISED ? 3.5 : 7), w2 = W + 3.5;
-    const VT = J.secco ? [[0, -w1], [0, w1], [.3, U2], [.7, U2], [1, w2], [1, -w2], [.7, -U1], [.3, -U1]] : J.lungo ? [[0, -U1], [0, U2], [1, U2], [1, -U1]] : [[0, -w1], [0, w1], [.16, U2 - 6], [.38, U2], [.62, U2], [.84, U2 - 6], [1, w1], [1, -w1], [.84, 6 - U1], [.62, -U1], [.38, -U1], [.16, 6 - U1]];
+    const LL = J.petrolio || J.canale || 26, U1 = J.lungo ? reach(-1) : W + LL, U2 = J.lungo ? reach(1) : W + LL, w1 = W + (J.petrolio ? 3 : 7);
+    const VT = J.canale ? [[0, -U1], [0, U2], [1, U2], [1, -U1]] : J.petrolio ? [[0, -w1], [0, w1], [.1, U2 - 3.4], [.3, U2 - .6], [.52, U2], [.74, U2 - 1], [.91, U2 - 3.8], [1, w1], [1, -w1], [.88, 3.2 - U1], [.68, .5 - U1], [.45, -U1], [.24, 1.2 - U1], [.09, 3.9 - U1]] : J.lungo ? [[0, -U1], [0, U2], [1, U2], [1, -U1]] : [[0, -w1], [0, w1], [.16, U2 - 6], [.38, U2], [.62, U2], [.84, U2 - 6], [1, w1], [1, -w1], [.84, 6 - U1], [.62, -U1], [.38, -U1], [.16, 6 - U1]];
     const VP = VT.map(q => F(q[0], q[1])), VC = F(.5, (U2 - U1) / 2), planes = VP.map((a, i) => {
       const b = VP[(i + 1) % VP.length]; let nx = b[1] - a[1], nz = a[0] - b[0]; const l = Math.hypot(nx, nz); nx /= l; nz /= l;
       if ((VC[0] - a[0]) * nx + (VC[1] - a[1]) * nz > 0) { nx = -nx; nz = -nz; } return [nx, nz, a[0] * nx + a[1] * nz];
     });
-    const pitD = (x, z) => { let m = -1e9; for (const q of planes) { const d = x * q[0] + z * q[1] - q[2]; if (d > m) m = d; } return m; };
-    /* toglie il vuoto da un poligono convesso e restituisce i pezzi che restano */
-    const ritaglia = poly => {
-      const out = []; let cur = poly;
-      for (const q of planes) {
-        const D0 = cur.map(v => v[0] * q[0] + v[2] * q[1] - q[2]), A = [], B = [];
-        cur.forEach((v, i) => { const j = (i + 1) % cur.length, a = D0[i], b = D0[j], w = cur[j]; (a > 0 ? A : B).push(v); if (a > 0 !== b > 0) { const u = a / (a - b), m = [0, 1, 2].map(k => Q.lerp(v[k], w[k], u)); A.push(m); B.push(m); } });
-        if (A.length > 2) out.push(A); cur = B; if (cur.length < 3) break;
-      }
-      return out;
-    };
+    const pitD = distanza(planes), ritaglia = taglio(planes);
     return { J, RAISED, i0, iA, iB, HH, S0, SL, fo, prof, inRamp, ramp, slope, F, U1, U2, VT, VP, VC, planes, pitD, ritaglia };
     });
     const pitD = (x, z) => { let m = 1e9; for (const v of salti) m = Math.min(m, v.pitD(x, z)); return m; }; /* distanza dal vuoto piu' vicino, negativa dentro */
@@ -783,29 +782,40 @@
     const rilievo = (x, z, e) => {
       let a = 0, b = 0; for (let i = 0; i < N; i++) { const d = (p[i].x - x) ** 2 + (p[i].z - z) ** 2 + 16, w = 1 / (d * d); a += w * quote[i]; b += w; }
       const y = a / b, fx = D.foto[0] - x * K / SG, fy = D.foto[1] - z * K / SG;
-      if (e > 2.5 && !dentro(x, z)) return y + (3.9 * Q.smooth(2.8, 14, e) + 3.1 * Q.smooth(19, 32, e)) * Q.smooth(890, 1010, fx) * (1 - Q.smooth(500, 690, fy));
-      return y + Q.smooth(4, 15, e) * (1.9 * Math.exp(-(((fx - 745) / 95) ** 2) - ((fy - 650) / 75) ** 2) - 1.3 * Q.smooth(1000, 1250, fx) * Q.smooth(560, 760, fy) * Q.smooth(8, 40, e));
+      return dentro(x, z) ? y + Q.smooth(4, 15, e) * (1.9 * Math.exp(-(((fx - 745) / 95) ** 2) - ((fy - 650) / 75) ** 2) - 1.3 * Q.smooth(1000, 1250, fx) * Q.smooth(560, 760, fy) * Q.smooth(8, 40, e)) : y;
     };
+    /* quanto c'e' di collina in quel punto: solo fuori dall'anello, da sopra la prima curva a destra dell'ultima. Comincia con una parete di roccia a E0 metri dall'asfalto */
+    const E0 = 3.4, E1 = 4.25, E2 = 5.7, parete = e => e <= E0 ? 0 : e >= E2 ? 1 : e < E1 ? .84 * (e - E0) / (E1 - E0) : .84 + .16 * (e - E1) / (E2 - E1);
+    const collina = (x, z) => { if (!GAS || dentro(x, z)) return 0; const fx = D.foto[0] - x * K / SG, fy = D.foto[1] - z * K / SG; return Q.smooth(890, 990, fx) * (1 - Q.smooth(430, 560, fy)); };
+    /* il corridoio del tubo che passa sotto il salto in basso: di fianco alla strada il terreno scende fin sotto il fondo della vasca, cosi' il tubo resta orizzontale */
+    const canale = GAS ? (() => { const v = salti.find(v => v.J.canale), c = v.F(.5, 0), a = v.F(.5, 1), n = [a[0] - c[0], a[1] - c[1]], y = base(c[0], c[1]) + rilievo(c[0], c[1], -W); return { c, n, y, v }; })() : null;
     const binari = []; /* x(z), quota(z) e verso di ogni ferrovia */
     const field = (x, z, e) => {
       let y = base(x, z);
       if (SAND) y += Q.smooth(LIM - W + 4, 70, e) * nz(x / 24, z / 24) * 5;
-      else if (GAS) { y += rilievo(x, z, e) + Q.smooth(LIM - W + 4, 80, e) * nz(x / 30 + 7, z / 30) * 5; for (const b of binari) y = Q.lerp(b.Y(z), y, Q.smooth(3.2, 13, Math.abs(x - b.X(z)))); if (pond) y = Q.lerp(base(pond[0], pond[1]) - 3.9, y, Q.smooth(9.3, 13, pondD(x, z))); return y; } /* il laghetto sta piu' in basso della strada, con una riva */
+      else if (GAS) { /* senza collina: quella sta in altura */
+        y += rilievo(x, z, e) + Q.smooth(LIM - W + 4, 80, e) * nz(x / 30 + 7, z / 30) * 5;
+        const q = canale, dx = x - q.c[0], dz = z - q.c[1], o = dx * q.n[0] + dz * q.n[1], d = Math.abs(dx * q.n[1] - dz * q.n[0]), S1 = Q.smooth(W + 3, W + 9.5, Math.abs(o)) * (1 - Q.smooth(5, 16, d)) * (o * OUT < 0 ? 1 - Q.smooth(57, 75, Math.abs(o)) : 1);
+        return Q.lerp(Q.lerp(rilievo(pond[0], pond[1], 9) + base(pond[0], pond[1]), y, Q.smooth(9, 14, pondD(x, z))), q.y - q.v.J.dep - .4, S1);
+      }
       if (pond) y = Q.lerp(base(pond[0], pond[1]), y, Q.smooth(13, 27, pondD(x, z)));
       if (!PORTO) for (const v of salti) y = Q.lerp(base(v.VC[0], v.VC[1]), y, Q.smooth(12, 36, v.pitD(x, z))); /* piano attorno all'acqua */
       return y;
     };
+    const altura = e => 4.6 + 2.4 * Q.smooth(19, 32, e), piano = (x, z, y) => { for (const b of binari) y = Q.lerp(b.Y(z), y, Q.smooth(3.2, 13, Math.abs(x - b.X(z)))); return y; };
     if (GAS) for (const [c, amp, y0, passo, verso] of D.ferrovia) { /* il piano dei binari e' il terreno, lisciato: dove serve si scava o si riporta */
-      const X = z => (D.foto[0] - c - amp * Math.sin((D.foto[1] - z * K / SG - y0) / passo)) * SG / K, n = Math.ceil((bounds.maxZ - bounds.minZ) / 4) + 1; let Y = Array.from({ length: n }, (_, i) => { const z = bounds.minZ + i * 4, x = X(z); return field(x, z, edge(x, z)); });
+      const X = z => (D.foto[0] - c - amp * Math.sin((D.foto[1] - z * K / SG - y0) / passo)) * SG / K, n = Math.ceil((bounds.maxZ - bounds.minZ) / 4) + 1; let Y = Array.from({ length: n }, (_, i) => { const z = bounds.minZ + i * 4, x = X(z), e = edge(x, z); return field(x, z, e) + collina(x, z) * altura(e); });
       for (let it = 0; it < 3; it++) Y = Y.map((_, i) => { let s = 0; for (let k = -6; k <= 6; k++) s += Y[Q.clamp(i + k, 0, n - 1)]; return s / 13; });
       binari.push({ X, verso, Y: z => { const f = Q.clamp((z - bounds.minZ) / 4, 0, n - 1.001), i = f | 0; return Q.lerp(Y[i], Y[i + 1], f - i); } });
     }
-    const gi = (i, j) => j * (gw + 1) + i, hy = new Float32Array((gw + 1) * (gh + 1)), he = new Float32Array(hy.length);
-    for (let j = 0; j <= gh; j++) for (let i = 0; i <= gw; i++) { const x = bounds.minX + i * G, z = bounds.minZ + j * G, e = he[gi(i, j)] = edge(x, z); hy[gi(i, j)] = field(x, z, e); }
+    /* il laghetto del gasdotto: uno scavo naturale a sponde verticali */
+    const lago = GAS ? (() => { const n = 22, VP = Array.from({ length: n }, (_, i) => { const a = i / n * PI2, q = 8.5 + .5 * Math.sin(a * 2 + 1) + .3 * Math.sin(a * 3); return [pond[0] + Math.cos(a) * q * PX, pond[1] + Math.sin(a) * q * PZ]; }), planes = VP.map((a, i) => { const b = VP[(i + 1) % n], l = Math.hypot(b[0] - a[0], b[1] - a[1]), nx = (b[1] - a[1]) / l, nz = (a[0] - b[0]) / l; return [nx, nz, a[0] * nx + a[1] * nz]; }); return { VP, planes, pitD: distanza(planes), ritaglia: taglio(planes), dep: 1.9 }; })() : null, vuoti = lago ? [...salti, lago] : salti;
+    const gi = (i, j) => j * (gw + 1) + i, hy = new Float32Array((gw + 1) * (gh + 1)), he = new Float32Array(hy.length), ha = new Float32Array(GAS ? hy.length : 0), hb = new Float32Array(ha.length);
+    for (let j = 0; j <= gh; j++) for (let i = 0; i <= gw; i++) { const x = bounds.minX + i * G, z = bounds.minZ + j * G, e = he[gi(i, j)] = edge(x, z); hy[gi(i, j)] = field(x, z, e); if (GAS) { const m = collina(x, z), y = hy[gi(i, j)], t = piano(x, z, y + m * altura(e)); if (m > .004) ha[gi(i, j)] = t - y; else hy[gi(i, j)] = t; hb[gi(i, j)] = e + (nz(x / 7 + 40, z / 7) - .5) * 1.7; } } /* ha = quanto si alza la collina, hb = distanza dalla strada, un po' irregolare */
     const ground = (x, z) => {
       const fx = Q.clamp((x - bounds.minX) / G, 0, gw - .001), fz = Q.clamp((z - bounds.minZ) / G, 0, gh - .001), i = fx | 0, j = fz | 0, u = fx - i, v = fz - j;
-      const a = hy[gi(i, j)], b = hy[gi(i + 1, j)], c = hy[gi(i + 1, j + 1)], d = hy[gi(i, j + 1)];
-      return u > v ? a + (b - a) * u + (c - b) * v : a + (c - d) * u + (d - a) * v;
+      const I = (h, a = h[gi(i, j)], b = h[gi(i + 1, j)], c = h[gi(i + 1, j + 1)], d = h[gi(i, j + 1)]) => u > v ? a + (b - a) * u + (c - b) * v : a + (c - d) * u + (d - a) * v;
+      return GAS ? I(hy) + I(ha) * parete(I(hb)) : I(hy);
     };
     p.forEach(q => { q.y = ground(q.x, q.z) + LIFT; });
     p.forEach((q, i) => { q.pitch = -Math.atan2(p[ix(i + 1)].y - p[ix(i - 1)].y, 2 * ds); });
@@ -831,6 +841,7 @@
     const pos = (s, off, dy = 0) => { const c = at(s), x = c.x - c.tz * off, z = c.z + c.tx * off; return [x, ground(x, z) + lift(off) + dy, z]; };
     const row = (i, off, dy = 0) => { const q = p[ix(i)], x = q.x - q.tz * off, z = q.z + q.tx * off; return [x, ground(x, z) + lift(off) + dy, z]; };
     for (const v of salti) v.YW = ground(v.VC[0], v.VC[1]) - v.J.dep;
+    if (lago) lago.YW = Math.min(...lago.VP.map(q => ground(q[0], q[1]))) - lago.dep;
     /* come row e pos, ma sopra la rampa; con soloStrada valgono solo le rampe fatte dalla strada stessa */
     const rowR = (i, o, dy = 0, soloStrada = false) => { const q = row(i, o, dy); for (const v of salti) { const k = i - v.i0; if (k >= 0 && k <= v.J.n && (!soloStrada || v.RAISED)) q[1] += v.HH[k] * v.fo(o); } return q; };
     const posR = (s, o, dy = 0) => { const q = pos(s, o, dy); for (const v of salti) { const d = v.inRamp(s); if (d >= 0) q[1] += v.prof(d) * v.fo(o); } return q; };
@@ -866,6 +877,10 @@
     };
 
     /* ---- strada ---- */
+    if (GAS) for (let i = 0; i < N; i++) { /* la parete della collina e' solida: ci si striscia contro */
+      const q = lato(i, OUT * (W + 5)), m = collina(q[0], q[1]); if (m < .12) continue; let o = 2.4; for (; o < 5; o += .1) { const a = lato(i, OUT * (W + o)); if (ground(a[0], a[1]) - ground(...lato(i, OUT * (W + 1.5))) > .25 * m + .1) break; }
+      const a = lato(i, OUT * (W + o + 1)), b = lato(i + 1, OUT * (W + o + 1)), c = lato(i - 1, OUT * (W + o + 1)); solidBox(a[0], a[1], 1, Math.hypot(b[0] - c[0], b[1] - c[1]) / 4 + .5, p[i].th);
+    }
     const wob = p.map(() => 1.1 + r() * 1.3), wob2 = p.map(() => 1.1 + r() * 1.3), cols = [-W, .35 - W, .7 - W, -W * .55, -.15, .15, W * .55, W - .7, W - .35, W];
     for (let c0 = 0; c0 < N; c0 += 14) {
       const g = new Q.Geo();
@@ -957,26 +972,27 @@
       /* sponde: dal ciglio fino sotto il pelo dell'acqua */
       const cy = VC, w = new Q.Geo();
       VT.forEach((a, e) => {
-        const b = VT[(e + 1) % VT.length], A = VP[e], B = VP[(e + 1) % VP.length], pl = planes[e], len = Math.hypot(B[0] - A[0], B[1] - A[1]), m = Math.max(1, Math.round(len / 3)), inn = [-pl[0], .3, -pl[1]], lip = a[0] === 0 && b[0] === 0, far_ = a[0] === 1 && b[0] === 1;
+        const b = VT[(e + 1) % VT.length]; if (J.canale && a[0] !== b[0]) return; const A = VP[e], B = VP[(e + 1) % VP.length], pl = planes[e], len = Math.hypot(B[0] - A[0], B[1] - A[1]), m = Math.max(1, Math.round(len / 3)), inn = [-pl[0], .3, -pl[1]], lip = a[0] === 0 && b[0] === 0, far_ = a[0] === 1 && b[0] === 1;
         const P = u => { const x = Q.lerp(A[0], B[0], u), z = Q.lerp(A[1], B[1], u), o = Q.lerp(a[1], b[1], u), road = lip || far_; return { x, z, o, y: ground(x, z) + (road ? lift(o) : 0) + (lip && RAISED ? J.h * fo(o) : 0) - .01 }; };
         for (let k = 0, ins0 = 0; k < m; k++) {
-          const q = P(k / m), q1 = P((k + 1) / m), on = (lip || far_) && Math.abs(q.o + q1.o) / 2 < W + 1, ins = PORTO ? 0 : on ? .5 : 2.2, dn = v => [v.x - pl[0] * ins, YW - .5, v.z - pl[1] * ins], c = Q.shade(J.bank, .9 + r() * .14);
+          const q = P(k / m), q1 = P((k + 1) / m), on = (lip || far_) && Math.abs(q.o + q1.o) / 2 < W + 1, ins = PORTO ? 0 : J.canale ? .08 : J.petrolio && !on ? 1 : on ? .5 : 2.2, dn = v => [v.x - pl[0] * ins, YW - .5, v.z - pl[1] * ins], c = Q.shade(J.bank, .9 + r() * .14);
           ori(g, [q.x, q.y, q.z], [q1.x, q1.y, q1.z], dn(q1), dn(q), c, inn);
+          if (J.canale) { const o0 = v => [v.x + pl[0] * .55, v.y + .06, v.z + pl[1] * .55], su = v => [v.x, v.y + .06, v.z]; if (far_ || !on) { ori(g, su(q), su(q1), o0(q1), o0(q), on ? k & 1 ? INK : H(0xf2b92e) : Q.shade(CEM, 1.06), UP); } }
           if (GAS && k && ins !== ins0) { const T = [q.x, q.y, q.z], A1 = dn(q), B1 = [q.x - pl[0] * ins0, YW - .5, q.z - pl[1] * ins0]; g.tri(T, A1, B1, c).tri(T, B1, A1, c); } ins0 = ins; /* chiude la fessura dove la sponda cambia pendenza */
           if (PORTO && !(on && lip)) { const ou = v => [v.x + pl[0] * .6, v.y + .07, v.z + pl[1] * .6]; if (!on) ori(g, [q.x, q.y + .07, q.z], [q1.x, q1.y + .07, q1.z], ou(q1), ou(q), k & 1 ? INK : D.edge, UP); if (!on && k % 4 === 2 && Math.abs(q.o) > W + 4) { g.at(q.x + pl[0] * 1.3, q.y, q.z + pl[1] * 1.3); S.bitta(g); g.m = null; } }
         }
-        ori(w, [cy[0], YW, cy[1]], [cy[0], YW, cy[1]], [A[0], YW, A[1]], [B[0], YW, B[1]], J.water, UP, J.secco ? 0 : 3);
-        const liq = J.secco ? 0 : 3, fondo = J.secco ? Q.shade(J.water, .94 + (e & 1) * .05) : J.water, t0 = [cy[0], YW, cy[1]], t1 = [A[0], YW, A[1]], t2 = [B[0], YW, B[1]]; (t1[2] - t0[2]) * (t2[0] - t0[0]) - (t1[0] - t0[0]) * (t2[2] - t0[2]) > 0 ? w.tri(t0, t1, t2, fondo, liq) : w.tri(t0, t2, t1, fondo, liq);
+        const liq = J.petrolio ? 5 : J.canale ? 0 : 3, fondo = J.water, t0 = [cy[0], YW, cy[1]], t1 = [A[0], YW, A[1]], t2 = [B[0], YW, B[1]]; (t1[2] - t0[2]) * (t2[0] - t0[0]) - (t1[0] - t0[0]) * (t2[2] - t0[2]) > 0 ? w.tri(t0, t1, t2, fondo, liq) : w.tri(t0, t2, t1, fondo, liq);
       });
+      if (J.canale) { const A = F(0, VT[1][1]), B = F(1, VT[1][1]), C = F(1, VT[0][1]), E = F(0, VT[0][1]), y = q => [q[0], YW, q[1]]; ori(w, y(A), y(B), y(C), y(E), J.water, UP); }
       push(g); push(w, true);
     }
 
     /* ---- terreno a blocchi, forato dove passa l'acqua ---- */
-    const terra = (g, v, col) => { for (const q of salti.reduce((l, b) => l.flatMap(t => t.every(a => b.pitD(a[0], a[2]) > 12) ? [t] : b.ritaglia(t)), [v])) for (let i = 1; i < q.length - 1; i++) g.tri(q[0], q[i], q[i + 1], col); };
+    const terra = (g, v, col) => { for (const q of vuoti.reduce((l, b) => l.flatMap(t => t.every(a => b.pitD(a[0], a[2]) > 12) ? [t] : b.ritaglia(t)), [v])) for (let i = 1; i < q.length - 1; i++) g.tri(q[0], q[i], q[i + 1], col); };
     for (let J = 0; J < gh; J += 8) for (let K = 0; K < gw; K += 8) {
       const g = new Q.Geo(), w = new Q.Geo();
       for (let j = J; j < Math.min(gh, J + 8); j++) for (let i = K; i < Math.min(gw, K + 8); i++) {
-        const P = (a, b) => [bounds.minX + a * G, hy[gi(a, b)], bounds.minZ + b * G], a = P(i, j), b = P(i + 1, j), c = P(i + 1, j + 1), d = P(i, j + 1);
+        const P = (a, b) => [bounds.minX + a * G, hy[gi(a, b)] + (GAS ? ha[gi(a, b)] * parete(hb[gi(a, b)]) : 0), bounds.minZ + b * G, gi(a, b)], a = P(i, j), b = P(i + 1, j), c = P(i + 1, j + 1), d = P(i, j + 1);
         if (PORTO) {
           if (i >= nx || j >= nzz) { for (const q of [a, b, c, d]) q[1] = SEA; w.quad(a, d, c, b, Q.mix(H(0x2b7f9c), H(0x246d8c), r()), 3); }
           else terra(g, [a, d, c, b], Q.mix(D.flat, D.flat2, r() * .7 + ((i >> 1) + (j >> 1) & 1) * .3));
@@ -986,6 +1002,12 @@
         for (const t of [[a, c, b], [a, d, c]]) {
           const st = Math.max(t[0][1], t[1][1], t[2][1]) - Math.min(t[0][1], t[1][1], t[2][1]);
           let col = Q.mix(D.flat, D.flat2, Q.clamp(pat * 1.3 - .3 + r() * .35, 0, 1)); if (GAS) col = Q.mix(col, Q.shade(D.steep, .88 + r() * .1), .95 * Q.smooth(.6, 1.9, st)); else if (st > 4.2) col = Q.shade(D.steep, .94 + r() * .1);
+          if (GAS) { /* dove passa la parete il triangolo si taglia lungo il piede, lo spigolo e il ciglio */
+            const e = t.map(q => hb[q[3]]), m = Math.max(...t.map(q => ha[q[3]])); if (m > .01 && Math.min(...e) < E2 && Math.max(...e) > E0) {
+              let cur = t.map((q, i) => [q[0], q[2], hy[q[3]], ha[q[3]], e[i]]); const poni = (q, c) => { if (q.length > 2) terra(g, q.map(v => [v[0], v[2] + v[3] * parete(v[4]), v[1]]), c); }, R1 = Q.shade(D.steep, .8 + r() * .2), R2 = Q.shade(D.steep, 1 + r() * .12), C = [D.flat, R1, R2];
+              [E0, E1, E2].forEach((lim, k) => { const A = [], B = []; cur.forEach((v, i) => { const w = cur[(i + 1) % cur.length], a = v[4] - lim, b = w[4] - lim; (a <= 0 ? A : B).push(v); if (a <= 0 !== b <= 0) { const u = a / (a - b), x = v.map((q, j) => Q.lerp(q, w[j], u)); A.push(x); B.push(x); } }); poni(A, C[k]); cur = B; }); poni(cur, Q.mix(D.flat, D.flat2, r())); continue;
+            }
+          }
           terra(g, t, col);
         }
       }
@@ -1001,7 +1023,7 @@
       }
       v.length = w;
     };
-    const cells = new Map(), placed = [], anim = [], extra = [], props = []; let last = null, FUOCO = null;
+    const cells = new Map(), placed = [], alti = [], gas = [], anim = [], extra = [], props = []; let last = null, FUOCO = null;
     const parte = f => { const g = new Q.Geo(); f(g); g.m = null; const m = g.mesh(); if (m) extra.push(m); return m; };
     const cell = (x, z) => { const k = Math.floor(x / 64) + ',' + Math.floor(z / 64); let g = cells.get(k); if (!g) cells.set(k, g = new Q.Geo()); return g; };
     for (const v of salti) for (let i = v.i0; i <= v.iB + 1; i++) for (const s of [-1, 1]) { const q = lato(i, s * (W + 3)); placed.push([q[0], q[1], 3.4]); } /* fianchi delle rampe liberi */
@@ -1015,7 +1037,7 @@
     if (D.lago) for (const u of [-1, -.5, 0, .5, 1]) { const a = 9.6 * PX, b = 9.6 * PZ; placed.push([pond[0] + u * Math.max(0, a - b), pond[1], b + 2.5]); }
 
     const libero = (x, z, rad) => { for (const o of placed) { const a = o[0] - x, b = o[1] - z, c = o[2] + rad; if (a * a + b * b < c * c) return false; } return true; };
-    const free = (x, z, rad) => pitD(x, z) > rad * .7 + 1.5 && libero(x, z, rad);
+    const free = (x, z, rad) => pitD(x, z) > rad * .7 + 1.5 && libero(x, z, rad) && !(GAS && edge(x, z) < 7 + rad && collina(x, z) > .05); /* il ciglio della collina resta pulito */
     /* un oggetto alto h non deve coprire l'asfalto visto dalla camera, che guarda verso +x +z dall'alto */
     const clear = (x, z, h) => { for (let t = 2; t <= h * .92; t += 2) if (edge(x + VX * t, z + VZ * t) < -.4) return false; return true; };
     const fits = (n, x, z, yaw) => {
@@ -1028,7 +1050,7 @@
       return true;
     };
     const put = (n, x, z, yaw) => {
-      const o = I[n], g = cell(x, z); placed.push([x, z, o.r]); last = { x, z, yaw, y: ground(x, z) }; if (S[n]) { const da = g.v.length; g.at(x, last.y, z, yaw); S[n](g, r); g.m = null; rifila(g, da); }
+      const o = I[n], g = cell(x, z); placed.push([x, z, o.r]); if (o.h > 3.5) alti.push([x, z, (o.b ? Math.hypot(...o.b) : o.c || o.r * .7) + .7, ground(x, z) + o.h]); last = { x, z, yaw, y: ground(x, z) }; if (S[n]) { const da = g.v.length; g.at(x, last.y, z, yaw); S[n](g, r); g.m = null; rifila(g, da); }
       if (o.b) solidBox(x, z, o.b[0], o.b[1], yaw); else if (o.c) solid({ x, z, c: o.c });
     };
     const flank = { camion: 1, relitto: 1, trattore: 1, roulotte: 1, tubi: 1, tubiGrossi: 1, spezzone: 1, contenitore: 0, ribaltabile: 1, carro: 1, serra: 1, giro: 1, pozzoPetrolio: 1 }; /* parcheggiati di fianco alla strada */
@@ -1053,19 +1075,19 @@
       const volante = (g, x, y, z) => { g.at(x, y, z).cone(0, -.05, 0, .32, .24, .3, 8, SCURO).cone(0, .25, 0, .08, .08, .65, 6, ZINCO).cone(0, .84, 0, .13, .1, .16, 7, INK); const V = giroP(0, .9, 0, .56, 10); for (let i = 0; i < 10; i++) { rod(g, V[i], V[i + 1], .075, FL, 5, false); if (!(i & 1)) rod(g, [0, .9, 0], V[i], .05, FL, 4, false); } g.m = null; };
       const railD = (x, z) => Math.min(...binari.map(b => Math.abs(x - b.X(z)))), railY = (x, z) => binari.reduce((m, b) => Math.abs(x - b.X(z)) < Math.abs(x - m.X(z)) ? b : m).Y(z), dentroB = (x, z) => x > bounds.minX + 1 && x < bounds.maxX - 1 && z > bounds.minZ + 1 && z < bounds.maxZ - 1;
       /* da una spezzata [x, z, quota fissa?] ai punti di appoggio: dove passa sopra strada (se alta) o binari la quota e' imposta, e prima e dopo si sale piano */
-      const stendi = (V, alta = -1, pend = .24) => {
+      const stendi = (V, alta = -1, pend = .24, livello) => {
         const P = [];
         for (let i = 0; i + 1 < V.length; i++) {
           const a = V[i], b = V[i + 1], l = Math.hypot(b[0] - a[0], b[1] - a[1]), at2 = u => [Q.lerp(a[0], b[0], u / l), Q.lerp(a[1], b[1], u / l)], T = [{ u: 0, v: i, y: a[2] }]; let dal = -1, top = 0;
           for (let u = 0; u <= l; u += .5) {
-            const [x, z] = at2(u), st = alta === i && edge(x, z) < 3, bi = railD(x, z) < 5.6; if (st || bi) { if (dal < 0) { dal = u; top = -1e9; } top = Math.max(top, (bi ? railY(x, z) + .5 : ground(x, z) + LIFT) + 4.7 + R); }
+            const [x, z] = at2(u), st = alta === i && edge(x, z) < (collina(x, z) > .3 ? 7.5 : 3), bi = railD(x, z) < 5.6; if (st || bi) { if (dal < 0) { dal = u; top = -1e9; } top = Math.max(top, (bi ? railY(x, z) + .5 : ground(x, z) + LIFT) + 4.7 + R); }
             else if (dal >= 0) { T.push({ u: dal, su: top }, { u, su: top, arco: 1 }); dal = -1; }
           }
           for (let k = 0, M = T.length; k < M; k++) { const s = T[k], e = k + 1 < M ? T[k + 1].u : l; if (k + 1 < M && T[k + 1].arco) { P.push(s); continue; } const n = Math.max(1, Math.round((e - s.u) / 8.5)); P.push(s); for (let j = 1; j < n; j++) P.push({ u: Q.lerp(s.u, e, j / n) }); }
           for (const q of P) if (q.x === undefined) { [q.x, q.z] = at2(q.u); }
         }
         const z = V[V.length - 1]; P.push({ x: z[0], z: z[1], v: V.length - 1, y: z[2] });
-        const n = P.length, D2 = (a, b) => Math.hypot(a.x - b.x, a.z - b.z); for (const q of P) { q.g = ground(q.x, q.z); q.fisso = q.y !== undefined; if (!q.fisso) q.y = q.g + BASSO; }
+        const n = P.length, D2 = (a, b) => Math.hypot(a.x - b.x, a.z - b.z); for (const q of P) { q.g = ground(q.x, q.z); if (livello !== undefined) q.y = livello; q.fisso = q.y !== undefined; if (!q.fisso) q.y = q.g + BASSO; }
         for (let it = 0; it < 4; it++) { const Y = P.map(q => q.y); for (let i = 1; i < n - 1; i++) if (!P[i].fisso) P[i].y = Math.max((Y[i - 1] + 2 * Y[i] + Y[i + 1]) / 4, P[i].g + R + .3); }
         for (let i = 0; i + 1 < n; i++) for (const t of [.25, .5, .75]) { const a = P[i], b = P[i + 1], m = ground(Q.lerp(a.x, b.x, t), Q.lerp(a.z, b.z, t)) + R * .8 - Q.lerp(a.y, b.y, t); if (m > 0 && !a.sotto) { if (!a.fisso) a.y += m; if (!b.fisso) b.y += m; } }
         const alza = (i, y) => { if (!P[i].fisso && P[i].y < y) P[i].y = y; for (const s of [-1, 1]) for (let j = i + s, d = 0; j >= 0 && j < n; j += s) { d += D2(P[j], P[j - s]); const w = y - d * pend; if (P[j].fisso || w <= P[j].y) break; P[j].y = w; } };
@@ -1103,7 +1125,7 @@
         for (let i = 0; i + 1 < P.length; i++) {
           const a = P[i], b = P[i + 1], A = [a.x, a.y, a.z], B = [b.x, b.y, b.z], l = Math.hypot(b.x - a.x, b.z - a.z), n = Math.max(1, Math.round(l / 9)), yaw = Math.atan2(b.x - a.x, b.z - a.z), L3 = t => [0, 1, 2].map(j => Q.lerp(A[j], B[j], t));
           for (let k = 0; k < n; k++) { const p0 = L3(k / n), p1 = L3((k + 1) / n), g = cell((p0[0] + p1[0]) / 2, (p0[2] + p1[2]) / 2), C = t => [0, 1, 2].map(j => Q.lerp(p0[j], p1[j], t)); rod(g, p0, p1, R, Q.shade(col, (i + k) & 1 ? 1 : .955), 11, false); for (const t of [.34, .67]) rod(g, C(t), C(t + .014), R * 1.035, Q.shade(col, .8), 11, false); if (k && !(liscio && liscio(p0[0], p0[2]))) flangia(g, p0, p1, R, .01); }
-          const pieni = Math.max(1, Math.round(l / 2)); for (let k = 0; k < pieni; k++) { const c = L3((k + .5) / pieni); placed.push([c[0], c[2], 1.9]); if (c[1] - R - ground(c[0], c[2]) < 1.7 && edge(c[0], c[2]) > 2.6 && pitD(c[0], c[2]) > 1 && !a.sotto) solidBox(c[0], c[2], R + .05, l / pieni / 2 + .05, yaw); }
+          const pieni = Math.max(1, Math.round(l / 2)); for (let k = 0; k < pieni; k++) { const c = L3((k + .5) / pieni); placed.push([c[0], c[2], 1.9]); alti.push([c[0], c[2], R, c[1] + R]); if (c[1] - R - ground(c[0], c[2]) < 1.7 && edge(c[0], c[2]) > 2.6 && pitD(c[0], c[2]) > 1 && !a.sotto) solidBox(c[0], c[2], R + .05, l / pieni / 2 + .05, yaw); }
         }
         P.forEach((q, i) => {
           const a = P[i - 1], b = P[i + 1], d = []; if (a) d.push(verso(q, a)); if (b) d.push(verso(q, b)); const r0 = q.v !== undefined && rami[q.v] || [], gomito = a && b ? Math.acos(Q.clamp(-(d[0][0] * d[1][0] + d[0][2] * d[1][2]) / (Math.hypot(d[0][0], d[0][2]) * Math.hypot(d[1][0], d[1][2])), -1, 1)) : 0;
@@ -1112,13 +1134,13 @@
         });
       };
       const fuori = (a, d) => { let [x, z] = a; while (dentroB(x + d[0] * 2, z + d[1] * 2)) { x += d[0] * 2; z += d[1] * 2; } return [x, z]; }, unit = (a, b) => { const l = Math.hypot(b[0] - a[0], b[1] - a[1]); return [(b[0] - a[0]) / l, (b[1] - a[1]) / l]; };
-      const [v0, v1] = salti, nodo = pw(Tb.nodo), t1 = pw(Tb.t1), t2 = pw(Tb.t2);
+      const [v0, v1] = salti, nodo = pw(Tb.nodo), t2 = pw(Tb.t2), yE = v1.YW + R + .14, nE = canale.n.map(v => v * inn), lungoE = o => [canale.c[0] + nE[0] * o, canale.c[1] + nE[1] * o], t1 = lungoE((pw(Tb.t1)[1] - canale.c[1]) / nE[1]);
       /* da sinistra, sopra la strada, all'incrocio, poi a destra fin sotto il bordo della rampa di assi e via. Sotto la rampa il tubo regge i tronchi */
       const lab = o => { const q = lato(v0.iA, o), s = p[ix(v0.iA)]; return [q[0] - s.tx * .35, q[1] - s.tz * .35]; }, yl = (() => { const q = lab(0); return ground(q[0], q[1]) + LIFT + v0.J.h - .04 - R; })(), e0 = lab(inn * (W + 2.4)), e1 = lab(-inn * (W + 2.4)), gomitoD = lab(inn * (W + 20));
-      const C = stendi([fuori(nodo, unit(nodo, pw(Tb.sinistra))), nodo, t1, t2, gomitoD, [...e0, yl], [...e1, yl], fuori(e1, unit(e0, e1))], 0), qui = v => C.find(q => q.v === v);
+      const C = stendi([fuori(nodo, unit(nodo, pw(Tb.sinistra))), nodo, [...t1, yE], t2, gomitoD, [...e0, yl], [...e1, yl], fuori(e1, unit(e0, e1))], 0), qui = v => C.find(q => q.v === v);
       const ang = pw(Tb.angolo), A = stendi([fuori(ang, unit(ang, pw(Tb.alto))), ang, pw(Tb.bordo[0]), pw(Tb.bordo[1]), [...nodo, qui(1).y]], 0);
-      /* il primo ramo verso il basso: su sostegni fino al salto, poi scende nello scavo, ci passa disteso e risale: le auto lo saltano */
-      const fo1 = (o, y) => { const q = v1.F(.5, inn * o); return y === undefined ? q : [...q, y < 0 ? v1.YW + R - .06 : ground(q[0], q[1]) + R + y]; }, sc = v1.U1, fE = fo1(-sc - 7), E = stendi([[...t1, qui(2).y], fo1(sc + 7), fo1(sc - .6, .1), fo1(W + 2, -1), fo1(-W - 2, -1), fo1(.6 - sc, .1), fE, fuori(fE, unit(fo1(0), fE))]);
+      /* il primo ramo verso il basso: tutto alla stessa quota, dritto. Al salto passa nella vasca di cemento fatta per lui: le auto lo saltano */
+      const E = stendi([[...t1, yE], fuori(lungoE(0), [-nE[0], -nE[1]])], -1, 0, yE);
       /* il secondo: prima della rampa va sotto terra e riesce dall'altra parte */
       const giu = unit(t2, pw([1034, 852])), lungoF = u => [t2[0] + giu[0] * u, t2[1] + giu[1] * u], eF = u => edge(...lungoF(u)); let u0 = 20, u3 = 0; while (eF(u0) > 12) u0 += .5; u3 = u0 + 2; while (eF(u3) < 11) u3 += .5;
       const suolo = (u, dy) => { const q = lungoF(u); return [...q, ground(q[0], q[1]) + dy]; }, P1 = stendi([[...t2, qui(3).y], suolo(u0, BASSO)]), P2 = stendi([suolo(u3, BASSO), fuori(lungoF(u3), giu)]);
@@ -1129,8 +1151,19 @@
       { /* sotto la rampa di assi: selle e cunei, e tre fasce che legano i tronchi al tubo */
         const g = cell(...lab(0)), d = [e1[0] - e0[0], e1[1] - e0[1]], yaw = Math.atan2(d[0], d[1]); for (let i = 0; i <= 6; i++) { const x = Q.lerp(e0[0], e1[0], i / 6), z = Q.lerp(e0[1], e1[1], i / 6), y = ground(x, z); g.at(x, y - .4, z, yaw).box(0, 0, 0, R * 2.3, .52, 1.1, CEM); for (const s of [-1, 1]) g.box(s * R * .9, .5, 0, .3, .5, .7, H(0x86623d)); g.m = null; rod(g, [x - d[0] * .004, yl, z - d[1] * .004], [x + d[0] * .004, yl, z + d[1] * .004], R * 1.05, SCURO, 11, false); }
       }
-      if (v1) { /* fondo degli scavi: sassi e tronchetti sparsi */
-        for (const v of salti) for (let i = 0; i < 16; i++) { const t = .2 + r() * .6, o = (r() - .5) * 2 * (v.U1 - 4), c = v.F(t, o), g = cell(c[0], c[1]); if (v === v1 && Math.abs(t - .5) < .12) continue; if (i % 5 === 4) rod(g, [c[0] - .9, v.YW + .2, c[1]], [c[0] + .9, v.YW + .2, c[1] + r() * 1.6], .2, H(0x86623d), 6); else g.cone(c[0], v.YW - .15, c[1], .35 + r() * .6, .2, .35 + r() * .5, 5 + (i & 1), Q.shade(H(0xb07a50), .85 + r() * .25)); }
+      { /* nella vasca: selle sotto il tubo e griglie di scolo */
+        const g = cell(...canale.c), yaw = Math.atan2(nE[0], nE[1]); for (let o = -15; o <= 15; o += 3.75) { const q = lungoE(o); g.at(q[0], v1.YW - .05, q[1], yaw).box(0, 0, 0, R * 2.3, .5, .8, CEM); for (const s of [-1, 1]) g.box(s * R * 1, .4, 0, .2, .7, .7, FERRO); g.m = null; rod(g, [q[0] - nE[0] * .14, yE, q[1] - nE[1] * .14], [q[0] + nE[0] * .14, yE, q[1] + nE[1] * .14], R * 1.05, SCURO, 11, false); }
+      }
+      { /* pozza di greggio: bolle che gonfiano e scoppiano, sbuffi di gas, fusti che galleggiano, macchie sulla riva */
+        const NERO = H(0x1d1813), y = v0.YW, bolla = parte(g => { const m = 4, n = 10, P = (i, j) => { const a = i / m * Math.PI / 2, b = j / n * PI2; return [Math.cos(a) * Math.cos(b), Math.sin(a), Math.cos(a) * Math.sin(b)]; }; for (let i = 0; i < m; i++) for (let j = 0; j < n; j++) g.quad(P(i, j + 1), P(i, j), P(i + 1, j), P(i + 1, j + 1), i > 1 && j > 5 && j < 8 ? H(0x8a7f86) : Q.shade(H(0x2c2521), 1 + i * .16)); });
+        const anello = parte(g => { for (let j = 0; j < 14; j++) { const a = j / 14 * PI2, b = (j + 1) / 14 * PI2; g.quad([Math.cos(b) * .84, 0, Math.sin(b) * .84], [Math.cos(a) * .84, 0, Math.sin(a) * .84], [Math.cos(a), 0, Math.sin(a)], [Math.cos(b), 0, Math.sin(b)], H(0x5b5058)); } });
+        for (let i = 0; i < 15; i++) { const c = v0.F(.14 + .72 * ((i * .618) % 1), ((i * .382 + .13) % 1 - .5) * 2 * (v0.U1 - 4.5)), per = 2.1 + (i % 5) * .55, ph = i * 1.37, R0 = .45 + (i * 7 % 6) * .13, at3 = t => ((t + ph) % per) / per; if (v0.pitD(c[0], c[1]) > -1.6) continue;
+          anim.push({ x: c[0], z: c[1], r: 2, f: t => { const u = at3(t), s = u < .62 ? R0 * Math.pow(u / .62, .6) : .001; return { mesh: bolla, m: Q.M.trs(c[0], y - .05, c[1], ph, 0, 0, s, s * (.55 + .5 * Math.min(1, u / .62)), s) }; } }); if (i % 2 === 0) anim.push({ x: c[0], z: c[1], r: 2, f: t => { const u = at3(t), s = u > .62 ? R0 * (1 + 3 * (u - .62)) : .001; return { mesh: anello, m: Q.M.trs(c[0], y + .03, c[1], 0, 0, 0, s, 1, s) }; } });
+          if (i % 2 === 1) gas.push([c[0], y, c[1]]); }
+        const g = new Q.Geo(); for (const [t, o, a] of [[.3, inn * (W + 3), .5], [.62, -inn * (W + 2), 2.1], [.5, inn * (W + 5.5), 1.3]]) { const c = v0.F(t, o); rod(g, [c[0] - Math.sin(a) * .6, y + .05, c[1] - Math.cos(a) * .6], [c[0] + Math.sin(a) * .6, y + .2, c[1] + Math.cos(a) * .6], .44, o * inn > 0 ? H(0x2f77a8) : H(0xc8432b), 11); }
+        { const n = 44, c = v0.VC, O = [], orlo = (i, k) => { const a = i / n * PI2, d = [Math.cos(a), Math.sin(a)]; if (!O[i % n]) { let u = 3; while (v0.pitD(c[0] + d[0] * u, c[1] + d[1] * u) < .02) u += .1; O[i % n] = u; } const u = O[i % n] + k * (.5 + 1.5 * nz(i % n * .45 + 9, 3)), x = c[0] + d[0] * u, z = c[1] + d[1] * u; return [x, ground(x, z) + .05, z]; }; /* riva imbrattata */
+          for (let i = 0; i < n; i++) { const a = orlo(i, 0), b = orlo(i + 1, 0), q = orlo(i + 1, 1), e = orlo(i, 1); if ([a, b, q, e].some(v => edge(v[0], v[2]) < 1.4)) continue; ori(g, a, b, q, e, NERO, [0, 1, 0]); } }
+        push(g);
       }
 
       /* ---- ferrovia del cantiere: un binario a destra di tutto e uno a sinistra, con i treni che portano tubi, sabbia e carburante ---- */
@@ -1160,7 +1193,7 @@
       }), cassone = parte(g => { telaio(g, 7.4, H(0x5f6f86)); con(g, 0, 0, 0, Math.PI / 2, () => container(g, 1.12, CC[3])); for (const s of [-1, 1]) for (const z of [-2.7, 2.7]) g.box(s * 1.2, 1.1, z, .2, .25, .25, GIALLO); });
       const TR = [[loco, 10], [pianale, 8.4], [pianale, 8.4], [cisterna, 8], [tramoggia, 7.2], [tramoggia, 7.2], [cassone, 7.4], [cisterna, 8]];
       for (const b of binari) { /* il treno entra da un capo del terreno ed esce dall'altro; fuori vista non si disegna */
-        const pezzi = b.verso > 0 ? TR : [TR[0], TR[3], TR[1], TR[6], TR[4]], lung = pezzi.reduce((a, q) => a + q[1] + 1, 0), via = bounds.maxZ - bounds.minZ, giroT = via + lung + 30; let die = 0;
+        const pezzi = TR, lung = pezzi.reduce((a, q) => a + q[1] + 1, 0), via = bounds.maxZ - bounds.minZ, giroT = via + lung + 30; let die = 0;
         for (const [mesh, l] of pezzi) {
           const o = die + l / 2; die += l + 1; if (!mesh) continue;
           const z = t => { const u = ((t * 9.5 + via * .45) % giroT) - o; return b.verso > 0 ? bounds.minZ + u : bounds.maxZ - u; }, dentroT = v => v > bounds.minZ + 5 && v < bounds.maxZ - 5;
@@ -1213,17 +1246,32 @@
     }
 
     if (SAND || GAS) { /* linea telefonica sul lato esterno */
-      let prev = null; const o = OUT * (W + 7);
-      for (let s = L * (GAS ? .077 : .52); s < L * (GAS ? .368 : .97); s += 27) {
-        if (GAS) { const e = [0, 3, -3, 6, -6, 9].find(e => { const t = pos(s + e, o); return libero(t[0], t[2], .6); }); if (e === undefined) continue; s += e; } /* il palo fa posto agli oggetti del disegno */
-        const q = pos(s, o), g = cell(q[0], q[2]), h = at(s).th; if (pitD(q[0], q[2]) < 2) continue; const da = g.v.length; g.at(q[0], q[1], q[2], h); S.palo(g); g.m = null; rifila(g, da); placed.push([q[0], q[2], .8]); solid({ x: q[0], z: q[2], c: .35 });
+      let prev = null; const passi = []; for (let s = L * (GAS ? .077 : .52); s < L * (GAS ? .368 : .97); s += 27) passi.push([s, OUT * (W + 7)]);
+      if (GAS) { /* i pali stanno in cima alla collina; tra le posizioni possibili si prende la fila i cui cavi non toccano niente */
+        const OF = [8.5, 10.5, 13, 16, 19, 22, 26], punta = (s, o) => { const q = pos(s, o); return [q[0], q[1] + 6.85, q[2]]; }, urti = (a, b) => { let n = 0; for (let i = 0; i <= 14; i++) { const u = i / 14, x = Q.lerp(a[0], b[0], u), z = Q.lerp(a[2], b[2], u), y = Q.lerp(a[1], b[1], u) - 3.2 * u * (1 - u) - .7; for (const t of alti) if (y < t[3] && Math.hypot(t[0] - x, t[1] - z) < t[2] + 1.5) n++; } return n; };
+        let fila = null; const strati = []; for (const [s] of passi) { const ora = []; for (const e of OF) for (const d of [0, 5, -5]) { const o = OUT * (W + e), q = punta(s + d, o); if (!libero(q[0], q[2], 1) || edge(q[0], q[2]) < 8) continue; let m = { c: e * .1, via: [] }; if (fila) { m = null; for (const f of fila) { const l = Math.hypot(f.q[0] - q[0], f.q[2] - q[2]), c = f.c + (strati.length - f.n) * 2 + (l < 17 ? 30 : l > 52 ? 20 : 0) + urti(f.q, q) * 50 + Math.abs(f.e - e) * .25 + e * .1; if (!m || c < m.c) m = { c, via: f.via }; } } ora.push({ c: m.c, q, e, n: strati.length + 1, via: [...m.via, [s + d, o]] }); } if (ora.length) { strati.push(ora); fila = strati.slice(-3).flat(); } } fila = strati[strati.length - 1]; /* si puo' anche saltare un palo, se verrebbero troppo vicini */
+        const best = fila.reduce((a, b) => b.c < a.c ? b : a); passi.splice(0, passi.length, ...best.via); if (best.c > 50) console.warn('Gasdotto: cavi vicini a qualcosa ' + best.c.toFixed(0));
+        for (let i = 1; i < passi.length; i++) { const a = punta(...passi[i - 1]), b = punta(...passi[i]), m = Math.ceil(Math.hypot(b[0] - a[0], b[2] - a[2]) / 3); for (let j = 1; j < m; j++) placed.push([Q.lerp(a[0], b[0], j / m), Q.lerp(a[2], b[2], j / m), 1.3]); }
+      }
+      for (const [n, [s, o]] of passi.entries()) {
+        const q = pos(s, o), g = cell(q[0], q[2]); let h = at(s).th; if (GAS) { /* i bracci a meta' tra il cavo che arriva e quello che parte */
+          const a = pos(...passi[Math.max(0, n - 1)]), b = pos(...passi[Math.min(passi.length - 1, n + 1)]), v = (u, w) => { const x = w[0] - u[0], z = w[2] - u[2], l = Math.hypot(x, z) || 1; return [x / l, z / l]; }, d = v(a, q), e = v(q, b); h = Math.atan2(d[0] + e[0], d[1] + e[1]);
+        }
+        if (pitD(q[0], q[2]) < 2) continue; const da = g.v.length; g.at(q[0], q[1], q[2], h); S.palo(g); g.m = null; rifila(g, da); placed.push([q[0], q[2], .8]); solid({ x: q[0], z: q[2], c: .35 });
         const tip = [-1.1, 1.1].map(u => [q[0] + Math.cos(h) * u, q[1] + 6.85, q[2] - Math.sin(h) * u]);
         if (prev) for (let k = 0; k < 2; k++) for (let i = 0; i < 4; i++) { const f = u => { const a = prev[k], b = tip[k]; return [Q.lerp(a[0], b[0], u), Q.lerp(a[1], b[1], u) - 3.2 * u * (1 - u), Q.lerp(a[2], b[2], u)]; }; rod(g, f(i / 4), f((i + 1) / 4), .05, INK, 3, false); }
         prev = tip;
       }
     }
 
-    if (pond) {
+    if (lago) { /* sponda netta di roccia su due fasce, acqua in fondo, qualche masso sul prato di sabbia attorno */
+      const g = new Q.Geo(), w = new Q.Geo(), n = lago.VP.length, [cx, cz] = pond, ROC = [Q.shade(D.steep, .82), Q.shade(D.steep, 1.04)], y2 = lago.YW;
+      lago.VP.forEach((a, i) => { const b = lago.VP[(i + 1) % n], q = lago.planes[i], P = (v, t, j) => { const h = ground(v[0], v[1]), k = (lago.VP.indexOf(v) * 7 % 5) * .07; return [v[0] + (cx - v[0]) * t * (1 + k), j ? j < 2 ? Q.lerp(h, y2, .42 + k) : y2 - .3 : h, v[1] + (cz - v[1]) * t * (1 + k)]; }, N1 = [-q[0], .2, -q[1]];
+        ori(g, P(a, 0, 0), P(b, 0, 0), P(b, .014, 1), P(a, .014, 1), Q.shade(ROC[1], .94 + r() * .12), N1); ori(g, P(a, .014, 1), P(b, .014, 1), P(b, .05, 2), P(a, .05, 2), Q.shade(ROC[0], .92 + r() * .14), N1);
+        const t0 = [cx, y2, cz], t1 = [a[0], y2, a[1]], t2 = [b[0], y2, b[1]]; (t1[2] - t0[2]) * (t2[0] - t0[0]) - (t1[0] - t0[0]) * (t2[2] - t0[2]) > 0 ? w.tri(t0, t1, t2, H(0x46b3bd), 3) : w.tri(t0, t2, t1, H(0x46b3bd), 3);
+        if (i % 6 === 1) { const x = a[0] + q[0] * 2.2, z = a[1] + q[1] * 2.2; if (edge(x, z) > 3) { g.at(x, ground(x, z), z); S.sasso(g, r); g.m = null; } } });
+      push(w, true); push(g); placed.push([cx, cz, 12]);
+    } else if (pond) {
       const [x, z] = pond, y = ground(x, z) + .07, g = new Q.Geo(), b = new Q.Geo(), n = D.lago ? 22 : 14, R = i => 8.6 + 1.3 * Math.sin(i / n * PI2 * 2 + 1) + .7 * Math.sin(i / n * PI2 * 3), P = (i, k = 0) => [x + Math.cos(i / n * PI2) * (R(i) * PX + k), y, z + Math.sin(i / n * PI2) * (R(i) * PZ + k)];
       for (let i = 0; i < n; i++) {
         g.tri([x, y, z], P(i + 1), P(i), GAS ? H(0x46b3bd) : H(0x3f93ad), 3); b.quad(P(i, -.1), P(i + 1, -.1), P(i + 1, 1.6), P(i, 1.6), GAS ? H(0xc99a6b) : H(0xb79a66));
@@ -1298,13 +1346,14 @@
           const F = [0, C[1] - q + .15]; for (const s of [-1, 1]) { for (const z of [-1, 1]) rod(g, [F[0], F[1], 0], [s * 1.9, y + .2, z * R * .98], .06, INK, 4, false); rod(g, [s * 1.9 - .12, y, 0], [s * 1.9 + .12, y, 0], R * 1.045, H(0xf6bf2a), 12, false); }
           rod(g, [-l, y, 0], [l, y, 0], R, T, 12, false); for (const s of [-1, 1]) { rod(g, [s * (l - .28), y, 0], [s * l, y, 0], R * 1.08, Q.shade(T, .8), 12); const N = 12; for (let i = 0; i < N; i++) { const a = i / N * PI2, b = (i + 1) / N * PI2, u = [s * (l + .02), y + Math.cos(a) * R * .88, Math.sin(a) * R * .88], v = [s * (l + .02), y + Math.cos(b) * R * .88, Math.sin(b) * R * .88]; if (s > 0) g.tri([s * (l + .02), y, 0], u, v, INK); else g.tri([s * (l + .02), y, 0], v, u, INK); } }
         });
+        for (const o of mezzi.pozzoPetrolio || []) { const ph = o.x; anima(o.x, o.z, 7, trave, t => M.mul(M.trs(o.x, o.y + 4.2, o.z, o.yaw), M.trs(0, 0, 0, 0, .3 * Math.sin(t * 1.5 + ph)))); }
         const gru = (o, ph) => {
           const m = t => { const y = o.yaw + Math.PI + 1.05 * Math.sin(t * .19 + ph), s = Math.sin(y), c = Math.cos(y); return [y, o.x + c * .5 + s * 8.6, o.z - s * .5 + c * 8.6, 3.1 + 1.9 * Math.sin(t * .43 + ph)]; }, H0 = o.y + 1.2;
           anima(o.x, o.z, 14, torretta, t => M.trs(o.x, H0, o.z, m(t)[0])); anima(o.x, o.z, 14, cavo, t => { const q = m(t); return M.trs(q[1], H0 + 11.6, q[2], 0, 0, 0, 1, q[3], 1); }); anima(o.x, o.z, 14, carico, t => { const q = m(t); return M.trs(q[1], H0 + 11.6 - q[3], q[2], q[0] + .35 * Math.sin(t * .5 + ph)); });
         };
-        for (const fr of [.073, .448, .701]) if (mark('autogru', fr, [6, 9, 13, 17])) { spazioGru(last); gru(last, fr * 50); }
+        for (const fr of [.073, .701]) if (mark('autogru', fr, [6, 9, 13, 17])) { spazioGru(last); gru(last, fr * 50); }
         for (const o of mezzi.autogru || []) gru(o, 1);
-        for (const fr of [.281, .784]) pompaPetrolio(fr);
+        for (const fr of [.784]) pompaPetrolio(fr);
         const ruspa = parte(g => {
           const c = CANTIERE, d = Q.shade(c, .8); for (const s of [-1, 1]) S.cingolo(g, s, 1.15, 1.5, 1, .62); g.box(0, .45, 0, 1.75, .5, 3.4, INK).box(0, .9, .95, 1.5, .95, 1.9, c).frus(0, 1.85, .95, 1.5, 1.9, 1.25, 1.6, .16, c); for (let i = 0; i < 5; i++) { g.box(0, 1.05 + i * .15, 1.92, 1.2, .07, .06, INK); for (const s of [-1, 1]) g.box(s * .76, 1.15, .4 + i * .24, .05, .5, .12, INK); }
           rod(g, [.4, 1.9, .9], [.4, 2.75, .9], .1, H(0x33363d), 7); g.cone(-.35, 2, .8, .16, .16, .35, 7, INK); cabina(g, 0, 1, -.8, 1.55, 1.9, 1.5, c); for (const s of [-1, 1]) g.box(s * 1.15, 1.05, -.1, .6, .08, 2.9, d);
@@ -1333,7 +1382,7 @@
     /* ---- cartelli stradali e oggettini sul ciglio: si buttano giu' passandoci sopra ---- */
     {
       const GRANDI = /curva|pericolo|salto|limite|direzione/, reti = {}, metti = (n, s, off, giraY = Math.PI) => {
-        const c = at(s), x = c.x - c.tz * off, z = c.z + c.tx * off; if (pitD(x, z) < 1.6 || edge(x, z) < .5 || sulSalto(s, 2) || !libero(x, z, .5)) return false;
+        const c = at(s), x = c.x - c.tz * off, z = c.z + c.tx * off; if (GAS && n !== 'paletto' && collina(x, z) > .05 || pitD(x, z) < 1.6 || edge(x, z) < .5 || sulSalto(s, 2) || !libero(x, z, .5)) return false;
         if (!reti[n]) reti[n] = parte(g => { g.at(0, 0, 0, 0, GRANDI.test(n) ? 1.45 : 1.2); PR[n](g, r); }); props.push({ x, y: ground(x, z), z, yaw: c.th + giraY, k: K, mesh: reti[n] }); placed.push([x, z, 1.1]); return true;
       };
       for (const j of jumps) for (const d of [58, 30]) for (const s of [-1, 1]) metti('salto', j.s - d, s * (W + 2.4));
@@ -1435,7 +1484,8 @@
     for (const a of anim) { const f = a.f; a.x *= K; a.z *= K; a.r = (a.r || 0) * K; a.f = t => { const o = f(t), m = o.m; for (let i = 0; i < 15; i++) if ((i & 3) < 3) m[i] *= K; return o; }; }
     for (const j of jumps) for (const k of ['s', 'len', 'h', 'hw', 'x', 'z']) j[k] *= K;
     /* p e' gia' ingrandita: seg e locate lavorano direttamente in misure di gara */
-    const LG = L * K, dG = ds * K, WG = W * K, LMG = LIM * K, varchi = salti.map(v => ({ s0: v.iA * dG, s1: v.iB * dG, dep: v.J.dep * K, col: v.J.water, secco: !!v.J.secco }));
+    const LG = L * K, dG = ds * K, WG = W * K, LMG = LIM * K, varchi = salti.map(v => ({ s0: v.iA * dG, s1: v.iB * dG, dep: v.J.dep * K, col: v.J.water, petrolio: !!v.J.petrolio, secco: !!v.J.canale }));
+    const laguna = lago ? { lago: true, dep: lago.dep * K, col: H(0x46b3bd) } : null;
     return {
       id, def, env: D.env, vista: D.vista === undefined ? VISTA : D.vista, N, L: LG, ds: dG, p, W: WG, LIM: LMG, statics, anim, props, jumps, bounds: Object.fromEntries(Object.entries(bounds).map(([k, v]) => [k, v * K])), minR: minR * K, minSep: minSep * K,
       segnati: segnati.map(o => ({ n: o.n, x: o.x * K, z: o.z * K, via: o.via * K })), /* oggetti del disegno, con quanto sono stati scostati */
@@ -1447,15 +1497,15 @@
       imbocco: rampette.length ? (x, z) => { for (const c of rampette) { const dx = x - c.x * K, dz = z - c.z * K, a = dx * c.sn + dz * c.cs, b = dz * c.sn - dx * c.cs; if (a > -26 && a < c.len * K && Math.abs(b) < 6) return true; } return false; } : null,
       /* sabbia molle tra la rampetta e la strada: chi salta corto, o taglia senza saltare, affonda. Con il nitro acceso ci si passa sopra */
       molle: rampette.length ? (x, z) => { for (const c of rampette) { const dx = x / K - c.x, dz = z / K - c.z, a = (dx * c.sn + dz * c.cs) * K, b = (dz * c.sn - dx * c.cs) * K; if (a > c.len * K && a < 62 && Math.abs(b) < 11) return true; } return false; } : null,
-      guado: D.lago ? (x, z) => pondD(x / K, z / K) < 8.6 : null, /* acqua bassa: si passa, ma piano */
+      gas: gas.map(q => q.map(v => v * K)),
       varchi, /* un vuoto per salto, in ordine lungo il giro */
       ramp: (s, off) => { for (const v of salti) { const d = v.inRamp(s / K); if (d >= 0) return v.prof(d) * v.fo(off / K) * K; } return 0; },
       slope: s => { for (const v of salti) if (v.inRamp(s / K) >= 0) return v.slope(s / K); return 0; },
-      pit: (x, z) => { const i = salti.findIndex(v => v.pitD(x / K, z / K) < 0); return i < 0 ? null : varchi[i]; }, /* il vuoto sotto quel punto */
+      pit: (x, z) => { const i = salti.findIndex(v => v.pitD(x / K, z / K) < 0); return i >= 0 ? varchi[i] : lago && lago.pitD(x / K, z / K) < 0 ? laguna : null; }, /* il vuoto sotto quel punto */
       start: i => inizio[i],
       at: s => { const f = (((s % LG) + LG) % LG) / dG, i = Math.floor(f); return seg(i % N, f - i); },
       locate: (x, z, hint) => locate(x, z, hint, dG, LMG),
-      surf: (x, z, l) => (ground(x / K, z / K) + LIFT * (1 - Q.smooth(W, W + 2.2, Math.abs(l.off) / K)) - (D.lago ? .4 * (1 - Q.smooth(7.6, 9.2, pondD(x / K, z / K))) : 0)) * K,
+      surf: (x, z, l) => (ground(x / K, z / K) + LIFT * (1 - Q.smooth(W, W + 2.2, Math.abs(l.off) / K))) * K,
       hit: (x, z, rad) => { const h = hit(x / K, z / K, rad / K); if (h) h.over *= K; return h; },
       free() { statics.concat(extra).forEach(Q.R.free); statics.length = extra.length = anim.length = props.length = 0; }
     };

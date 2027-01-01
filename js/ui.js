@@ -387,7 +387,7 @@ Q.UI = (() => {
       if (e.car && e.car !== race.player) continue;
       if (e.t === 'hit') vib(Math.round(15 + 50 * Q.clamp(e.force || 0, 0, 1)));
       else if (e.t === 'land') vib(30);
-      else if (e.t === 'splash') { vib(140); toast(e.secco ? 'Nello scavo!' : 'In acqua!'); }
+      else if (e.t === 'splash') { vib(140); toast(e.petrolio ? 'Nel petrolio!' : e.secco ? 'Nella vasca!' : 'In acqua!'); }
       else if (e.t === 'nitro') { vib(35); H.used = true; }
       else if (e.t === 'pass') { $('hPos').className = e.up ? 'up' : 'down'; H.pass = .9; }
     }

@@ -187,12 +187,15 @@ void main(){
  if(uGhost>.5&&mod(floor(gl_FragCoord.x*.5)+floor(gl_FragCoord.y*.5),2.)<.5)discard;
  vec3 n=normalize(vN);if(!gl_FrontFacing)n=-n;
  vec3 c=vC;
- if(vK>1.5&&vK<2.5)c*=uT1;else if(vK>3.5)c*=uT2;
+ if(vK>1.5&&vK<2.5)c*=uT1;else if(vK>3.5&&vK<4.5)c*=uT2;
  if(vK>.5&&vK<1.5)c*=1.15;
  else if(vK>2.5&&vK<3.5){
   vec2 g=floor(vW.xz/5.);float a=fract(sin(dot(g,vec2(12.98,78.23)))*43758.5);
   float s=sin(uTime*1.3+a*6.28+g.x*.6);
   c=lit(c*(.95+.08*s),vec3(0.,1.,0.),vS)+vec3(.3)*smoothstep(.93,1.,s);}
+ else if(vK>4.5){ /* petrolio: nero lucido con riflessi lenti */
+  vec2 q=vW.xz;float w=sin(q.x*.33+uTime*.45+sin(q.y*.24-uTime*.3)*1.8)*sin(q.y*.29+uTime*.3+sin(q.x*.19+uTime*.2)*1.6);
+  c=lit(c,vec3(0.,1.,0.),vS)+smoothstep(.3,.5,w)*(1.-smoothstep(.5,.72,w))*vec3(.10,.055,.13)+smoothstep(.72,.8,w)*vec3(.22,.21,.25);}
  else c=lit(c,n,vS);
  if(uGhost>.5)c=mix(c,vec3(1.),.45);
  outC=vec4(fog(c,vW),1.);}`);
