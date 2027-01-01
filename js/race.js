@@ -401,12 +401,12 @@ Q.Race = (() => {
     varco(c) { let b = null, m = 1e9; for (const v of this.T.varchi || []) { const d = Math.abs(this.ds(c.s, (v.s0 + v.s1) / 2)); if (d < m) { m = d; b = v; } } return b; }
     /* porta il segnaposto dell'auto subito oltre il vuoto */
     over(c) { const T = this.T, s = this.varco(c).s1 + 7; c.prog += this.ds(s, c.s); c.s = s; c.i = Math.floor(s / T.ds) % T.N; }
-    /* caduta in acqua: spruzzo e si riparte dall'altra sponda, perdendo circa un secondo */
+    /* caduta in acqua, o nello scavo asciutto: spruzzo e si riparte dall'altra sponda, perdendo circa un secondo */
     splash(c) {
-      const T = this.T, x = c.x, z = c.z, y = c.y, w = Q.mix(this.varco(c).col, [1, 1, 1], .55);
+      const T = this.T, x = c.x, z = c.z, y = c.y, V = this.varco(c), w = Q.mix(V.col, [1, 1, 1], V.secco ? .3 : .55);
       c.wet = false; c.tuffi = (c.tuffi || 0) + 1;
       if (!this.silent && this.near(c, 90)) for (let i = 0; i < 34; i++) { const a = Math.random() * TAU, k = 2 + Math.random() * 6; this.emit(x + Math.sin(a), y + .4, z + Math.cos(a), Math.sin(a) * k + c.vx * .12, 5 + Math.random() * 8, Math.cos(a) * k + c.vz * .12, .7 + Math.random() * .5, .3 + Math.random() * .3, w, 0, 17); }
-      this.sound('splash', c); if (c.isPlayer) { this.shake = Math.max(this.shake, .4); this.events.push({ t: 'splash' }); }
+      this.sound(V.secco ? 'wall' : 'splash', c); if (c.isPlayer) { this.shake = Math.max(this.shake, .4); this.events.push({ t: 'splash', secco: V.secco }); }
       c.speed = 0; c.boost = 0; this.over(c); this.respawn(c);
     }
 
@@ -684,7 +684,7 @@ Q.Race = (() => {
       for (const c of this.cars) if (!far(c.rx, c.rz, 130)) car(c, c.rx, c.ry, c.rz, c.rh + c.spinA, c.pitch, c.bank, false, c.livery);
       this.ghosts.forEach((g, i) => { const q = g.pose; if (q && !far(q[0], q[2], 130)) car(p, q[0], q[1], q[2], q[3], 0, 0, true, g.livery == null ? p.livery + i + 1 : g.livery); });
       for (const q of this.props) if (!far(q.p.x + q.x, q.p.z + q.z, 105)) D.push({ mesh: q.p.mesh, m: q.m });
-      for (const a of T.anim || []) if (!far(a.x, a.z, 120 + (a.r || 0))) D.push(a.f(time)); /* parti mobili dell'ambiente */
+      for (const a of T.anim || []) { const q = a.dove ? a.dove(time) : a; if (q && !far(q.x, q.z, 120 + (a.r || 0))) D.push(a.f(time)); } /* parti mobili dell'ambiente */
 
       const A = Q.R.inst, P = this.P; let n = 0;
       const put = (x, y, z, sx, sy, sz, r, gg, b, yaw) => {

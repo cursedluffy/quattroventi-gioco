@@ -38,8 +38,11 @@
     },
     tramontana: {
       seed: 41, sc: .325, rmin: 27.5, W: 7.8, LIM: 17.2, vista: .05, /* quasi come la minimappa: il rettilineo in basso si vede orizzontale */
-      ponti: [[.047, -.25, .9, 0, 60, 40], [.204, .15, .7, 1, 40, 90], [.219, .15, .9, 0, 40, 90], [.336, -.2, .9, 0, 60, 44], [.524, .2, .9, 0, 60, 40]],
-      bordo: [[.069, .129, 1, .6, 4.6, 1], [.249, .304, 1, .7, 4.6, 0], [.481, .509, 1, .7, 4.6, 0], [.669, .74, 1, .7, 4.6, 0]], /* condotte che scavalcano: [punto del giro, obliquita', raggio, ocra, lunghezza a terra dai due lati]; lungo la strada: [da, a, lato, raggio, distanza, ocra] */
+      /* quote della strada lungo il giro [punto del giro, metri]: alla pari del traguardo in alto, un po' piu' su dopo il salto di assi, giu' dopo quello in basso e poi su piano piano fino al traguardo */
+      quota: [[0, 0], [.1, .1], [.24, .7], [.34, .8], [.385, .9], [.413, 2.5], [.5, 3], [.56, 2.7], [.592, 1.5], [.66, -1.9], [.72, -2.5], [.845, -2.2], [.91, -1.1], [.975, 0]],
+      /* tubazioni del gasdotto segnate a mano, negli stessi punti: nodo = incrocio in mezzo, angolo = giunzione dentro la prima curva; le altre si agganciano ai due salti */
+      tubi: { angolo: [996, 157], bordo: [[867, 393], [750, 550]], nodo: [716, 646], alto: [1940, 384], sinistra: [40, 325], t1: [980, 659], t2: [1032, 659] },
+      ferrovia: [[1674, 30, 571, 90, 1], [318, 12, 600, 240, -1]], /* binari di fianco alla pista: colonna, ampiezza della curva, riga e passo; verso del treno */
       /* ricalcato da un disegno a mano su carta a quadretti: [colonna, riga] in punti della foto, nel verso di marcia: traguardo in alto a sinistra, due gobbe, obliquo a destra,
          rettilineo in basso, curva a sinistra. Negli stessi punti: lago [colonna, riga, semiassi], scorciatoia (centro della rampetta, dove punta; lunghezza, mezza larghezza e altezza in misure di gara) */
       foto: [790, 910], lago: [567, 810, 72, 42], scorciatoia: { da: [651, 566], a: [796, 380], len: 12, hw: 3.9, h: 1.5 },
@@ -68,14 +71,14 @@
     }
   };
   /* un salto per pista, fatto con cio' che c'e' sul posto. n = campioni di rampa (4 m l'uno), h = altezza del bordo, pw = forma (1 dritta, di piu' = sale alla fine),
-     gap = campioni di vuoto, dep = profondita' dell'acqua, lungo = corso d'acqua lungo invece di uno specchio chiuso.
+     gap = campioni di vuoto, dep = profondita' dell'acqua, lungo = corso d'acqua lungo invece di uno specchio chiuso, secco = scavo senz'acqua, largo cosi' oltre la strada.
      Una pista puo' averne piu' d'uno: in quel caso da = punto del giro in cui comincia la rampa; senza da si sceglie da solo il tratto piu' dritto */
   const JUMP = {
     maestrale: { kind: 'travi', n: 7, h: 2.9, pw: 1, gap: 4, dep: 2.6, lungo: 150, water: H(0x2b7f9c), bank: H(0x8d8b84) },
     scirocco: { kind: 'strada', n: 5, h: 2.1, pw: 1.5, gap: 4, dep: 2.1, lungo: 0, water: H(0x35aca8), bank: H(0xb98a52) },
     tramontana: [
-      { kind: 'assi', da: .367, n: 5, h: 3, pw: 1, gap: 7, dep: 2.3, lungo: 84, water: H(0x46b3bd), bank: H(0xc08a5e) },
-      { kind: 'strada', da: .5445, n: 5, h: 2.6, pw: 1.5, gap: 7, dep: 2.1, lungo: 0, water: H(0x46b3bd), bank: H(0xc08a5e) }
+      { kind: 'assi', da: .367, n: 5, h: 3, pw: 1, gap: 7, dep: 1.7, secco: 8, lungo: 0, water: H(0xb98556), bank: H(0xc08a5e) },
+      { kind: 'strada', da: .5445, n: 5, h: 2.6, pw: 1.5, gap: 7, dep: 2.1, secco: 14, lungo: 0, water: H(0xb98556), bank: H(0xc08a5e) }
     ],
     libeccio: { kind: 'tronchi', n: 5, h: 2.3, pw: 1.25, gap: 4, dep: 2, lungo: 0, water: H(0x3f93ad), bank: H(0x8f7448) }
   };
@@ -713,7 +716,7 @@
     const edge = (x, z) => { let d = 1e18; for (const q of p) { const a = q.x - x, b = q.z - z, c = a * a + b * b; if (c < d) d = c; } return Math.sqrt(d) - W; };
 
     /* ---- terreno: un campo di quote dolce e unico, su cui la strada e' appoggiata ---- */
-    const xs = p.map(q => q.x), zs = p.map(q => q.z), G = 8, MG = 78, SEA = -2.6;
+    const xs = p.map(q => q.x), zs = p.map(q => q.z), G = GAS ? 4 : 8, MG = 78, SEA = -2.6;
     const bounds = { minX: Math.min(...xs) - MG, maxX: Math.max(...xs) + MG, minZ: Math.min(...zs) - MG, maxZ: Math.max(...zs) + MG };
     const qx = Math.ceil(Math.max(...xs) + LIM + 2), qz = Math.ceil(Math.max(...zs) + LIM + 2); /* filo delle banchine */
     let gw = Math.ceil((bounds.maxX - bounds.minX) / G), gh = Math.ceil((bounds.maxZ - bounds.minZ) / G), nx = gw, nzz = gh;
@@ -746,8 +749,8 @@
       }
       return u;
     };
-    const U1 = J.lungo ? reach(-1) : W + 26, U2 = J.lungo ? reach(1) : W + 26, w1 = W + 7;
-    const VT = J.lungo ? [[0, -U1], [0, U2], [1, U2], [1, -U1]] : [[0, -w1], [0, w1], [.16, U2 - 6], [.38, U2], [.62, U2], [.84, U2 - 6], [1, w1], [1, -w1], [.84, 6 - U1], [.62, -U1], [.38, -U1], [.16, 6 - U1]];
+    const U1 = J.lungo ? reach(-1) : W + (J.secco || 26), U2 = J.lungo ? reach(1) : W + (J.secco || 26), w1 = W + (J.secco && !RAISED ? 3.5 : 7), w2 = W + 3.5;
+    const VT = J.secco ? [[0, -w1], [0, w1], [.3, U2], [.7, U2], [1, w2], [1, -w2], [.7, -U1], [.3, -U1]] : J.lungo ? [[0, -U1], [0, U2], [1, U2], [1, -U1]] : [[0, -w1], [0, w1], [.16, U2 - 6], [.38, U2], [.62, U2], [.84, U2 - 6], [1, w1], [1, -w1], [.84, 6 - U1], [.62, -U1], [.38, -U1], [.16, 6 - U1]];
     const VP = VT.map(q => F(q[0], q[1])), VC = F(.5, (U2 - U1) / 2), planes = VP.map((a, i) => {
       const b = VP[(i + 1) % VP.length]; let nx = b[1] - a[1], nz = a[0] - b[0]; const l = Math.hypot(nx, nz); nx /= l; nz /= l;
       if ((VC[0] - a[0]) * nx + (VC[1] - a[1]) * nz > 0) { nx = -nx; nz = -nz; } return [nx, nz, a[0] * nx + a[1] * nz];
@@ -768,20 +771,35 @@
     const pitD = (x, z) => { let m = 1e9; for (const v of salti) m = Math.min(m, v.pitD(x, z)); return m; }; /* distanza dal vuoto piu' vicino, negativa dentro */
     /* s e' su una rampa, sul vuoto o entro m metri dopo? */
     const sulSalto = (s, m) => salti.some(v => ((s - v.S0) % L + L) % L < v.SL + v.J.gap * ds + m);
-    const base = (x, z) => SAND ? nz(x / 150, z / 150) * 7 : GAS ? nz(x / 160, z / 160) * 6 : FARM ? nz(x / 150 + 9, z / 150) * 5 : 0;
+    const base = (x, z) => SAND ? nz(x / 150, z / 150) * 7 : GAS ? nz(x / 160, z / 160) * 1.6 : FARM ? nz(x / 150 + 9, z / 150) * 5 : 0;
     const daFoto = q => [(D.foto[0] - q[0]) * SG / K, (D.foto[1] - q[1]) * SG / K]; /* dai punti della foto alle misure al naturale */
     let pond = null, PX = 1, PZ = 1; /* stagno: dove dice lago, allungato di PX e PZ, oppure il posto piu' vicino alla pista tra quelli oltre LIM */
     const pondD = (x, z) => Math.hypot((x - pond[0]) / PX, (z - pond[1]) / PZ);
     if (D.lago) { pond = daFoto(D.lago); PX = D.lago[2] * SG / K / 9.6; PZ = D.lago[3] * SG / K / 9.6; }
     else if (FARM) { const VS = [-60, 45].map(v => v / K); let b = 1e9; for (let x = bounds.minX + 40; x < bounds.maxX - 40; x += 6) for (let z = bounds.minZ + 40; z < bounds.maxZ - 40; z += 6) { const e = edge(x, z), v = e + Math.abs(x - VS[0]) * .2 + Math.abs(z - VS[1]) * .2; if (e > LIM - W + 11 && v < b && pitD(x, z) > 40) { b = v; pond = [x, z]; } } }
+    /* gasdotto: rilievo vero. La quota della strada si spande ai lati; fuori, dalla prima curva alla curva tutta a destra, una collina fiancheggia la pista; dentro, un dosso sotto l'incrocio dei tubi */
+    const quote = GAS ? p.map((_, i) => { const s = i / N, A = D.quota; let k = A.length - 1; while (A[k][0] > s) k--; const a = A[k], b = A[k + 1] || [1, A[0][1]]; return Q.lerp(a[1], b[1], Q.smooth(a[0], b[0], s)); }) : null;
+    const dentro = (x, z) => { let c = false; for (let i = 0, j = N - 1; i < N; j = i++) if (p[i].z > z !== p[j].z > z && x < (p[j].x - p[i].x) * (z - p[i].z) / (p[j].z - p[i].z) + p[i].x) c = !c; return c; };
+    const rilievo = (x, z, e) => {
+      let a = 0, b = 0; for (let i = 0; i < N; i++) { const d = (p[i].x - x) ** 2 + (p[i].z - z) ** 2 + 16, w = 1 / (d * d); a += w * quote[i]; b += w; }
+      const y = a / b, fx = D.foto[0] - x * K / SG, fy = D.foto[1] - z * K / SG;
+      if (e > 2.5 && !dentro(x, z)) return y + (3.9 * Q.smooth(2.8, 14, e) + 3.1 * Q.smooth(19, 32, e)) * Q.smooth(890, 1010, fx) * (1 - Q.smooth(500, 690, fy));
+      return y + Q.smooth(4, 15, e) * (1.9 * Math.exp(-(((fx - 745) / 95) ** 2) - ((fy - 650) / 75) ** 2) - 1.3 * Q.smooth(1000, 1250, fx) * Q.smooth(560, 760, fy) * Q.smooth(8, 40, e));
+    };
+    const binari = []; /* x(z), quota(z) e verso di ogni ferrovia */
     const field = (x, z, e) => {
       let y = base(x, z);
       if (SAND) y += Q.smooth(LIM - W + 4, 70, e) * nz(x / 24, z / 24) * 5;
-      else if (GAS) y += Q.smooth(LIM - W + 4, 80, e) * nz(x / 30 + 7, z / 30) * 7;
+      else if (GAS) { y += rilievo(x, z, e) + Q.smooth(LIM - W + 4, 80, e) * nz(x / 30 + 7, z / 30) * 5; for (const b of binari) y = Q.lerp(b.Y(z), y, Q.smooth(3.2, 13, Math.abs(x - b.X(z)))); if (pond) y = Q.lerp(base(pond[0], pond[1]) - 3.9, y, Q.smooth(9.3, 13, pondD(x, z))); return y; } /* il laghetto sta piu' in basso della strada, con una riva */
       if (pond) y = Q.lerp(base(pond[0], pond[1]), y, Q.smooth(13, 27, pondD(x, z)));
       if (!PORTO) for (const v of salti) y = Q.lerp(base(v.VC[0], v.VC[1]), y, Q.smooth(12, 36, v.pitD(x, z))); /* piano attorno all'acqua */
       return y;
     };
+    if (GAS) for (const [c, amp, y0, passo, verso] of D.ferrovia) { /* il piano dei binari e' il terreno, lisciato: dove serve si scava o si riporta */
+      const X = z => (D.foto[0] - c - amp * Math.sin((D.foto[1] - z * K / SG - y0) / passo)) * SG / K, n = Math.ceil((bounds.maxZ - bounds.minZ) / 4) + 1; let Y = Array.from({ length: n }, (_, i) => { const z = bounds.minZ + i * 4, x = X(z); return field(x, z, edge(x, z)); });
+      for (let it = 0; it < 3; it++) Y = Y.map((_, i) => { let s = 0; for (let k = -6; k <= 6; k++) s += Y[Q.clamp(i + k, 0, n - 1)]; return s / 13; });
+      binari.push({ X, verso, Y: z => { const f = Q.clamp((z - bounds.minZ) / 4, 0, n - 1.001), i = f | 0; return Q.lerp(Y[i], Y[i + 1], f - i); } });
+    }
     const gi = (i, j) => j * (gw + 1) + i, hy = new Float32Array((gw + 1) * (gh + 1)), he = new Float32Array(hy.length);
     for (let j = 0; j <= gh; j++) for (let i = 0; i <= gw; i++) { const x = bounds.minX + i * G, z = bounds.minZ + j * G, e = he[gi(i, j)] = edge(x, z); hy[gi(i, j)] = field(x, z, e); }
     const ground = (x, z) => {
@@ -911,14 +929,12 @@
           }
         }
         for (const s of [-1, 1]) for (let i = i0; i < iA; i++) ori(g, rowR(i, s * (W + .58), -.12), rowR(i + 1, s * (W + .58), -.12), rowR(i + 1, s * (W + .58), .17), rowR(i, s * (W + .58), .17), WOODS[1], lat(s)); /* bordo laterale */
-        for (let i = i0 + 1; i <= iA; i++) { /* cavalletti: ritti, traversa che sporge e croci di rinforzo */
-          const q = i === iA ? .25 : 0, P = (o, dy) => { const v = pos(i * ds - q, o), h = prof((i - i0) * ds - q); v[1] += dy === null ? -.3 : h + dy; return v; };
+        for (let i = i0 + 1; i < iA; i++) { /* l'ultimo appoggio, sotto il bordo, e' il tubo del gasdotto. Cavalletti: ritti, traversa che sporge e croci di rinforzo */
+          const q = 0, P = (o, dy) => { const v = pos(i * ds - q, o), h = prof((i - i0) * ds - q); v[1] += dy === null ? -.3 : h + dy; return v; };
           rod(g, P(-W - 1.1, -.12), P(W + 1.1, -.12), .17, WOODS[3], 4);
           for (let k = 0; k <= 4; k++) { const o = -W - .3 + k * (2 * W + .6) / 4; rod(g, P(o, null), P(o, -.1), .19, WOODS[k % 2], 4); if (k < 4 && i > i0 + 2) { const o1 = o + (2 * W + .6) / 4; rod(g, P(o, null), P(o1, -.25), .1, WOODS[2], 4, false); rod(g, P(o1, null), P(o, -.25), .1, WOODS[2], 4, false); } }
           if (i > i0 + 1) for (const s of [-1, 1]) rod(g, row(i - 1, s * (W + .75), -.1), rowR(i, s * (W + .75), -.15), .11, WOODS[2], 4, false);
         }
-        /* la condotta tranciata che sporge dalle due sponde dello scavo */
-        for (const o of [-W - 7, W + 8]) for (const [t0, t1] of [[-.35, .16], [1.35, .8]]) { const p0 = F(t0, o), p1 = F(t1, o), y = ground(p0[0], p0[1]) - 1.25, n = Math.hypot(p1[0] - p0[0], p1[1] - p0[1]), h = [(p1[0] - p0[0]) / n, (p1[1] - p0[1]) / n], P = v => [p1[0] + h[0] * v, y, p1[1] + h[1] * v]; rod(g, [p0[0], y, p0[1]], P(0), .85, H(0x7d9cc6), 9); rod(g, P(-.35), P(0), 1, H(0xe2703a), 9); rod(g, P(0), P(.03), .72, INK, 9); }
       } else if (J.kind === 'travi') { /* porto: travi di legno e ferro su due container messi di traverso */
         const nb = 13, wB = 2 * (W + .6) / nb;
         for (let i = i0; i < iA; i++) {
@@ -949,8 +965,8 @@
           if (GAS && k && ins !== ins0) { const T = [q.x, q.y, q.z], A1 = dn(q), B1 = [q.x - pl[0] * ins0, YW - .5, q.z - pl[1] * ins0]; g.tri(T, A1, B1, c).tri(T, B1, A1, c); } ins0 = ins; /* chiude la fessura dove la sponda cambia pendenza */
           if (PORTO && !(on && lip)) { const ou = v => [v.x + pl[0] * .6, v.y + .07, v.z + pl[1] * .6]; if (!on) ori(g, [q.x, q.y + .07, q.z], [q1.x, q1.y + .07, q1.z], ou(q1), ou(q), k & 1 ? INK : D.edge, UP); if (!on && k % 4 === 2 && Math.abs(q.o) > W + 4) { g.at(q.x + pl[0] * 1.3, q.y, q.z + pl[1] * 1.3); S.bitta(g); g.m = null; } }
         }
-        ori(w, [cy[0], YW, cy[1]], [cy[0], YW, cy[1]], [A[0], YW, A[1]], [B[0], YW, B[1]], J.water, UP, 3);
-        const t0 = [cy[0], YW, cy[1]], t1 = [A[0], YW, A[1]], t2 = [B[0], YW, B[1]]; (t1[2] - t0[2]) * (t2[0] - t0[0]) - (t1[0] - t0[0]) * (t2[2] - t0[2]) > 0 ? w.tri(t0, t1, t2, J.water, 3) : w.tri(t0, t2, t1, J.water, 3);
+        ori(w, [cy[0], YW, cy[1]], [cy[0], YW, cy[1]], [A[0], YW, A[1]], [B[0], YW, B[1]], J.water, UP, J.secco ? 0 : 3);
+        const liq = J.secco ? 0 : 3, fondo = J.secco ? Q.shade(J.water, .94 + (e & 1) * .05) : J.water, t0 = [cy[0], YW, cy[1]], t1 = [A[0], YW, A[1]], t2 = [B[0], YW, B[1]]; (t1[2] - t0[2]) * (t2[0] - t0[0]) - (t1[0] - t0[0]) * (t2[2] - t0[2]) > 0 ? w.tri(t0, t1, t2, fondo, liq) : w.tri(t0, t2, t1, fondo, liq);
       });
       push(g); push(w, true);
     }
@@ -969,7 +985,7 @@
         const pat = nz(a[0] / 26 + 3, a[2] / 26 + 3);
         for (const t of [[a, c, b], [a, d, c]]) {
           const st = Math.max(t[0][1], t[1][1], t[2][1]) - Math.min(t[0][1], t[1][1], t[2][1]);
-          let col = Q.mix(D.flat, D.flat2, Q.clamp(pat * 1.3 - .3 + r() * .35, 0, 1)); if (st > 4.2) col = Q.shade(D.steep, .94 + r() * .1);
+          let col = Q.mix(D.flat, D.flat2, Q.clamp(pat * 1.3 - .3 + r() * .35, 0, 1)); if (GAS) col = Q.mix(col, Q.shade(D.steep, .88 + r() * .1), .95 * Q.smooth(.6, 1.9, st)); else if (st > 4.2) col = Q.shade(D.steep, .94 + r() * .1);
           terra(g, t, col);
         }
       }
@@ -1029,10 +1045,134 @@
       return false;
     };
 
+    /* ---- gasdotto: le tubazioni segnate a mano. Corrono poco sopra il terreno su selle e cavalletti, salgono piano per scavalcare strada e binari, e a ogni curva o incrocio c'e' una giunzione ---- */
+    const giunti = []; /* dove lavorano i saldatori */
+    if (GAS) {
+      const PIPE = H(0x7d9cc6), OCRA = H(0xd9a441), FL = H(0xe2703a), FERRO = H(0x8d5a3c), R = .92, BASSO = 1.55, Tb = D.tubi, inn = -OUT, pw = q => daFoto(q);
+      const flangia = (g, a, b, R, u) => { const k = .17 / Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]), P = t => [0, 1, 2].map(i => Q.lerp(a[i], b[i], t)); for (const s of [-1, 1]) rod(g, P(u + s * k - k * .42), P(u + s * k + k * .42), R * 1.22, FL, 10); rod(g, P(u - k * .6), P(u + k * .6), R * 1.1, SCURO, 9, false); }; /* due dischi e guarnizione */
+      const volante = (g, x, y, z) => { g.at(x, y, z).cone(0, -.05, 0, .32, .24, .3, 8, SCURO).cone(0, .25, 0, .08, .08, .65, 6, ZINCO).cone(0, .84, 0, .13, .1, .16, 7, INK); const V = giroP(0, .9, 0, .56, 10); for (let i = 0; i < 10; i++) { rod(g, V[i], V[i + 1], .075, FL, 5, false); if (!(i & 1)) rod(g, [0, .9, 0], V[i], .05, FL, 4, false); } g.m = null; };
+      const railD = (x, z) => Math.min(...binari.map(b => Math.abs(x - b.X(z)))), railY = (x, z) => binari.reduce((m, b) => Math.abs(x - b.X(z)) < Math.abs(x - m.X(z)) ? b : m).Y(z), dentroB = (x, z) => x > bounds.minX + 1 && x < bounds.maxX - 1 && z > bounds.minZ + 1 && z < bounds.maxZ - 1;
+      /* da una spezzata [x, z, quota fissa?] ai punti di appoggio: dove passa sopra strada (se alta) o binari la quota e' imposta, e prima e dopo si sale piano */
+      const stendi = (V, alta = -1, pend = .24) => {
+        const P = [];
+        for (let i = 0; i + 1 < V.length; i++) {
+          const a = V[i], b = V[i + 1], l = Math.hypot(b[0] - a[0], b[1] - a[1]), at2 = u => [Q.lerp(a[0], b[0], u / l), Q.lerp(a[1], b[1], u / l)], T = [{ u: 0, v: i, y: a[2] }]; let dal = -1, top = 0;
+          for (let u = 0; u <= l; u += .5) {
+            const [x, z] = at2(u), st = alta === i && edge(x, z) < 3, bi = railD(x, z) < 5.6; if (st || bi) { if (dal < 0) { dal = u; top = -1e9; } top = Math.max(top, (bi ? railY(x, z) + .5 : ground(x, z) + LIFT) + 4.7 + R); }
+            else if (dal >= 0) { T.push({ u: dal, su: top }, { u, su: top, arco: 1 }); dal = -1; }
+          }
+          for (let k = 0, M = T.length; k < M; k++) { const s = T[k], e = k + 1 < M ? T[k + 1].u : l; if (k + 1 < M && T[k + 1].arco) { P.push(s); continue; } const n = Math.max(1, Math.round((e - s.u) / 8.5)); P.push(s); for (let j = 1; j < n; j++) P.push({ u: Q.lerp(s.u, e, j / n) }); }
+          for (const q of P) if (q.x === undefined) { [q.x, q.z] = at2(q.u); }
+        }
+        const z = V[V.length - 1]; P.push({ x: z[0], z: z[1], v: V.length - 1, y: z[2] });
+        const n = P.length, D2 = (a, b) => Math.hypot(a.x - b.x, a.z - b.z); for (const q of P) { q.g = ground(q.x, q.z); q.fisso = q.y !== undefined; if (!q.fisso) q.y = q.g + BASSO; }
+        for (let it = 0; it < 4; it++) { const Y = P.map(q => q.y); for (let i = 1; i < n - 1; i++) if (!P[i].fisso) P[i].y = Math.max((Y[i - 1] + 2 * Y[i] + Y[i + 1]) / 4, P[i].g + R + .3); }
+        for (let i = 0; i + 1 < n; i++) for (const t of [.25, .5, .75]) { const a = P[i], b = P[i + 1], m = ground(Q.lerp(a.x, b.x, t), Q.lerp(a.z, b.z, t)) + R * .8 - Q.lerp(a.y, b.y, t); if (m > 0 && !a.sotto) { if (!a.fisso) a.y += m; if (!b.fisso) b.y += m; } }
+        const alza = (i, y) => { if (!P[i].fisso && P[i].y < y) P[i].y = y; for (const s of [-1, 1]) for (let j = i + s, d = 0; j >= 0 && j < n; j += s) { d += D2(P[j], P[j - s]); const w = y - d * pend; if (P[j].fisso || w <= P[j].y) break; P[j].y = w; } };
+        P.forEach((q, i) => { if (q.su) alza(i, q.su); });
+        return P;
+      };
+      /* appoggio sotto un punto del tubo: sella di cemento se e' basso, cavalletto d'acciaio con croci se e' alto */
+      const sostegno = (q, d) => {
+        const g = cell(q.x, q.z), yaw = Math.atan2(d[0], d[2]), h = q.y - R - q.g, W2 = (a, b, y) => [q.x + d[2] * a + d[0] * b, y, q.z - d[0] * a + d[2] * b]; if (h < .2) return;
+        const da = g.v.length; rod(g, W2(0, -.16, q.y), W2(0, .16, q.y), R * 1.06, SCURO, 10, false);
+        if (h < 1.5) {
+          g.at(q.x, q.g - .5, q.z, yaw).box(0, 0, 0, R * 3, .5 + Math.min(.45, h * .6), 1.3, CEM); g.box(0, .5 + Math.min(.45, h * .6), 0, R * 1.9, Math.max(.1, h * .55), .5, FERRO); for (const s of [-1, 1]) g.box(s * R * .98, .5 + Math.min(.45, h * .6), 0, .18, h * .5 + R * .75, .62, FERRO).box(s * R * 1.3, .5 + Math.min(.45, h * .6), .42, .12, .14, .12, ZINCO).box(s * R * 1.3, .5 + Math.min(.45, h * .6), -.42, .12, .14, .12, ZINCO); g.m = null;
+          solid({ x: q.x, z: q.z, c: R + .35 });
+        } else {
+          const y1 = q.y - R - .12, wb = Math.min(2.5, 1.2 + h * .24), F0 = (s, v) => { const c = W2(s * wb, v * 1.05, 0); c[1] = ground(c[0], c[2]) - .3; return c; }, F1 = (s, v) => W2(s * R * .85, v * .6, y1), m = (a, b, t) => [0, 1, 2].map(i => Q.lerp(a[i], b[i], t));
+          for (const s of [-1, 1]) for (const v of [-1, 1]) { const a = F0(s, v), b = F1(s, v); rod(g, a, b, .15, FERRO, 5, false); g.at(a[0], a[1] - .2, a[2], yaw).box(0, 0, 0, .95, .75, .95, CEM); g.m = null; }
+          const piani = h > 3.4 ? [0.05, .5, .98] : [.05, .98]; for (let k = 0; k + 1 < piani.length; k++) for (const v of [-1, 1]) { const t0 = piani[k], t1 = piani[k + 1]; rod(g, m(F0(-1, v), F1(-1, v), t0), m(F0(1, v), F1(1, v), t1), .08, FERRO, 4, false); rod(g, m(F0(1, v), F1(1, v), t0), m(F0(-1, v), F1(-1, v), t1), .08, FERRO, 4, false); rod(g, m(F0(-1, v), F1(-1, v), t1), m(F0(1, v), F1(1, v), t1), .1, FERRO, 4, false); rod(g, m(F0(v, -1), F1(v, -1), t0), m(F0(v, 1), F1(v, 1), t1), .07, FERRO, 4, false); }
+          g.at(q.x, y1 - .1, q.z, yaw).box(0, 0, 0, R * 2.5, .24, 1.5, FERRO); for (const s of [-1, 1]) g.box(s * R * .95, .24, 0, .2, .55, .6, FERRO); for (let i = 0; i < 4; i++) g.box((i - 1.5) * R * .62, .02, .77, R * .31, .2, .04, i & 1 ? INK : GIALLO); g.m = null;
+          for (const s of [-1, 1]) { const c = W2(s * wb, 0, 0); solid({ x: c[0], z: c[2], c: .9 }); }
+        }
+        placed.push([q.x, q.z, 2.6]); rifila(g, da);
+      };
+      /* giunzione: nodo sferico con un manicotto flangiato per ogni tubo, su telaio e basamento, con volante in cima; grande = incrocio, con quadro e scaletta */
+      const giunzione = (q, dirs, grande) => {
+        const g = cell(q.x, q.z), h = q.y - q.g, RR = R * (grande ? 1.5 : 1.34), da = g.v.length, o = [q.x, q.y, q.z], V = (d, u) => [o[0] + d[0] * u, o[1] + d[1] * u, o[2] + d[2] * u], b = grande ? 2.5 : 2.05; palla(g, q.x, q.y, q.z, RR, OCRA, 12, 7);
+        for (const d of dirs) { rod(g, o, V(d, 2.5), R * 1.17, OCRA, 11, false); rod(g, V(d, RR * .8), V(d, RR + .18), R * 1.34, Q.shade(OCRA, .8), 11); flangia(g, o, V(d, 2.5), R * 1.08, .94); const s = Math.hypot(d[0], d[2]) || 1, n = [d[2] / s, 0, -d[0] / s]; for (let i = 0; i < 10; i++) { const a = i / 10 * PI2, u = V(d, 2.72), c = Math.cos(a) * R * 1.2, w = Math.sin(a) * R * 1.2; g.at(u[0] + n[0] * c, u[1] + w - .06, u[2] + n[2] * c).box(0, 0, 0, .14, .14, .14, ZINCO); g.m = null; } }
+        const a0 = Math.atan2(dirs[0][0], dirs[0][2]); g.at(q.x, q.g - .5, q.z, a0).box(0, 0, 0, b * 2, .8, b * 2, CEM).box(0, .8, 0, b * 1.3, .12, b * 1.3, SCURO); for (const s of [-1, 1]) for (const v of [-1, 1]) { rod(g, [s * b * .78, .75, v * b * .78], [s * RR * .6, .5 + h - RR * .55, v * RR * .6], .14, FERRO, 5, false); g.box(s * b * .78, .78, v * b * .78, .5, .12, .5, ZINCO); } for (const s of [-1, 1]) { rod(g, [s * b * .7, 1, b * .7], [s * b * .7, 1, -b * .7], .09, FERRO, 4, false); rod(g, [b * .7, 1, s * b * .7], [-b * .7, 1, s * b * .7], .09, FERRO, 4, false); } g.m = null;
+        rod(g, [q.x, q.y + RR * .8, q.z], [q.x, q.y + RR + .3, q.z], .42, SCURO, 9); volante(g, q.x, q.y + RR + .3, q.z);
+        if (grande) { const a = a0 + Math.PI / 4, x = q.x + Math.sin(a) * 4.1, z = q.z + Math.cos(a) * 4.1, y = ground(x, z); g.at(x, y - .2, z, -.15).box(0, 0, 0, 1.9, .45, 1.1, CEM).box(0, .45, 0, 1.5, 1.9, .7, PANNA).box(0, 2.35, 0, 1.7, .1, .9, FL).box(-.37, .6, -.37, .66, 1.6, .05, ZINCO).box(.37, .6, -.37, .66, 1.6, .05, ZINCO).box(0, 1.75, -.41, .5, .3, .04, GIALLO); g.m = null; solid({ x, z, c: 1.1 }); placed.push([x, z, 1.8]); }
+        solid({ x: q.x, z: q.z, c: b * .95 }); placed.push([q.x, q.z, b + 1.4]); giunti.push([q.x, q.y + RR * .5, q.z]); rifila(g, da);
+      };
+      const verso = (a, b) => { const x = b.x - a.x, y = b.y - a.y, z = b.z - a.z, l = Math.hypot(x, y, z) || 1; return [x / l, y / l, z / l]; };
+      /* disegna i tratti tra i punti: manicotti saldati, una flangia per giunto, corpo solido solo dove e' basso e fuori strada */
+      const posa = (P, { col = PIPE, rami = {}, liscio } = {}) => {
+        for (let i = 0; i + 1 < P.length; i++) {
+          const a = P[i], b = P[i + 1], A = [a.x, a.y, a.z], B = [b.x, b.y, b.z], l = Math.hypot(b.x - a.x, b.z - a.z), n = Math.max(1, Math.round(l / 9)), yaw = Math.atan2(b.x - a.x, b.z - a.z), L3 = t => [0, 1, 2].map(j => Q.lerp(A[j], B[j], t));
+          for (let k = 0; k < n; k++) { const p0 = L3(k / n), p1 = L3((k + 1) / n), g = cell((p0[0] + p1[0]) / 2, (p0[2] + p1[2]) / 2), C = t => [0, 1, 2].map(j => Q.lerp(p0[j], p1[j], t)); rod(g, p0, p1, R, Q.shade(col, (i + k) & 1 ? 1 : .955), 11, false); for (const t of [.34, .67]) rod(g, C(t), C(t + .014), R * 1.035, Q.shade(col, .8), 11, false); if (k && !(liscio && liscio(p0[0], p0[2]))) flangia(g, p0, p1, R, .01); }
+          const pieni = Math.max(1, Math.round(l / 2)); for (let k = 0; k < pieni; k++) { const c = L3((k + .5) / pieni); placed.push([c[0], c[2], 1.9]); if (c[1] - R - ground(c[0], c[2]) < 1.7 && edge(c[0], c[2]) > 2.6 && pitD(c[0], c[2]) > 1 && !a.sotto) solidBox(c[0], c[2], R + .05, l / pieni / 2 + .05, yaw); }
+        }
+        P.forEach((q, i) => {
+          const a = P[i - 1], b = P[i + 1], d = []; if (a) d.push(verso(q, a)); if (b) d.push(verso(q, b)); const r0 = q.v !== undefined && rami[q.v] || [], gomito = a && b ? Math.acos(Q.clamp(-(d[0][0] * d[1][0] + d[0][2] * d[1][2]) / (Math.hypot(d[0][0], d[0][2]) * Math.hypot(d[1][0], d[1][2])), -1, 1)) : 0;
+          if (r0.length || gomito > .12 && q.v !== undefined) return giunzione(q, d.concat(r0), r0.length > 0);
+          const g = cell(q.x, q.z); if (a && b) { palla(g, q.x, q.y, q.z, R * 1.005, col, 11, 6); flangia(g, [q.x, q.y, q.z], [b.x, b.y, b.z], R, Math.min(.2, .5 / Math.hypot(b.x - q.x, b.z - q.z))); if (!q.nudo && edge(q.x, q.z) > 2.3 && pitD(q.x, q.z) > .5) sostegno(q, verso(a, b)); }
+        });
+      };
+      const fuori = (a, d) => { let [x, z] = a; while (dentroB(x + d[0] * 2, z + d[1] * 2)) { x += d[0] * 2; z += d[1] * 2; } return [x, z]; }, unit = (a, b) => { const l = Math.hypot(b[0] - a[0], b[1] - a[1]); return [(b[0] - a[0]) / l, (b[1] - a[1]) / l]; };
+      const [v0, v1] = salti, nodo = pw(Tb.nodo), t1 = pw(Tb.t1), t2 = pw(Tb.t2);
+      /* da sinistra, sopra la strada, all'incrocio, poi a destra fin sotto il bordo della rampa di assi e via. Sotto la rampa il tubo regge i tronchi */
+      const lab = o => { const q = lato(v0.iA, o), s = p[ix(v0.iA)]; return [q[0] - s.tx * .35, q[1] - s.tz * .35]; }, yl = (() => { const q = lab(0); return ground(q[0], q[1]) + LIFT + v0.J.h - .04 - R; })(), e0 = lab(inn * (W + 2.4)), e1 = lab(-inn * (W + 2.4)), gomitoD = lab(inn * (W + 20));
+      const C = stendi([fuori(nodo, unit(nodo, pw(Tb.sinistra))), nodo, t1, t2, gomitoD, [...e0, yl], [...e1, yl], fuori(e1, unit(e0, e1))], 0), qui = v => C.find(q => q.v === v);
+      const ang = pw(Tb.angolo), A = stendi([fuori(ang, unit(ang, pw(Tb.alto))), ang, pw(Tb.bordo[0]), pw(Tb.bordo[1]), [...nodo, qui(1).y]], 0);
+      /* il primo ramo verso il basso: su sostegni fino al salto, poi scende nello scavo, ci passa disteso e risale: le auto lo saltano */
+      const fo1 = (o, y) => { const q = v1.F(.5, inn * o); return y === undefined ? q : [...q, y < 0 ? v1.YW + R - .06 : ground(q[0], q[1]) + R + y]; }, sc = v1.U1, fE = fo1(-sc - 7), E = stendi([[...t1, qui(2).y], fo1(sc + 7), fo1(sc - .6, .1), fo1(W + 2, -1), fo1(-W - 2, -1), fo1(.6 - sc, .1), fE, fuori(fE, unit(fo1(0), fE))]);
+      /* il secondo: prima della rampa va sotto terra e riesce dall'altra parte */
+      const giu = unit(t2, pw([1034, 852])), lungoF = u => [t2[0] + giu[0] * u, t2[1] + giu[1] * u], eF = u => edge(...lungoF(u)); let u0 = 20, u3 = 0; while (eF(u0) > 12) u0 += .5; u3 = u0 + 2; while (eF(u3) < 11) u3 += .5;
+      const suolo = (u, dy) => { const q = lungoF(u); return [...q, ground(q[0], q[1]) + dy]; }, P1 = stendi([[...t2, qui(3).y], suolo(u0, BASSO)]), P2 = stendi([suolo(u3, BASSO), fuori(lungoF(u3), giu)]);
+      posa(C, { liscio: (x, z) => Math.hypot(x - lab(0)[0], z - lab(0)[1]) < W + 1, rami: { 1: [verso(A[A.length - 1], A[A.length - 2])], 2: [verso(E[0], E[1])], 3: [verso(P1[0], P1[1])] } }); posa(A); posa(E, { col: Q.mix(PIPE, H(0xdfe6ee), .22) }); posa(P1, { col: OCRA }); posa(P2, { col: OCRA });
+      for (const [u, s] of [[u0, 1], [u3, -1]]) { /* curva verso il basso e collare di cemento dove entra nel terreno */
+        const a = suolo(u, BASSO), b = suolo(u + s * 3.2, -1.5), g = cell(a[0], a[1]), X = [a[0], a[2], a[1]], Y = [b[0], b[2], b[1]], m = [0, 1, 2].map(i => Q.lerp(X[i], Y[i], .6)), yaw = Math.atan2(giu[0] * s, giu[1] * s); palla(g, ...X, R * 1.02, OCRA, 11, 6); rod(g, X, Y, R, OCRA, 11, false); flangia(g, X, Y, R, .2); g.at(m[0], ground(m[0], m[2]) - .5, m[2], yaw).box(0, 0, 0, R * 3.6, .8, R * 3.4, CEM).box(0, .8, -R * 1.9, R * 3.6, .12, .3, GIALLO); g.m = null; solid({ x: a[0], z: a[1], c: R + .2 }); solid({ x: m[0], z: m[2], c: R * 1.9 }); placed.push([a[0], a[1], 2.6], [m[0], m[2], 3]); sostegno({ x: a[0], y: a[2], z: a[1], g: ground(a[0], a[1]) }, [giu[0], 0, giu[1]]);
+      }
+      { /* sotto la rampa di assi: selle e cunei, e tre fasce che legano i tronchi al tubo */
+        const g = cell(...lab(0)), d = [e1[0] - e0[0], e1[1] - e0[1]], yaw = Math.atan2(d[0], d[1]); for (let i = 0; i <= 6; i++) { const x = Q.lerp(e0[0], e1[0], i / 6), z = Q.lerp(e0[1], e1[1], i / 6), y = ground(x, z); g.at(x, y - .4, z, yaw).box(0, 0, 0, R * 2.3, .52, 1.1, CEM); for (const s of [-1, 1]) g.box(s * R * .9, .5, 0, .3, .5, .7, H(0x86623d)); g.m = null; rod(g, [x - d[0] * .004, yl, z - d[1] * .004], [x + d[0] * .004, yl, z + d[1] * .004], R * 1.05, SCURO, 11, false); }
+      }
+      if (v1) { /* fondo degli scavi: sassi e tronchetti sparsi */
+        for (const v of salti) for (let i = 0; i < 16; i++) { const t = .2 + r() * .6, o = (r() - .5) * 2 * (v.U1 - 4), c = v.F(t, o), g = cell(c[0], c[1]); if (v === v1 && Math.abs(t - .5) < .12) continue; if (i % 5 === 4) rod(g, [c[0] - .9, v.YW + .2, c[1]], [c[0] + .9, v.YW + .2, c[1] + r() * 1.6], .2, H(0x86623d), 6); else g.cone(c[0], v.YW - .15, c[1], .35 + r() * .6, .2, .35 + r() * .5, 5 + (i & 1), Q.shade(H(0xb07a50), .85 + r() * .25)); }
+      }
+
+      /* ---- ferrovia del cantiere: un binario a destra di tutto e uno a sinistra, con i treni che portano tubi, sabbia e carburante ---- */
+      const MASS = H(0x9b8a7a), TRAV = H(0x6b4a34), ROT = H(0xaeb4ba), BIN = .78;
+      for (const b of binari) {
+        const Pz = (z, o, y) => [b.X(z) + o, b.Y(z) + y, z]; for (let z = bounds.minZ; z < bounds.maxZ - 4; z += 4) {
+          const g = cell(b.X(z), z + 2), z1 = z + 4; g.quad(Pz(z1, -1.75, .34), Pz(z1, 1.75, .34), Pz(z, 1.75, .34), Pz(z, -1.75, .34), Q.shade(MASS, .96 + r() * .08)); for (const s of [-1, 1]) ori(g, Pz(z, s * 1.75, .34), Pz(z1, s * 1.75, .34), Pz(z1, s * 3, -.35), Pz(z, s * 3, -.35), Q.shade(MASS, .86 + r() * .1), [s, 1, 0]);
+          for (let k = 0; k < 3; k++) { const q = Pz(z + .6 + k * 1.33, 0, .3); g.at(q[0], q[1], q[2], Math.atan(b.X(z1) - b.X(z)) / 4).box(0, 0, 0, 2.5, .17, .42, Q.shade(TRAV, .9 + r() * .2)); g.m = null; }
+          for (const s of [-1, 1]) { const o = s * BIN; g.quad(Pz(z1, o - .07, .66), Pz(z1, o + .07, .66), Pz(z, o + .07, .66), Pz(z, o - .07, .66), ROT); for (const e of [-1, 1]) ori(g, Pz(z, o + e * .07, .66), Pz(z1, o + e * .07, .66), Pz(z1, o + e * .1, .44), Pz(z, o + e * .1, .44), Q.shade(FERRO, .8), [e, 0, 0]); }
+        }
+        for (let z = bounds.minZ + 10; z < bounds.maxZ; z += 6) placed.push([b.X(z), z, 2.6]);
+      }
+      const carrello = (g, z) => { g.box(0, .3, z, 1.5, .25, 1.9, INK); for (const s of [-1, 1]) { g.box(s * 1, .32, z, .14, .34, 2.3, H(0x4a4d54)).box(s * 1.02, .2, z, .16, .2, .7, SCURO); for (const v of [-.68, .68]) { g.wheel(s * BIN, .4, z + v, .4, .14, H(0x4a4d54), STEEL); g.box(s * 1.08, .32, z + v, .1, .2, .2, ZINCO); } } };
+      const telaio = (g, l, c) => { g.box(0, .72, 0, 2.3, .22, l, INK).box(0, .9, 0, 2.5, .2, l, c); for (const s of [-1, 1]) { g.box(s * 1.2, .55, 0, .12, .42, l - 3, c); rod(g, [0, .8, s * l / 2], [0, .8, s * (l / 2 + .5)], .12, SCURO, 6); g.box(0, .66, s * (l / 2 + .42), .34, .3, .2, SCURO); for (const o of [-.8, .8]) { rod(g, [o, .82, s * l / 2], [o, .82, s * (l / 2 + .22)], .09, SCURO, 6); rod(g, [o, .82, s * (l / 2 + .22)], [o, .82, s * (l / 2 + .28)], .2, ZINCO, 8); } } carrello(g, l / 2 - 1.9); carrello(g, 1.9 - l / 2); };
+      const LOCO = H(0xe2702c), loco = parte(g => { /* locomotore diesel da cantiere, cabina in testa e cofano lungo */
+        const c = LOCO, d = Q.shade(c, .8); telaio(g, 10, INK); g.box(0, 1.1, 0, 2.5, .12, 9.9, STEEL).box(0, 1.2, -1.5, 1.7, 1.75, 6.6, c).box(0, 2.95, -1.5, 1.4, .16, 6.4, d).box(0, 1.2, 4.3, 1.9, 1.2, 1.1, c).box(0, .35, 0, 1.9, .5, 2.4, H(0x3a3d44)); cabina(g, 0, 1.2, 2.75, 2.4, 2.25, 2, PANNA); g.box(0, 1.2, 2.75, 2.46, .7, 2.06, c);
+        for (const s of [-1, 1]) { for (let i = 0; i < 9; i++) g.box(s * .87, 1.5, -4.3 + i * .42, .05, 1.05, .26, i % 3 === 2 ? d : INK); g.box(s * .87, 1.35, .6, .05, 1.3, 1.1, d).box(s * .9, 2.05, -.3, .04, .22, 1.2, PANNA); corrimano(g, s * 1.17, 1.2, -4.8, 1.5, GIALLO); g.box(s * 1.2, .5, 4.7, .3, .1, .5, STEEL).box(s * 1.2, .8, 4.7, .3, .1, .5, STEEL); }
+        for (const z of [-3.6, -2.2]) { g.cone(0, 3.1, z, .55, .55, .12, 10, INK); for (let i = 0; i < 4; i++) g.box(0, 3.22, z, .9, .03, .07, STEEL); } g.cone(0, 3.1, -.6, .2, .16, .5, 8, INK).box(.5, 3.1, .6, .3, .2, .8, d); for (const e of [[4.88, 1], [-4.83, -1]]) for (let i = 0; i < 6; i++) g.box(-.8 + i * .32, 1.25, e[0], .17, .4, .05, i & 1 ? INK : H(0xf6bf2a)); for (const s of [-.6, .6]) g.box(s, 1.95, 4.87, .32, .26, .06, LUCE, 1); g.box(0, 3.72, 3.2, .8, .16, .3, H(0xf3a33a), 1);
+      }), pianale = parte(g => { /* tre tubi del gasdotto tra i piantoni */
+        telaio(g, 8.4, H(0x5f6f86)); for (const z of [-3.4, -1.2, 1.2, 3.4]) for (const s of [-1, 1]) g.box(s * 1.17, 1.1, z, .14, 1.5, .18, FERRO); for (const z of [-2.6, 0, 2.6]) g.box(0, 1.1, z, 2.3, .16, .3, TRAV);
+        for (const [x, y] of [[-.56, 1.8], [.56, 1.8], [0, 2.72]]) { rod(g, [x, y, -4], [x, y, 4], .54, PIPE, 10, false); for (const s of [-1, 1]) { rod(g, [x, y, s * 3.75], [x, y, s * 4], .58, FL, 10, true); rod(g, [x, y, s * 4], [x, y, s * 4.02], .42, INK, 9); } } for (const z of [-1.9, 1.9]) { const V = [[-1.16, 1.25], [-1.1, 2.1], [-.42, 3.2], [.42, 3.2], [1.1, 2.1], [1.16, 1.25]]; for (let i = 0; i < 5; i++) rod(g, [V[i][0], V[i][1], z], [V[i + 1][0], V[i + 1][1], z], .05, GIALLO, 4, false); }
+      }), cisterna = parte(g => {
+        telaio(g, 8, H(0x4a4d54)); const c = PANNA, y = 2.2; rod(g, [0, y, -3.5], [0, y, 3.5], 1.12, c, 14, false); for (const s of [-1, 1]) { rod(g, [0, y, s * 3.5], [0, y, s * 3.85], 1.12, Q.shade(c, .93), 14, true, .7); g.box(0, 1.05, s * 2.5, 1.9, .5, .5, FERRO); } for (const z of [-2.4, -.8, .8, 2.4]) rod(g, [0, y, z - .05], [0, y, z + .05], 1.15, z < 0 ? FL : Q.shade(c, .8), 14, false);
+        g.cone(0, y + 1, 0, .5, .46, .42, 10, c).cone(0, y + 1.42, 0, .54, .5, .09, 10, SCURO).box(0, y + 1.08, 1.7, .9, .07, 2.3, STEEL).box(0, y + 1.08, -1.7, .9, .07, 2.3, STEEL); for (const s of [-1, 1]) { rod(g, [s * .95, 1.1, .25], [s * .42, y + 1.2, .25], .05, STEEL, 4, false); rod(g, [s * .95, 1.1, -.25], [s * .42, y + 1.2, -.25], .05, STEEL, 4, false); for (let i = 1; i < 6; i++) { const x = s * (1.22 - (i > 3 ? (i - 3) * .28 : 0)); rod(g, [x, 1.1 + i * .4, -.25], [x, 1.1 + i * .4, .25], .04, STEEL, 4, false); } g.box(s * 1.13, y - .25, 2.05, .04, .5, 1.1, H(0xd8492f)); }
+      }), tramoggia = parte(g => { /* sabbia di scavo */
+        const c = H(0x4f7f6a); telaio(g, 7.2, c); g.frus(0, 1.1, 0, 1.7, 5.4, 2.5, 6.8, 1.45, c); for (const s of [-1, 1]) for (let i = 0; i < 6; i++) { const z = -2.6 + i * 1.04; rod(g, [s * .9, 1.12, z], [s * 1.3, 2.55, z * 1.2], .07, Q.shade(c, .78), 4, false); } for (const [x, z, w, l] of [[-1.25, 0, .16, 6.9], [1.25, 0, .16, 6.9], [0, 3.4, 2.5, .16], [0, -3.4, 2.5, .16]]) g.box(x, 2.5, z, w, .2, l, Q.shade(c, 1.15)); for (let i = 0; i < 3; i++) g.cone((i - 1) * .12, 2.5, -2.1 + i * 2.1, 1.12, .16, .85 + .12 * (i & 1), 8, Q.shade(H(0xd9a870), 1 - i * .04)); g.box(0, .5, 0, 1.1, .5, 1.6, INK);
+      }), cassone = parte(g => { telaio(g, 7.4, H(0x5f6f86)); con(g, 0, 0, 0, Math.PI / 2, () => container(g, 1.12, CC[3])); for (const s of [-1, 1]) for (const z of [-2.7, 2.7]) g.box(s * 1.2, 1.1, z, .2, .25, .25, GIALLO); });
+      const TR = [[loco, 10], [pianale, 8.4], [pianale, 8.4], [cisterna, 8], [tramoggia, 7.2], [tramoggia, 7.2], [cassone, 7.4], [cisterna, 8]];
+      for (const b of binari) { /* il treno entra da un capo del terreno ed esce dall'altro; fuori vista non si disegna */
+        const pezzi = b.verso > 0 ? TR : [TR[0], TR[3], TR[1], TR[6], TR[4]], lung = pezzi.reduce((a, q) => a + q[1] + 1, 0), via = bounds.maxZ - bounds.minZ, giroT = via + lung + 30; let die = 0;
+        for (const [mesh, l] of pezzi) {
+          const o = die + l / 2; die += l + 1; if (!mesh) continue;
+          const z = t => { const u = ((t * 9.5 + via * .45) % giroT) - o; return b.verso > 0 ? bounds.minZ + u : bounds.maxZ - u; }, dentroT = v => v > bounds.minZ + 5 && v < bounds.maxZ - 5;
+          anim.push({ x: 0, z: 0, r: 8, dove: t => { const v = z(t); return dentroT(v) ? { x: b.X(v) * K, z: v * K } : null; }, f: t => { const v = z(t), a = v - 2.6, c = v + 2.6, dx = (b.X(c) - b.X(a)) / 5.2, dy = (b.Y(c) - b.Y(a)) / 5.2; return { mesh, m: Q.M.trs(b.X(v), (b.Y(a) + b.Y(c)) / 2 + .66, v, Math.atan(dx) + (b.verso > 0 ? 0 : Math.PI), -Math.atan(dy) * b.verso) }; } });
+        }
+      }
+    }
+
     /* oggetti del disegno: nel punto segnato o, se li' non ci stanno (bordo strada, vuoto, acqua), nel posto libero piu' vicino */
     const segnati = [], mezzi = {}, spazioGru = o => { for (const a of [-1.05, -.5, 0, .5, 1.05]) placed.push([o.x + Math.sin(o.yaw + Math.PI + a) * 8.6, o.z + Math.cos(o.yaw + Math.PI + a) * 8.6, 3.6]); }; /* dove passa il tubo appeso */
     if (D.oggetti) {
-      const piedi = []; for (const c of D.ponti) { const q = at(c[0] * L), a = q.th + Math.PI / 2 + c[1]; for (const s of [-1, 1]) { let u = 0; while (edge(q.x + Math.sin(a) * u, q.z + Math.cos(a) * u) < 4.6 && Math.abs(u) < 40) u += s * .5; piedi.push([q.x + Math.sin(a) * u, q.z + Math.cos(a) * u, 2.4]); } } /* dove poggiano le condotte che scavalcano */
+      const piedi = [];
       for (const s of [-1, 1]) { const q = pos(0, s * (W + 4.2)); piedi.push([q[0], q[2], 2.2]); } /* e il portale */
       for (const o of D.oggetti) {
         const n = o[0], e = I[n], a = daFoto([o[1], o[2]]), b = o.length > 4 ? daFoto([o[3], o[4]]) : a, x0 = (a[0] + b[0]) / 2, z0 = (a[1] + b[1]) / 2, dx = b[0] - a[0], dz = b[1] - a[1]; let yaw = o[3];
@@ -1075,51 +1215,12 @@
     if (SAND || GAS) { /* linea telefonica sul lato esterno */
       let prev = null; const o = OUT * (W + 7);
       for (let s = L * (GAS ? .077 : .52); s < L * (GAS ? .368 : .97); s += 27) {
-        if (GAS) for (const e of [0, 3, -3, 6, -6, 9]) { const t = pos(s + e, o); if (libero(t[0], t[2], .6)) { s += e; break; } } /* il palo fa posto agli oggetti del disegno */
+        if (GAS) { const e = [0, 3, -3, 6, -6, 9].find(e => { const t = pos(s + e, o); return libero(t[0], t[2], .6); }); if (e === undefined) continue; s += e; } /* il palo fa posto agli oggetti del disegno */
         const q = pos(s, o), g = cell(q[0], q[2]), h = at(s).th; if (pitD(q[0], q[2]) < 2) continue; const da = g.v.length; g.at(q[0], q[1], q[2], h); S.palo(g); g.m = null; rifila(g, da); placed.push([q[0], q[2], .8]); solid({ x: q[0], z: q[2], c: .35 });
         const tip = [-1.1, 1.1].map(u => [q[0] + Math.cos(h) * u, q[1] + 6.85, q[2] - Math.sin(h) * u]);
         if (prev) for (let k = 0; k < 2; k++) for (let i = 0; i < 4; i++) { const f = u => { const a = prev[k], b = tip[k]; return [Q.lerp(a[0], b[0], u), Q.lerp(a[1], b[1], u) - 3.2 * u * (1 - u), Q.lerp(a[2], b[2], u)]; }; rod(g, f(i / 4), f((i + 1) / 4), .05, INK, 3, false); }
         prev = tip;
       }
-    }
-
-    if (GAS) {
-      const PIPE = H(0x7d9cc6), OCRA = H(0xd9a441), FL = H(0xe2703a), CEM = H(0xb7aa98);
-      const flangia = (g, a, b, R, u) => { const k = .17 / Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]), P = t => [0, 1, 2].map(i => Q.lerp(a[i], b[i], t)); for (const s of [-1, 1]) rod(g, P(u + s * k - k * .42), P(u + s * k + k * .42), R * 1.22, FL, 10); rod(g, P(u - k * .6), P(u + k * .6), R * 1.1, SCURO, 9, false); }; /* due dischi e guarnizione */
-      const volante = (g, x, y, z) => { g.at(x, y, z).cone(0, -.05, 0, .32, .24, .3, 8, SCURO).cone(0, .25, 0, .08, .08, .65, 6, ZINCO).cone(0, .84, 0, .13, .1, .16, 7, INK); const V = giroP(0, .9, 0, .56, 10); for (let i = 0; i < 10; i++) { rod(g, V[i], V[i + 1], .075, FL, 5, false); if (!(i & 1)) rod(g, [0, .9, 0], V[i], .05, FL, 4, false); } g.m = null; };
-      /* condotta che scavalca la strada: sale in verticale, passa in alto e riscende, poi prosegue su selle fino a interrarsi */
-      const condotta = (fr, sk, R, col, la, lb) => {
-        const q = at(fr * L), a = q.th + Math.PI / 2 + sk, dx = Math.sin(a), dz = Math.cos(a), P = (u, y, v = 0) => [q.x + dx * u + dz * v, y, q.z + dz * u - dx * v], G0 = u => ground(q.x + dx * u, q.z + dz * u), ed = u => edge(q.x + dx * u, q.z + dz * u);
-        let u0 = 0, u1 = 0; while (ed(u0) < 4.6 && u0 > -40) u0 -= .5; while (ed(u1) < 4.6 && u1 < 40) u1 += .5;
-        const Y = Math.max(G0(u0), G0(u1), q.y) + 6.6, g = cell(q.x, q.z), n = Math.max(2, Math.round((u1 - u0) / 5));
-        for (let i = 0; i < n; i++) { const A = P(Q.lerp(u0, u1, i / n), Y), B = P(Q.lerp(u0, u1, (i + 1) / n), Y); rod(g, A, B, R, Q.shade(col, i & 1 ? 1 : .96), 11, false); if (i) flangia(g, A, B, R, .02); for (const t of [.36, .68]) { const C = [0, 1, 2].map(j => Q.lerp(A[j], B[j], t)), D1 = [0, 1, 2].map(j => Q.lerp(A[j], B[j], t + .018)); rod(g, C, D1, R * 1.035, Q.shade(col, .82), 11, false); } } /* saldature */
-        for (const [u, s, len] of [[u0, -1, la], [u1, 1, lb]]) {
-          const gy = G0(u), y0 = gy + 1.1, T = P(u, Y), F0 = P(u, y0); palla(g, T[0], T[1], T[2], R * 1.1, col, 9, 5); palla(g, F0[0], F0[1], F0[2], R * 1.1, col, 9, 5); rod(g, F0, T, R, col, 9, false); flangia(g, F0, T, R, .2); flangia(g, F0, T, R, .8);
-          for (const v of [-1.9, 1.9]) { rod(g, P(u, gy - .4, v), P(u, Y - R * .6, v * .22), .15, STEEL, 4); rod(g, P(u, gy + 2.6, v * .68), P(u, gy + 2.6, 0), .1, STEEL, 4); } g.at(F0[0], gy - .5, F0[2], a).box(0, 0, 0, 5, .75, 1.9, CEM); g.m = null;
-          let v = u, y = y0; const nuovi = [[F0[0], F0[2], 2.6]];
-          for (let k = 0; k * 4 < len; k++) {
-            const w = v + s * 4, c = P(w, 0), m = P((v + w) / 2, 0); if (ed(w) < 5.4 || pitD(c[0], c[2]) < 4 || !libero(m[0], m[2], 2.4) || c[0] < bounds.minX + 8 || c[2] < bounds.minZ + 8 || c[0] > bounds.maxX - 8 || c[2] > bounds.maxZ - 8 || pond && pondD(m[0], m[2]) < 13) break;
-            const y1 = G0(w) + 1.1, A = P(v, y), B = P(w, y1), h = cell(m[0], m[2]); rod(h, A, B, R, Q.shade(col, k & 1 ? 1 : .96), 9, false); if (k & 1) flangia(h, A, B, R, .96); if (k % 2 === 0) { h.at(m[0], ground(m[0], m[2]) - .5, m[2], a).box(0, 0, 0, R * 2.4, 1.1, .8, CEM); h.m = null; }
-            solidBox(m[0], m[2], R + .1, 2.1, a); nuovi.push([m[0], m[2], 2.6]); v = w; y = y1;
-          }
-          const E = P(v, y), h = cell(E[0], E[2]); palla(h, E[0], E[1], E[2], R * 1.1, col, 9, 5); rod(h, E, P(v, y - 2), R, col, 9, false); h.at(E[0], y - 1.6, E[2], a).box(0, 0, 0, R * 3.4, .8, R * 3.4, CEM); h.m = null; volante(h, E[0], y + R * .9, E[2]);
-          solid({ x: F0[0], z: F0[2], c: R + .7 }); solid({ x: E[0], z: E[2], c: R + .5 }); placed.push(...nuovi, [E[0], E[2], 2.6]);
-        }
-      };
-      for (const c of D.ponti) condotta(c[0], c[1], c[2], c[3] ? OCRA : PIPE, c[4], c[5]);
-      /* condotte basse che accompagnano la pista, mezzo affondate nella sabbia */
-      const run = (f0, f1, side, R, off, col) => {
-        const i0 = Math.round(f0 * N), i1 = Math.round(f1 * N), o = side * (W + off), P = i => row(i, o, R * .5), nuovi = [];
-        for (let i = i0; i < i1; i += 2) {
-          const a = P(i), b = P(i + 2), g = cell(a[0], a[2]), yaw = Math.atan2(b[0] - a[0], b[2] - a[2]), mx = (a[0] + b[0]) / 2, mz = (a[2] + b[2]) / 2;
-          if (!free(mx, mz, 1.2)) continue;
-          rod(g, a, b, R, col, 8, true); flangia(g, a, b, R, .04); g.at(a[0], a[1] - R - .7, a[2], yaw).box(0, 0, .6, R * 2, .95, .7, CEM); g.m = null;
-          if ((i - i0) % 12 === 6) volante(g, mx, a[1] + R - .1, mz);
-          solidBox(mx, mz, R + .1, Math.hypot(b[0] - a[0], b[2] - a[2]) / 2 + .1, yaw); nuovi.push([mx, mz, 2.6]);
-        }
-        placed.push(...nuovi); /* alla fine: nelle curve strette i pezzi vicini non si escludono a vicenda */
-      };
-      for (const c of D.bordo) run(c[0], c[1], c[2] * OUT, c[3], c[4], c[5] ? OCRA : PIPE);
     }
 
     if (pond) {
@@ -1213,7 +1314,7 @@
         });
         giro(.313, ruspa, 7, .5); giro(.762, ruspa, 7, .45);
         /* scintille dei saldatori sulle condotte */
-        const lampo = parte(g => g.box(0, 0, 0, .5, .5, .5, H(0xdff2ff), 1)); for (const e of D.bordo) for (const f of [Q.lerp(e[0], e[1], .3), Q.lerp(e[0], e[1], .8)]) { const c = row(Math.round(f * N), e[2] * OUT * (W + e[4]), 1.1); anima(c[0], c[2], 4, lampo, t => { const on = Math.sin(t * .9 + f * 90) > 0 && Math.sin(t * 61 + f * 7) * Math.sin(t * 37) > .1; const s = on ? .6 + .7 * Math.abs(Math.sin(t * 83)) : .001; return M.trs(c[0], c[1], c[2], t * 9, 0, 0, s); }); }
+        const lampo = parte(g => g.box(0, 0, 0, .5, .5, .5, H(0xdff2ff), 1)); giunti.forEach((c, i) => { if (i % 3 === 2) return; const f = i * .37 + .1; anima(c[0], c[2], 4, lampo, t => { const on = Math.sin(t * .9 + f * 90) > 0 && Math.sin(t * 61 + f * 7) * Math.sin(t * 37) > .1; const s = on ? .6 + .7 * Math.abs(Math.sin(t * 83)) : .001; return M.trs(c[0], c[1], c[2], t * 9, 0, 0, s); }); });
       } else if (PORTO) {
         const mul = parte(g => S.muletto(g)), cam = parte(g => S.camion(g, r)); giro(.1, mul, 7, .5); giro(.4, mul, 7, .6); giro(.66, cam, 7, .3); giro(.88, mul, 7, .55);
         for (const [o, h] of [[-W - 22, 0], [W + 24, 2], [-W - 50, 1]]) if (o > -U1 + 8 && o < U2 - 8) { const c = F(.5, o), k = parte(g => S.rimorchiatore(g)); anima(c[0], c[1], 9, k, t => M.trs(c[0], YW + .1 * Math.sin(t * 1.1 + h), c[1], p[iA].th + Math.PI / 2 + (h & 1 ? Math.PI : 0), .02 * Math.sin(t * .8 + h), .03 * Math.sin(t * 1.3 + h), .8)); }
@@ -1334,7 +1435,7 @@
     for (const a of anim) { const f = a.f; a.x *= K; a.z *= K; a.r = (a.r || 0) * K; a.f = t => { const o = f(t), m = o.m; for (let i = 0; i < 15; i++) if ((i & 3) < 3) m[i] *= K; return o; }; }
     for (const j of jumps) for (const k of ['s', 'len', 'h', 'hw', 'x', 'z']) j[k] *= K;
     /* p e' gia' ingrandita: seg e locate lavorano direttamente in misure di gara */
-    const LG = L * K, dG = ds * K, WG = W * K, LMG = LIM * K, varchi = salti.map(v => ({ s0: v.iA * dG, s1: v.iB * dG, dep: v.J.dep * K, col: v.J.water }));
+    const LG = L * K, dG = ds * K, WG = W * K, LMG = LIM * K, varchi = salti.map(v => ({ s0: v.iA * dG, s1: v.iB * dG, dep: v.J.dep * K, col: v.J.water, secco: !!v.J.secco }));
     return {
       id, def, env: D.env, vista: D.vista === undefined ? VISTA : D.vista, N, L: LG, ds: dG, p, W: WG, LIM: LMG, statics, anim, props, jumps, bounds: Object.fromEntries(Object.entries(bounds).map(([k, v]) => [k, v * K])), minR: minR * K, minSep: minSep * K,
       segnati: segnati.map(o => ({ n: o.n, x: o.x * K, z: o.z * K, via: o.via * K })), /* oggetti del disegno, con quanto sono stati scostati */
