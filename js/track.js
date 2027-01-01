@@ -37,24 +37,24 @@
       flat: H(0xd9a06c), flat2: H(0xe6b684), steep: H(0xb9623a)
     },
     tramontana: {
-      seed: 41, sc: .325, rmin: 30, W: 7.8, LIM: 17.2, vista: .05, /* quasi come la minimappa: il rettilineo in basso si vede orizzontale */
-      ponti: [[.048, -.25, .9, 0, 60, 40], [.198, .15, .7, 1, 40, 90], [.214, .15, .9, 0, 40, 90], [.335, -.2, .9, 0, 60, 44], [.529, .2, .9, 0, 60, 40]],
-      bordo: [[.072, .139, 1, .6, 4.6, 1], [.245, .302, 1, .7, 4.6, 0], [.485, .514, 1, .7, 4.6, 0], [.678, .745, 1, .7, 4.6, 0]], /* condotte che scavalcano: [punto del giro, obliquita', raggio, ocra, lunghezza a terra dai due lati]; lungo la strada: [da, a, lato, raggio, distanza, ocra] */
+      seed: 41, sc: .325, rmin: 27.5, W: 7.8, LIM: 17.2, vista: .05, /* quasi come la minimappa: il rettilineo in basso si vede orizzontale */
+      ponti: [[.047, -.25, .9, 0, 60, 40], [.204, .15, .7, 1, 40, 90], [.219, .15, .9, 0, 40, 90], [.336, -.2, .9, 0, 60, 44], [.524, .2, .9, 0, 60, 40]],
+      bordo: [[.069, .129, 1, .6, 4.6, 1], [.249, .304, 1, .7, 4.6, 0], [.481, .509, 1, .7, 4.6, 0], [.669, .74, 1, .7, 4.6, 0]], /* condotte che scavalcano: [punto del giro, obliquita', raggio, ocra, lunghezza a terra dai due lati]; lungo la strada: [da, a, lato, raggio, distanza, ocra] */
       /* ricalcato da un disegno a mano su carta a quadretti: [colonna, riga] in punti della foto, nel verso di marcia: traguardo in alto a sinistra, due gobbe, obliquo a destra,
          rettilineo in basso, curva a sinistra. Negli stessi punti: lago [colonna, riga, semiassi], scorciatoia (centro della rampetta, dove punta; lunghezza, mezza larghezza e altezza in misure di gara) */
-      foto: [790, 910], lago: [580, 806, 70, 42], scorciatoia: { da: [651, 566], a: [796, 380], len: 12, hw: 3.9, h: 1.5 },
+      foto: [790, 910], lago: [567, 810, 72, 42], scorciatoia: { da: [651, 566], a: [796, 380], len: 12, hw: 3.9, h: 1.5 },
       /* oggetti segnati a mano sulla mappa, negli stessi punti: [modello, colonna, riga] e, per le cose lunghe, l'altro capo; un quarto numero da solo e' la direzione.
          Quelli attorno al salto di assi sono gia' spostati insieme alla rampa */
       oggetti: [
         ['escavatore', 1447, 408, -.95], ['autogru', 1089, 831, -2.64],
         ['magazzinetto', 823, 182], ['magazzinetto', 1585, 613], ['contenitore', 1390, 517, 1457, 536], ['contenitore', 608, 375, 672, 360],
         ['silo', 888, 71], ['silo', 863, 100], ['silo', 493, 639], ['silo', 1404, 568],
-        ['tubiGrossi', 1144, 37, 1165, 70], ['tubiGrossi', 1304, 946, 1301, 970], ['catasta', 940, 336, 964, 399],
-        ['rametti', 1170, 252, 1190, 251], ['ramo', 1173, 154, 1188, 130], ['tronco', 1199, 195, 1228, 228], ['tronco', 1319, 719, 1322, 753], ['ramo', 1383, 907, 1390, 918], ['tronco', 1395, 895, 1397, 937],
-        ['pinoSecco', 973, 188], ['alberoRami', 1009, 203], ['alberoRami', 956, 219], ['pinoSecco', 885, 343], ['alberoRami', 864, 386], ['alberoRami', 1224, 289], ['pinoSecco', 563, 423], ['alberoRami', 542, 453],
+        ['tubiGrossi', 1128, 41, 1149, 74], ['tubiGrossi', 1304, 946, 1301, 970], ['catasta', 940, 336, 964, 399],
+        ['rametti', 1134, 252, 1154, 251], ['ramo', 1146, 158, 1161, 134], ['tronco', 1164, 198, 1193, 231], ['tronco', 1319, 719, 1322, 753], ['ramo', 1383, 907, 1390, 918], ['tronco', 1395, 895, 1397, 937],
+        ['pinoSecco', 973, 188], ['alberoRami', 1009, 203], ['alberoRami', 956, 219], ['pinoSecco', 885, 343], ['alberoRami', 864, 386], ['alberoRami', 1186, 300], ['pinoSecco', 563, 423], ['alberoRami', 542, 453],
         ['alberoRami', 515, 586], ['pinoSecco', 431, 683], ['pinoSecco', 368, 747], ['alberoRami', 365, 803], ['pinoSecco', 372, 870], ['alberoRami', 678, 667], ['alberoRami', 1336, 716], ['pinoSecco', 1261, 824]
       ],
-      pts: [[886, 212], [908, 169], [948, 92], [1010, 38], [1082, 68], [1124, 160], [1152, 290], [1177, 420], [1215, 500], [1268, 450], [1310, 398], [1370, 354], [1432, 335], [1505, 352], [1556, 398], [1547, 450], [1520, 540], [1480, 625], [1430, 722], [1380, 815], [1345, 880], [1285, 908], [1180, 910], [1050, 908], [900, 908], [790, 910], [715, 912], [620, 912], [530, 898], [462, 852], [442, 790], [470, 730], [525, 704], [578, 680], [602, 625], [596, 560], [610, 484], [662, 430], [734, 414], [786, 386], [820, 338]].map(q => [790 - q[0], 910 - q[1]]),
+      pts: [[886, 212], [908, 169], [938, 108], [975, 68], [1030, 56], [1082, 85], [1104, 150], [1112, 250], [1121, 345], [1146, 402], [1199, 431], [1258, 416], [1328.8, 382.5], [1359, 361.4], [1392.2, 345.2], [1428.1, 337.2], [1464.8, 340.6], [1498.7, 354.9], [1525.4, 380.1], [1541, 413.4], [1543.9, 450.1], [1537, 486.3], [1526.1, 521.6], [1512.9, 556.1], [1497.5, 589.7], [1481.1, 622.8], [1464.4, 655.8], [1447.5, 688.6], [1430.3, 721.3], [1412.9, 753.9], [1395.4, 786.5], [1378.2, 819.2], [1360.8, 851.7], [1337.5, 880.3], [1306.3, 899.8], [1270.6, 908.7], [1233.7, 910.6], [1196.8, 910.2], [1159.8, 909.8], [1122.9, 909.2], [1085.9, 908.5], [1049, 908], [1012, 907.8], [975.1, 907.8], [938.1, 907.8], [901.2, 908], [864.2, 908.5], [827.3, 909.2], [790.4, 910], [753.4, 911], [716.5, 912], [600, 912], [520, 908], [455, 876], [430, 815], [452, 750], [505, 718], [555, 706], [590, 672], [602, 625], [597.5, 578.3], [597.5, 541.4], [603.4, 505], [618.5, 471.5], [643.4, 444.4], [675.5, 426.4], [711.6, 418.5], [747.1, 408.7], [769.1, 397.7], [797, 373.7], [817.2, 342.8], [835, 310.4], [852.2, 277.7], [869.1, 244.9]].map(q => [790 - q[0], 910 - q[1]]),
       env: { sun: [.68, .8, .04], sunC: [.72, .64, .53], ambS: [.5, .53, .62], ambG: [.4, .36, .33], fog: H(0xf0d9ba), fogR: [92, 278], sky: H(0x8cc3dc), skid: [.1, .1, .13], shSize: 62 },
       road: H(0x444b5a), line: H(0xf3e7cf), edge: H(0xf3e7cf), shoulder: H(0xcfa67a), kA: H(0xa8784e), kB: H(0xb98658), jside: H(0xc99a6b), post: H(0xe2703a),
       flat: H(0xe6c398), flat2: H(0xf0d3ab), steep: H(0xc78f62)
@@ -74,8 +74,8 @@
     maestrale: { kind: 'travi', n: 7, h: 2.9, pw: 1, gap: 4, dep: 2.6, lungo: 150, water: H(0x2b7f9c), bank: H(0x8d8b84) },
     scirocco: { kind: 'strada', n: 5, h: 2.1, pw: 1.5, gap: 4, dep: 2.1, lungo: 0, water: H(0x35aca8), bank: H(0xb98a52) },
     tramontana: [
-      { kind: 'assi', da: .368, n: 5, h: 3, pw: 1, gap: 7, dep: 2.3, lungo: 84, water: H(0x46b3bd), bank: H(0xc08a5e) },
-      { kind: 'strada', da: .552, n: 5, h: 2.6, pw: 1.5, gap: 7, dep: 2.1, lungo: 0, water: H(0x46b3bd), bank: H(0xc08a5e) }
+      { kind: 'assi', da: .367, n: 5, h: 3, pw: 1, gap: 7, dep: 2.3, lungo: 84, water: H(0x46b3bd), bank: H(0xc08a5e) },
+      { kind: 'strada', da: .5445, n: 5, h: 2.6, pw: 1.5, gap: 7, dep: 2.1, lungo: 0, water: H(0x46b3bd), bank: H(0xc08a5e) }
     ],
     libeccio: { kind: 'tronchi', n: 5, h: 2.3, pw: 1.25, gap: 4, dep: 2, lungo: 0, water: H(0x3f93ad), bank: H(0x8f7448) }
   };
@@ -395,7 +395,7 @@
   const DRESS = {
     maestrale: { one: [['magazzino', .1], ['magazzino', .62], ['camion', .05], ['camion', .36], ['camion', .8], ['muletto', .16], ['muletto', .7], ['ufficio', .03], ['ufficio', .5], ['serbatoio', .22], ['serbatoio', .235], ['serbatoio', .92], ['guardiola', .97], ['guardiola', .72], ['torreRadio', .3], ['tubi', .44], ['tubi', .85], ['bobina', .12], ['bobina', .56]], near: [['pallet', 4], ['bobina', 2], ['tubi', 1], ['faroTorre', 3], ['muletto', 1], ['camion', 2]], far: [['magazzino', 3], ['camion', 2], ['pallet', 3], ['faroTorre', 2]], step: 24, n: 70 },
     scirocco: { one: [['stazione', .06], ['mesa', .17], ['mesa', .3], ['mesa', .45], ['mesa', .58], ['mesa', .72], ['mesa', .9], ['guglia', .22], ['guglia', .5], ['relitto', .1], ['relitto', .65], ['ossa', .36], ['cartello', .95], ['motel', .12], ['cartellone', .03], ['cartellone', .4], ['cartellone', .8], ['torreAcqua', .15], ['torreAcqua', .62], ['casa', .27], ['casa', .29], ['casa', .55], ['roulotte', .35], ['roulotte', .77]], near: [['roccia', 4], ['cactus', 5], ['arbusto', 8], ['guglia', .4], ['ossa', .3]], far: [['mesa', 2], ['guglia', 2], ['roccia', 5], ['cactus', 6], ['arbusto', 7]], step: 5, n: 330 },
-    tramontana: { one: [['compressori', .524], ['sfera', .446], ['sfera', .422], ['colonna', .602], ['colonna', .583], ['colonna', .226], ['colonna', .072], ['colonna', .053], ['fiaccola', .359], ['fiaccola', .926], ['roulotte', .292], ['roulotte', .781], ['ufficioCantiere', .139], ['contenitore', .485], ['contenitore', .12], ['contenitore', .745], ['valvole', .554], ['valvole', .264], ['valvole', .005], ['valvole', .818], ['tubiGrossi', .621], ['tubiGrossi', .33], ['tubiGrossi', .091], ['tubiGrossi', .716], ['spezzone', .505], ['spezzone', .388], ['spezzone', .187], ['spezzone', .877], ['camion', .207], ['ribaltabile', .024], ['fariCantiere', .168], ['fariCantiere', .832], ['mucchio', .034], ['relitto', .767], ['torreRadio', .688], ['rupe', .408], ['rupe', .245], ['rupe', .959]], near: [['alberoSecco', 4], ['arbusto', 6], ['sasso', 5], ['spezzone', .5]], far: [['rupe', 2.4], ['alberoSecco', 5], ['arbusto', 7], ['sasso', 7], ['spezzone', .8], ['contenitore', .4]], step: 5, n: 330 },
+    tramontana: { one: [['compressori', .519], ['sfera', .443], ['sfera', .42], ['colonna', .595], ['colonna', .576], ['colonna', .231], ['colonna', .069], ['colonna', .051], ['fiaccola', .359], ['fiaccola', .928], ['roulotte', .295], ['roulotte', .785], ['ufficioCantiere', .129], ['contenitore', .481], ['contenitore', .111], ['contenitore', .74], ['valvole', .548], ['valvole', .267], ['valvole', .005], ['valvole', .823], ['tubiGrossi', .613], ['tubiGrossi', .331], ['tubiGrossi', .085], ['tubiGrossi', .705], ['spezzone', .5], ['spezzone', .387], ['spezzone', .191], ['spezzone', .881], ['camion', .212], ['ribaltabile', .024], ['fariCantiere', .161], ['fariCantiere', .837], ['mucchio', .033], ['relitto', .77], ['torreRadio', .678], ['rupe', .406], ['rupe', .249], ['rupe', .96]], near: [['alberoSecco', 4], ['arbusto', 6], ['sasso', 5], ['spezzone', .5]], far: [['rupe', 2.4], ['alberoSecco', 5], ['arbusto', 7], ['sasso', 7], ['spezzone', .8], ['contenitore', .4]], step: 5, n: 330 },
     libeccio: { one: [['granaio', .05], ['silo', .075], ['silo', .085], ['stalla', .36], ['granaio', .68], ['silo', .7], ['trattore', .12], ['trattore', .5], ['balle', .2], ['balle', .6], ['spaventapasseri', .3], ['spaventapasseri', .8], ['casale', .16], ['casale', .56], ['serra', .26], ['serra', .92], ['pozzo', .14], ['pozzo', .66], ['pollaio', .4], ['pollaio', .78], ['carro', .09], ['carro', .45], ['arnie', .33], ['arnie', .86]], near: [['balla', 4], ['albero', 3], ['cespuglio', 5], ['girasoli', 2], ['balle', 1]], far: [['albero', 9], ['balla', 5], ['mucca', 4], ['steccato', 3], ['cespuglio', 5], ['stalla', .3]], step: 9, n: 260 }
   };
   const choose = (l, r) => { let t = r() * l.reduce((a, b) => a + b[1], 0); for (const e of l) if ((t -= e[1]) <= 0) return e[0]; return l[0][0]; };
@@ -767,7 +767,7 @@
 
     if (SAND || GAS) { /* linea telefonica sul lato esterno */
       let prev = null; const o = OUT * (W + 7);
-      for (let s = L * (GAS ? .082 : .52); s < L * (GAS ? .369 : .97); s += 27) {
+      for (let s = L * (GAS ? .077 : .52); s < L * (GAS ? .368 : .97); s += 27) {
         if (GAS) for (const e of [0, 3, -3, 6, -6, 9]) { const t = pos(s + e, o); if (libero(t[0], t[2], .6)) { s += e; break; } } /* il palo fa posto agli oggetti del disegno */
         const q = pos(s, o), g = cell(q[0], q[2]), h = at(s).th; if (pitD(q[0], q[2]) < 2) continue; g.at(q[0], q[1], q[2], h); S.palo(g); g.m = null; placed.push([q[0], q[2], .8]); solid({ x: q[0], z: q[2], c: .35 });
         const tip = [-1.1, 1.1].map(u => [q[0] + Math.cos(h) * u, q[1] + 6.85, q[2] - Math.sin(h) * u]);
@@ -848,7 +848,7 @@
           const moto = t => { const u = ((t + ph) % per) / per, sw = Q.smooth(.32, .48, u) - Q.smooth(.68, .86, u), al = Q.smooth(.2, .34, u) - Q.smooth(.84, .98, u), cu = Q.smooth(.05, .28, u) - Q.smooth(.5, .62, u), B = M.trs(o.x, o.y + 1, o.z, o.yaw + Math.PI + 1.9 * sw); return [B, M.mul(B, M.trs(0, .8, 1.1, 0, -.15 - .45 * al)), -.1 + cu * .75]; };
           anima(o.x, o.z, l + 5, casa, t => moto(t)[0]); anima(o.x, o.z, l + 5, mesh, t => moto(t)[1]); anima(o.x, o.z, l + 5, avam, t => { const m = moto(t); return M.mul(m[1], M.trs(0, .3, l, 0, 1.25 + m[2])); });
         };
-        for (const fr of [.154, .48, .664]) if (mark('escavatore', fr, [6, 9, 13, 18])) scava(last, fr * 60, 5);
+        for (const fr of [.144, .476, .655]) if (mark('escavatore', fr, [6, 9, 13, 18])) scava(last, fr * 60, 5);
         for (const o of mezzi.escavatore || []) scava(o, 3, 7.6);
         /* autogru cingolata: la torretta gira e il braccio cala un tubo */
         const torretta = parte(g => { g.box(0, 0, -.6, 3, 1.7, 4.4, GIALLO).box(0, .2, -3, 3.1, 1.5, .9, INK).box(-1, 1.7, 1, 1.2, 1.4, 1.5, GLASS).box(-1, 3.1, 1, 1.3, .14, 1.6, GIALLO); const A = [.5, .9, 1.4], B = [.5, 11.6, 8.6]; for (const s of [-.42, .42]) for (const h of [-.3, .3]) rod(g, [A[0] + s, A[1] + h, A[2] - h], [B[0] + s * .5, B[1] + h * .5, B[2] - h * .5], .09, GIALLO, 4); for (let i = 0; i < 9; i++) { const u = i / 9, v = (i + 1) / 9, s = i & 1 ? .4 : -.4, p = (t, k) => [A[0] + k * (1 - t * .5), Q.lerp(A[1], B[1], t), Q.lerp(A[2], B[2], t)]; rod(g, p(u, s), p(v, -s), .06, GIALLO, 3, false); } rod(g, [.5, 3, -2.4], B, .05, INK, 3, false); rod(g, [.5, 1.6, -2.4], [.5, 3, -2.4], .12, GIALLO, 4); });
@@ -857,11 +857,11 @@
           const m = t => { const y = o.yaw + Math.PI + 1.05 * Math.sin(t * .19 + ph), s = Math.sin(y), c = Math.cos(y); return [y, o.x + c * .5 + s * 8.6, o.z - s * .5 + c * 8.6, 5.6 + 3 * Math.sin(t * .43 + ph)]; }, H0 = o.y + 1.2;
           anima(o.x, o.z, 14, torretta, t => M.trs(o.x, H0, o.z, m(t)[0])); anima(o.x, o.z, 14, cavo, t => { const q = m(t); return M.trs(q[1], H0 + 11.6, q[2], 0, 0, 0, 1, q[3], 1); }); anima(o.x, o.z, 14, carico, t => { const q = m(t); return M.trs(q[1], H0 + 11.6 - q[3], q[2], q[0] + .35 * Math.sin(t * .5 + ph)); });
         };
-        for (const fr of [.077, .451, .712]) if (mark('autogru', fr, [6, 9, 13, 17])) gru(last, fr * 50);
+        for (const fr of [.073, .448, .701]) if (mark('autogru', fr, [6, 9, 13, 17])) gru(last, fr * 50);
         for (const o of mezzi.autogru || []) gru(o, 1);
-        for (const fr of [.278, .78]) pompaPetrolio(fr);
+        for (const fr of [.281, .784]) pompaPetrolio(fr);
         const ruspa = parte(g => { for (const s of [-1.1, 1.1]) g.box(s, 0, 0, .6, 1, 3.8, INK); g.box(0, .7, .4, 1.7, 1, 2.6, CANTIERE).box(0, 1.6, -.9, 1.6, 1.3, 1.4, GLASS).box(0, 2.9, -.9, 1.8, .14, 1.6, CANTIERE).box(0, 0, 2.7, 3.6, 1.3, .3, STEEL).box(0, 3, -.9, .3, .25, .3, H(0xff9a2a), 1); for (const s of [-1.1, 1.1]) rod(g, [s, .6, .5], [s, .5, 2.6], .12, CANTIERE, 4); });
-        giro(.311, ruspa, 7, .5); giro(.76, ruspa, 7, .45);
+        giro(.313, ruspa, 7, .5); giro(.762, ruspa, 7, .45);
         /* scintille dei saldatori sulle condotte */
         const lampo = parte(g => g.box(0, 0, 0, .5, .5, .5, H(0xdff2ff), 1)); for (const e of D.bordo) for (const f of [Q.lerp(e[0], e[1], .3), Q.lerp(e[0], e[1], .8)]) { const c = row(Math.round(f * N), e[2] * OUT * (W + e[4]), 1.1); anima(c[0], c[2], 4, lampo, t => { const on = Math.sin(t * .9 + f * 90) > 0 && Math.sin(t * 61 + f * 7) * Math.sin(t * 37) > .1; const s = on ? .6 + .7 * Math.abs(Math.sin(t * 83)) : .001; return M.trs(c[0], c[1], c[2], t * 9, 0, 0, s); }); }
       } else if (PORTO) {
