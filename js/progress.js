@@ -6,7 +6,7 @@
    quindi se l'app si chiude a meta' scrittura l'altra copia resta valida. */
 Q.Save = (() => {
   const V1 = 'quattroventi.v1', SLOT = ['quattroventi.v2.a', 'quattroventi.v2.b'];
-  const S = { GUIDE: 3, ok: true, PISTE: 12 }; /* PISTE: versione dei tracciati */
+  const S = { GUIDE: 3, ok: true, PISTE: 13 }; /* PISTE: versione dei tracciati */
   let seq = 0, cur = -1, last = '';
 
   const obj = v => v && typeof v === 'object' && !Array.isArray(v) ? v : {};
