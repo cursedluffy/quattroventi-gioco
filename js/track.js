@@ -42,7 +42,7 @@
       bordo: [[.072, .139, 1, .6, 4.6, 1], [.245, .302, 1, .7, 4.6, 0], [.485, .514, 1, .7, 4.6, 0], [.678, .745, 1, .7, 4.6, 0]], /* condotte che scavalcano: [punto del giro, obliquita', raggio, ocra, lunghezza a terra dai due lati]; lungo la strada: [da, a, lato, raggio, distanza, ocra] */
       /* ricalcato da un disegno a mano su carta a quadretti: [colonna, riga] in punti della foto, nel verso di marcia: traguardo in alto a sinistra, due gobbe, obliquo a destra,
          rettilineo in basso, curva a sinistra. Negli stessi punti: lago [colonna, riga, semiassi], ruspa, scorciatoia (centro della rampetta, dove punta; lunghezza, mezza larghezza e altezza in misure di gara) */
-      foto: [790, 910], lago: [580, 806, 70, 42], ruspa: [1447, 410], scorciatoia: { da: [651, 566], a: [796, 380], len: 12, hw: 3.9, h: 1.15 },
+      foto: [790, 910], lago: [580, 806, 70, 42], ruspa: [1447, 410], scorciatoia: { da: [651, 566], a: [796, 380], len: 12, hw: 3.9, h: 1.5 },
       pts: [[886, 212], [908, 169], [948, 92], [1010, 38], [1082, 68], [1124, 160], [1152, 290], [1177, 420], [1215, 500], [1268, 450], [1310, 398], [1370, 354], [1432, 335], [1505, 352], [1556, 398], [1547, 450], [1520, 540], [1480, 625], [1430, 722], [1380, 815], [1345, 880], [1285, 908], [1180, 910], [1050, 908], [900, 908], [790, 910], [715, 912], [620, 912], [530, 898], [462, 852], [442, 790], [470, 730], [525, 704], [578, 680], [602, 625], [596, 560], [610, 484], [662, 430], [734, 414], [786, 386], [820, 338]].map(q => [790 - q[0], 910 - q[1]]),
       env: { sun: [.68, .8, .04], sunC: [.72, .64, .53], ambS: [.5, .53, .62], ambG: [.4, .36, .33], fog: H(0xf0d9ba), fogR: [92, 278], sky: H(0x8cc3dc), skid: [.1, .1, .13], shSize: 62 },
       road: H(0x444b5a), line: H(0xf3e7cf), edge: H(0xf3e7cf), shoulder: H(0xcfa67a), kA: H(0xa8784e), kB: H(0xb98658), jside: H(0xc99a6b), post: H(0xe2703a),
@@ -63,8 +63,8 @@
     maestrale: { kind: 'travi', n: 7, h: 2.9, pw: 1, gap: 4, dep: 2.6, lungo: 150, water: H(0x2b7f9c), bank: H(0x8d8b84) },
     scirocco: { kind: 'strada', n: 5, h: 2.1, pw: 1.5, gap: 4, dep: 2.1, lungo: 0, water: H(0x35aca8), bank: H(0xb98a52) },
     tramontana: [
-      { kind: 'assi', da: .393, n: 7, h: 2.8, pw: 1, gap: 4, dep: 2.3, lungo: 84, water: H(0x46b3bd), bank: H(0xc08a5e) },
-      { kind: 'strada', da: .583, n: 5, h: 2.3, pw: 1.5, gap: 4, dep: 2.1, lungo: 0, water: H(0x46b3bd), bank: H(0xc08a5e) }
+      { kind: 'assi', da: .386, n: 5, h: 3, pw: 1, gap: 4, dep: 2.3, lungo: 84, water: H(0x46b3bd), bank: H(0xc08a5e) },
+      { kind: 'strada', da: .552, n: 5, h: 2.6, pw: 1.5, gap: 4, dep: 2.1, lungo: 0, water: H(0x46b3bd), bank: H(0xc08a5e) }
     ],
     libeccio: { kind: 'tronchi', n: 5, h: 2.3, pw: 1.25, gap: 4, dep: 2, lungo: 0, water: H(0x3f93ad), bank: H(0x8f7448) }
   };
@@ -646,7 +646,7 @@
     if (D.scorciatoia) {
       const c = D.scorciatoia, m = daFoto(c.da), t = daFoto(c.a), th = Math.atan2(t[0] - m[0], t[1] - m[1]), len = c.len / K, R = { th, len, hw: c.hw / K, h: c.h / K, sn: Math.sin(th), cs: Math.cos(th) };
       R.x = m[0] - R.sn * len / 2; R.z = m[1] - R.cs * len / 2; rampette.push(R);
-      for (let a = -8; a < Math.hypot(t[0] - R.x, t[1] - R.z); a += 3) placed.push([R.x + R.sn * a, R.z + R.cs * a, 4.2]);
+      for (let a = -8; a < Math.hypot(t[0] - R.x, t[1] - R.z); a += 3) placed.push([R.x + R.sn * a, R.z + R.cs * a, a > len ? 8 : 4.2]);
     }
     if (D.lago) for (const u of [-1, -.5, 0, .5, 1]) { const a = 9.6 * PX, b = 9.6 * PZ; placed.push([pond[0] + u * Math.max(0, a - b), pond[1], b + 2.5]); }
     if (D.ruspa) placed.push([...daFoto(D.ruspa), 7]);
@@ -927,7 +927,10 @@
       rampette: rampette.map(c => ({ x: c.x * K, z: c.z * K, th: c.th, len: c.len * K, hw: c.hw * K, h: c.h * K })),
       /* rampetta sotto quel punto (o la sabbia battuta subito prima): quota, pendenza, direzione */
       rampetta: rampette.length ? (x, z) => { for (const c of rampette) { const dx = x / K - c.x, dz = z / K - c.z, a = dx * c.sn + dz * c.cs, b = dz * c.sn - dx * c.cs; if (Math.abs(b) <= c.hw + .3 && a > -8 && a <= c.len) return { h: Math.max(0, a / c.len) * c.h * K, sl: a > 0 ? c.h / c.len : 0, th: c.th }; } return null; } : null,
-      /* sabbia molle tra la rampetta e la strada: chi salta corto, o taglia senza saltare, affonda */
+      /* attorno alla scorciatoia: libera = nessun rientro forzato in pista, imbocco = davanti alla rampetta, dove la derapata non segue piu' la strada */
+      libera: rampette.length ? (x, z) => { for (const c of rampette) { const dx = x - c.x * K, dz = z - c.z * K, a = dx * c.sn + dz * c.cs, b = dz * c.sn - dx * c.cs; if (Math.hypot(a - Q.clamp(a, -12, 90), b) < 70) return true; } return false; } : null,
+      imbocco: rampette.length ? (x, z) => { for (const c of rampette) { const dx = x - c.x * K, dz = z - c.z * K, a = dx * c.sn + dz * c.cs, b = dz * c.sn - dx * c.cs; if (a > -26 && a < c.len * K && Math.abs(b) < 6) return true; } return false; } : null,
+      /* sabbia molle tra la rampetta e la strada: chi salta corto, o taglia senza saltare, affonda. Con il nitro acceso ci si passa sopra */
       molle: rampette.length ? (x, z) => { for (const c of rampette) { const dx = x / K - c.x, dz = z / K - c.z, a = (dx * c.sn + dz * c.cs) * K, b = (dz * c.sn - dx * c.cs) * K; if (a > c.len * K && a < 62 && Math.abs(b) < 11) return true; } return false; } : null,
       guado: D.lago ? (x, z) => pondD(x / K, z / K) < 8.6 : null, /* acqua bassa: si passa, ma piano */
       varchi, /* un vuoto per salto, in ordine lungo il giro */

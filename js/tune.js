@@ -8,7 +8,7 @@ Q.Tune = (() => {
     d('yawG', 'Sterzo con un tocco breve', .5, 3, .05, 1.2, 'rad/s'),
     d('yawV', 'Sterzo in tenuta ad alta velocità', .3, 1.5, .05, .8, 'rad/s'),
     d('yawD', 'Sterzo in derapata fuori curva', .3, 2.4, .05, .55, 'rad/s'),
-    d('aiuto', 'Aiuto a seguire la curva', 0, 1, .05, .85, 'x'),
+    d('aiuto', 'Aiuto a seguire la curva in derapata', 0, 1, .05, .85, 'x'),
     d('largo', 'Quanto si allarga in derapata', 0, 1.2, .05, .1, 'x'),
     d('slipMax', 'Angolo di derapata', .3, .9, .01, .72, 'rad'),
     d('coda', 'Prontezza del retro in entrata', 3, 16, .1, 5.2),

@@ -241,7 +241,7 @@ Q.Race = (() => {
       /* velocita' massima del momento */
       let vm = P.vmax + 6 * S.vel + .68 * pt.motore;
       if (rough) vm *= lerp(1, Math.min(.97, P.rough + .05 * pt.offroad), smooth(-1.5, 5, out)); /* piu' si esce, piu' si rallenta */
-      if (out > 1.5 && T.molle && T.molle(c.x, c.z)) { vm *= .5; if (!this.silent && v0 > 8 && this.near(c, 75)) this.emit(c.x + (Math.random() - .5) * 2, c.y + .3, c.z + (Math.random() - .5) * 2, c.vx * .3, 2 + Math.random() * 3, c.vz * .3, .7, .4, this.dust, 1.2, 0); }
+      if (out > 1.5 && c.boost <= 0 && T.molle && T.molle(c.x, c.z)) { vm *= .5; if (!this.silent && v0 > 8 && this.near(c, 75)) this.emit(c.x + (Math.random() - .5) * 2, c.y + .3, c.z + (Math.random() - .5) * 2, c.vx * .3, 2 + Math.random() * 3, c.vz * .3, .7, .4, this.dust, 1.2, 0); }
       if (guado) { vm *= .72; if (!this.silent && v0 > 6 && this.near(c, 75)) for (let i = 0; i < 2; i++) { const a = Math.random() * TAU; this.emit(c.x + Math.sin(a) * 1.4, c.y + .5, c.z + Math.cos(a) * 1.4, c.vx * .35 + Math.sin(a) * 3, 3 + Math.random() * 3, c.vz * .35 + Math.cos(a) * 3, .5, .3, ACQUA, 0, 14); } }
       if (!fly && !spun) vm *= 1 - P.lose * Math.min(1, Math.abs(c.slip) / P.slipMax); /* segue l'angolo, quindi cala e torna gradualmente */
       if (c.boost > 0) vm *= 1 + P.nitroV + .018 * pt.turbo;
@@ -265,8 +265,8 @@ Q.Race = (() => {
         /* guida normale: la traiettoria (d) gira con lo sterzo, il muso (h) la precede di un angolo che si regola da solo */
         const man = .94 + .14 * S.man, slip0 = c.slip; let d = c.h - c.slip, slip = c.slip, w = 0;
         const sl = smooth(14, 32, v0), mine = c.isPlayer && !this.autopilot && !c.finished; /* sl: da 0 (piano, l'auto tiene) a 1 (forte, l'auto scivola) */
-        if (fly) {                                               /* in volo si gira poco: la rotta segue piano la strada, cosi' si atterra dentro */
-          c.wp = damp(c.wp, c.isPlayer ? clamp(wrap(c.th - d) * 2, -.6, .6) * P.aiuto : 0, 6, dt); d += c.wp * dt; slip = damp(clamp(slip - c.st * P.yawG * .4 * dt, -.9, .9), 0, 1, dt);
+        if (fly) {                                               /* in volo la rotta resta quella dello stacco: nessuno la corregge verso la strada */
+          c.wp = damp(c.wp, 0, 6, dt); d += c.wp * dt; slip = damp(clamp(slip - c.st * P.yawG * .4 * dt, -.9, .9), 0, 1, dt);
           c.wa = 0; c.dm = slip; c.sv = clamp((slip - slip0) / dt, -3, 3);
         } else {
           /* tenuta e derapata sono un movimento solo: cambiano gli obiettivi (w = rotazione della rotta, z = angolo del muso), mai i valori.
@@ -278,7 +278,7 @@ Q.Race = (() => {
             z = t * P.slipMax * (mine ? lerp(.62, 1, sl) : .82) * (.86 + .14 * Math.min(1, Math.abs(c.wp) / 1.2));
           } else {
             c.usc += dt; w = -(mine ? I.steer : c.st) * (mine ? lerp(P.yawG, P.yawV, sl) : c.isPlayer ? P.yawG : 2.4) * man * clamp(v0 / 9, 0, 1);
-            if (c.isPlayer && !c.turnS) w += clamp(wrap(c.th - d) * 2.2, -.9, .9) * P.aiuto * (Math.abs(wrap(c.th - d)) < .7 ? 1 : 0); /* senza sterzo l'auto si raddrizza sulla strada */
+            /* senza sterzo l'auto tira dritto: la strada non la raddrizza piu' */
             om = c.turnS ? lerp(24, 10, smooth(.05, .3, Math.abs(slip))) : lerp(P.grip, 12, smooth(.1, .8, c.usc)); if (mine) z = c.wp * .075 * sl; /* pronta quando si preme, morbida dopo la derapata */
           }
           if (mine) {
@@ -325,7 +325,7 @@ Q.Race = (() => {
       /* troppo lontani, bloccati o contromano: si riparte dalla pista */
       c.stuck = Math.hypot(c.vx, c.vz) < 5.2 && !c.finished && c.spin <= 0 ? c.stuck + dt : 0; /* anche chi striscia piano contro un ostacolo */
       c.wrong = Math.cos(c.h - c.th) < -.3 ? c.wrong + dt : 0;
-      if (c.stuck > .8 || c.wrong > 2 || Math.abs(c.off) > this.lim) this.respawn(c);
+      if (c.stuck > .8 || c.wrong > 2 || Math.abs(c.off) > this.lim && !(T.libera && T.libera(c.x, c.z))) this.respawn(c); /* attorno alla scorciatoia si va dove si vuole */
 
       if (!c.finished) this.laps_(c, dt);
       this.effects(c, rough, sh, ch, vf);
@@ -334,7 +334,7 @@ Q.Race = (() => {
     /* velocita' di rotazione della traiettoria mentre il giocatore derapa verso t. In una curva dallo stesso lato segue il raggio
        della strada e ti riporta verso l'interno; altrove gira a velocita' costante, quindi all'uscita si rilascia. */
     driftRate(c, d, v, t) {
-      const T = this.T, P = this.tp, L = T.L, a = T.at((c.s + v * .16) % L), k = t * a.k, u = smooth(.0023, .01, k) * P.aiuto;
+      const T = this.T, P = this.tp, L = T.L, a = T.at((c.s + v * .16) % L), k = t * a.k, u = smooth(.0023, .01, k) * P.aiuto * (1 - smooth(T.W - .5, T.W + 1.5, -t * c.off)) * (T.imbocco && T.imbocco(c.x, c.z) ? 0 : 1); /* chi taglia all'interno, o punta la scorciatoia, gira da solo */
       if (u <= 0) return P.yawD;
       const o = t * c.off, R = v * k / Math.max(.45, 1 + k * o);      /* o > 0 = verso l'esterno della curva */
       const ang = t * wrap(a.th - d), fix = clamp((o - T.W * P.largo) * .045 + ang * 2.2, -1.1, .9); /* punta verso l'esterno: in derapata si perde strada */
@@ -351,7 +351,7 @@ Q.Race = (() => {
         if (c.air <= g && (pit || c.air < -1.2)) { c.air = Math.max(c.air, -(pit || this.varco(c) || { dep: 2 }).dep); c.wet = true; } /* salto corto: in acqua */
         else if (c.air <= g) {
           c.air = g; c.fly = false; c.skOn = false;
-          if (Math.abs(c.off) > T.W + .3 && T.molle && T.molle(c.x, c.z)) { c.vx *= .6; c.vz *= .6; c.speed *= .6; } /* salto corto: si pianta nella sabbia */
+          if (Math.abs(c.off) > T.W + .3 && c.boost <= 0 && T.molle && T.molle(c.x, c.z)) { c.vx *= .6; c.vz *= .6; c.speed *= .6; } /* salto corto: si pianta nella sabbia */
           if (this.near(c, 70)) this.burst(c.x, y - .4, c.z, 7, this.dust, 4, .22);
           if (c.isPlayer && c.flyT > .25) { this.shake = Math.max(this.shake, .22); this.sound('hit', c, .35); this.events.push({ t: 'land', time: c.flyT }); }
         }
