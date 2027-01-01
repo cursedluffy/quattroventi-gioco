@@ -50,7 +50,7 @@
         ['magazzinetto', 823, 182], ['magazzinetto', 1585, 613], ['contenitore', 1390, 517, 1457, 536], ['contenitore', 608, 375, 672, 360],
         ['silo', 888, 71], ['silo', 863, 100], ['silo', 493, 639], ['silo', 1404, 568],
         ['tubiGrossi', 1128, 41, 1149, 74], ['tubiGrossi', 1304, 946, 1301, 970], ['catasta', 940, 336, 964, 399],
-        ['rametti', 1134, 252, 1154, 251], ['ramo', 1146, 158, 1161, 134], ['tronco', 1164, 198, 1193, 231], ['tronco', 1319, 719, 1322, 753], ['ramo', 1383, 907, 1390, 918], ['tronco', 1395, 895, 1397, 937],
+        ['ramoSepolto', 1136, 262, 1150, 238], ['ramo', 1146, 158, 1161, 134], ['tronco', 1164, 198, 1193, 231], ['tronco', 1319, 719, 1322, 753], ['ramo', 1383, 907, 1390, 918], ['tronco', 1395, 895, 1397, 937],
         ['pinoSecco', 973, 188], ['alberoRami', 1009, 203], ['alberoRami', 956, 219], ['pinoSecco', 885, 343], ['alberoRami', 864, 386], ['alberoRami', 1186, 300], ['pinoSecco', 563, 423], ['alberoRami', 542, 453],
         ['alberoRami', 515, 586], ['pinoSecco', 431, 683], ['pinoSecco', 368, 747], ['alberoRami', 365, 803], ['pinoSecco', 372, 870], ['alberoRami', 678, 667], ['alberoRami', 1336, 716], ['pinoSecco', 1261, 824]
       ],
@@ -214,8 +214,15 @@
     fariCantiere(g) { g.box(0, .2, 0, 1.3, .8, 1.8, CANTIERE); rod(g, [0, 1, 0], [0, 6.4, 0], .1, STEEL, 5); g.box(0, 6.2, 0, 2.2, .12, .2, INK); for (const x of [-.8, -.27, .27, .8]) g.box(x, 6.3, .1, .42, .4, .2, H(0xfff2c0), 1); g.wheel(.7, .3, 0, .3, .12, INK, STEEL); g.wheel(-.7, .3, 0, .3, .12, INK, STEEL); },
     mucchio(g, r) { const c = H(0xb98a5c); g.cone(0, -.4, 0, 2.6, .5, 2.1, 8, c, 0, null, r() * 6).cone(1.7, -.4, .8, 1.5, .3, 1.3, 7, Q.shade(c, .9)); },
     ribaltabile(g) { g.box(0, .7, 0, 2.3, .4, 7.4, INK).box(0, .8, 2.7, 2.4, 2, 1.8, CANTIERE).box(0, 1.8, 3.55, 2.1, .8, .12, GLASS); g.frus(0, 1.1, -1.2, 2.1, 4.4, 2.7, 5.2, 1.4, CANTIERE).cone(0, 2.35, -1.2, 1.3, .4, .7, 7, H(0x8a7a68)); wheels(g, 1.1, [2.7, -1, -2.4], .55, .24); },
-    escavatore(g) { for (const s of [-1.15, 1.15]) g.box(s, 0, 0, .65, .85, 4.2, INK).box(s, .2, 0, .7, .4, 3.4, H(0x4a4d54)); g.box(0, .5, 0, 1.8, .5, 2.2, INK); },
-    autogru(g) { for (const s of [-1.7, 1.7]) { g.box(s, 0, 0, .95, 1.15, 6.2, INK).box(s, .25, 0, 1, .55, 5, H(0x4a4d54)); for (const z of [-2.2, -.75, .75, 2.2]) g.wheel(s * 1.2, .55, z, .4, .1, STEEL, INK); } g.box(0, .5, 0, 2.6, .7, 3, INK); },
+    /* cingolo lungo z: suola ad anello con denti, ruote alle estremita' e rulli; s = lato, q = mezza carreggiata, l = mezza lunghezza, h = altezza */
+    cingolo(g, s, q, l, h, w) {
+      const R = h / 2, D = H(0x3a3d44), n = Math.round(l * 2 / .42), x = s * q; g.box(x, h * .2, 0, w * .62, h * .6, l * 2, H(0x4a4d54));
+      g.box(x, 0, 0, w, h * .2, l * 2, INK).box(x, h * .8, 0, w, h * .2, l * 2, INK); for (const z of [-l, l]) g.wheel(x, R, z, R, w * .5, INK, STEEL);
+      for (let i = 0; i <= n; i++) g.box(x, h - .02, -l + i * l * 2 / n, w * 1.06, .08, .16, D); for (let i = 0; i < 4; i++) g.wheel(x + s * w * .2, h * .32, -l * .66 + i * l * .44, h * .17, w * .36, D, H(0xb9bcc0));
+      for (const z of [-1, 1]) for (const a of [-.6, 0, .6]) g.box(x, R + Math.sin(a) * R * 1.02 - .05, z * (l + Math.cos(a) * R * .98), w * 1.06, .12, .1, D);
+    },
+    escavatore(g) { for (const s of [-1, 1]) S.cingolo(g, s, 1.2, 1.75, .9, .7); g.box(0, .35, 0, 1.9, .45, 1.9, INK).cone(0, .75, 0, .95, .95, .3, 12, H(0x4a4d54)); },
+    autogru(g) { for (const s of [-1, 1]) S.cingolo(g, s, 1.75, 2.7, 1.2, 1); g.box(0, .45, 0, 2.7, .55, 2.6, H(0x4a4d54)).cone(0, .95, 0, 1.25, 1.25, .28, 14, STEEL); for (const z of [-1, 1]) g.box(0, .5, z * 1.5, 2.6, .35, .4, GIALLO); },
     serra(g) { const n = 7; for (let i = 0; i < n; i++) { const z = -7 + i * 2, pr = (a, k) => [Math.cos(a) * 3.4, Math.sin(a) * 3, k]; for (let j = 0; j < 6; j++) { const a = Math.PI * j / 6, b = Math.PI * (j + 1) / 6; g.quad(pr(a, z), pr(b, z), pr(b, z + 1.9), pr(a, z + 1.9), (i + j) & 1 ? H(0xdff0ea) : H(0xcfe6e0)); } } for (const z of [-7, 6.9]) for (let j = 0; j < 6; j++) { const a = Math.PI * j / 6, b = Math.PI * (j + 1) / 6; g.tri([0, 0, z], [Math.cos(a) * 3.4, Math.sin(a) * 3, z], [Math.cos(b) * 3.4, Math.sin(b) * 3, z], H(0xbfdcd4)); } g.box(0, 0, 6.95, 1.6, 2.1, .1, WOOD); },
     pozzo(g) { g.cone(0, -.2, 0, 1.2, 1.2, 1.2, 9, H(0xa8a294), 0, H(0x35505f)); for (const s of [-1, 1]) rod(g, [s * 1.1, .6, 0], [s * 1.1, 2.8, 0], .1, WOOD, 4); gable(g, 2.7, 3, 2.2, 1, H(0xb23a2e)); rod(g, [-1.1, 2.2, 0], [1.1, 2.2, 0], .12, WOOD, 5); g.box(0, 1.5, 0, .36, .4, .36, STEEL); },
     casale(g) { const c = H(0xf0e6cf); g.box(0, -.5, 0, 10, 6, 8, c); gable(g, 5.4, 11.4, 9.4, 3, H(0xb5603f)); g.box(0, 0, 4, 1.6, 2.6, .14, H(0x4f7f5a)); for (const x of [-3, 3]) for (const y of [1, 3.7]) { g.box(x, y, 4, 1.2, 1.4, .12, GLASS); for (const s of [-.9, .9]) g.box(x + s, y, 4.05, .5, 1.5, .1, H(0x4f7f5a)); } g.box(3, 7, -1, 1, 2.4, 1, H(0xa8553a)).box(0, 2.8, 4.8, 3.4, .2, 1.8, H(0xb5603f)); for (const s of [-1.5, 1.5]) g.box(s, 0, 5.5, .16, 2.8, .16, WHITE); },
@@ -309,7 +316,17 @@
     fiaccola(g) { for (const [x, z] of [[1, 0], [-.5, .87], [-.5, -.87]]) { rod(g, [x * 1.7, -.4, z * 1.7], [x * .4, 11, z * .4], .1, STEEL, 4, false); for (let k = 0; k < 4; k++) { const u = 1.65 - k * .32, v = u - .32, e = [x, z], h = [-.5 * x - .87 * z, .87 * x - .5 * z]; rod(g, [e[0] * u, k * 2.7, e[1] * u], [h[0] * v, k * 2.7 + 2.7, h[1] * v], .05, k & 1 ? WHITE : H(0xe2703a), 3, false); } } g.cone(0, -.3, 0, .32, .28, 12.6, 8, H(0xe9e6dd)).cone(0, 12.2, 0, .5, .62, .7, 8, INK); },
     valvole(g) { const c = H(0x7d9cc6), a = H(0xe2703a); g.box(0, -.3, 0, 5.4, .45, 2.2, H(0xb7aa98)); rod(g, [-2.6, 1, 0], [2.6, 1, 0], .5, c, 8); for (const x of [-2.6, 2.6]) { palla(g, x, 1, 0, .58, c, 8, 4); rod(g, [x, 1, 0], [x, -.2, 0], .5, c, 8); } for (const x of [-1.5, 0, 1.5]) { rod(g, [x - .14, 1, 0], [x + .14, 1, 0], .64, INK, 8); g.cone(x, 1.4, 0, .1, .1, .9, 5, INK).cone(x, 2.25, 0, .55, .55, .12, 9, a); } g.box(3.4, 0, .4, .7, 1.7, .6, H(0xe9e6dd)).box(3.4, 1, .72, .4, .4, .05, H(0xffd070), 1); },
     spezzone(g, r) { const c = r() < .6 ? H(0x7d9cc6) : H(0xd9a441); for (const x of r() < .5 ? [-1.1, 1.1] : [0]) { rod(g, [x, .95, -2.8], [x, .95, 2.8], 1, c, 10); for (const z of [-2.82, 2.82]) disco(g, x, .95, z, .82, 10, INK); for (const z of [-2.6, 2.6]) rod(g, [x, .95, z - .1], [x, .95, z + .1], 1.1, Q.shade(c, .8), 10); } },
-    contenitore(g, r) { container(g, 0, pick([H(0x2f6fb0), H(0x5f7ea8), H(0xe2703a)], r)); },
+    /* container lungo x, per il cantiere: telaio, lamiera grecata, tetto nervato, porte con aste dal lato +x */
+    contenitore(g, r) {
+      const c = pick([H(0x2f6fb0), H(0x5f7ea8), H(0xe2703a)], r), d = Q.shade(c, .72), b = Q.shade(c, .86), u = Q.shade(c, 1.1), X = 6.02, Z = 1.16;
+      g.box(0, .12, 0, 11.9, 2.38, 2.24, b, 0, c).box(0, 0, 0, 12.2, .2, 2.4, d); for (const s of [-1, 1]) g.box(0, 2.42, s * Z, 12.1, .18, .14, d).box(s * X, 2.42, 0, .16, .18, 2.3, d);
+      for (const s of [-1, 1]) for (const v of [-1, 1]) { g.box(s * X, .1, v * Z, .18, 2.4, .17, d); for (const y of [0, 2.42]) g.box(s * X, y, v * Z, .3, .22, .3, H(0xb9bcc0)); }
+      for (let i = 0; i < 15; i++) for (const v of [-1, 1]) g.box(-5.4 + i * .772, .24, v * 1.14, .4, 2.14, .12, c); /* greche */
+      for (let i = 0; i < 11; i++) g.box(-5.4 + i * 1.08, 2.48, 0, .55, .07, 2.08, u);
+      for (const v of [-1, 1]) { g.box(-3.1, 1.15, v * 1.21, 2.9, .85, .05, WHITE).box(-3.1, 1.3, v * 1.235, 2.5, .16, .04, d).box(-3.1, 1.6, v * 1.235, 2.5, .2, .04, c).box(4.5, 2.02, v * 1.21, 1.3, .2, .05, WHITE); for (let i = 0; i < 2; i++) g.box(-4.5 + r() * 9, .22, v * 1.215, .3 + r() * .6, .25 + r() * .4, .05, RUST); }
+      for (const v of [-1, 1]) { g.box(6.03, .25, v * .55, .12, 2.1, 1, c); for (const q of [.24, .84]) { g.box(6.13, .2, v * q, .07, 2.2, .07, H(0xc9ccd0)); for (const y of [.3, 2.2]) g.box(6.12, y, v * q, .1, .12, .18, STEEL); } g.box(6.17, 1.05, v * .5, .05, .09, .5, H(0xc9ccd0)); for (const y of [.45, 1.2, 1.95]) g.box(6.1, y, v * 1.07, .1, .2, .1, STEEL); }
+      g.box(6.11, 1.55, .55, .04, .45, .4, WHITE); for (let i = 0; i < 3; i++) g.box(-4 + r() * 8, 2.545, (r() - .5) * 1.2, .5 + r() * .7, .02, .3 + r() * .4, RUST);
+    },
     alberoSecco(g, r) { const c = H(0x6b4c3a), h = 2.6 + r() * 1.2, a0 = r() * 6; rod(g, [0, -.3, 0], [.2, h * .6, .1], .24, c, 5, false, .17); rod(g, [.2, h * .6, .1], [0, h, .3], .17, c, 5, false, .1); for (let i = 0; i < 5; i++) { const a = a0 + i * 1.3, y = h * (.45 + i * .12), l = 1.5 - i * .14, m = [Math.cos(a) * l * .6 + .1, y + .5, Math.sin(a) * l * .6 + .15]; rod(g, [.12, y, .12], m, .1, c, 4, false, .07); rod(g, m, [Math.cos(a + .35) * l, y + 1.35, Math.sin(a + .35) * l], .07, c, 3, true, .01); rod(g, m, [Math.cos(a - .5) * l * 1.1, y + .9, Math.sin(a - .5) * l * 1.1], .06, c, 3, true, .01); } },
     /* pino morto: fusto dritto e giri di rami corti, piu' lunghi in basso */
     pinoSecco(g, r) {
@@ -330,16 +347,37 @@
     tronco(g, r) { const c = pick([H(0x7a5a3f), H(0x6b4c3a)], r), R = .52, l = 2.7; rod(g, [0, R - .08, -l], [.1, R - .08, l], R, c, 8, false, R * .86); disco(g, .1, R - .08, l + .01, R * .86, 8, H(0xd9b67e)); rod(g, [0, R - .08, -l], [0, R - .08, -l - .02], R * .98, H(0xd9b67e), 8); for (const [z, s] of [[-1.3, 1], [.5, -1], [1.5, 1]]) rod(g, [s * .3, .7, z], [s * 1, 1.15 + r() * .3, z + .35], .11, c, 5, true, .07); },
     /* ramo caduto, disteso lungo z, senza foglie */
     ramo(g, r) { const c = pick([H(0x7d6350), H(0x6b4c3a)], r), b = [.25, .2, 0], e = [-.1, .3, 2.5]; rod(g, [0, .14, -2.4], b, .2, c, 5, true, .15); rod(g, b, e, .15, c, 5, true, .05); for (const [z, s] of [[-1.3, 1], [-.3, -1], [.7, 1], [1.5, -1]]) { const m = [s * (.8 + r() * .3), .3 + r() * .3, z + .8]; rod(g, [.1, .17, z], m, .09, c, 4, false, .05); rod(g, m, [m[0] + s * .5, m[1] + .25, m[2] + .55], .05, c, 3, false, .01); rod(g, m, [m[0] + s * .1, m[1] - .1, m[2] + .7], .04, c, 3, false, .01); } },
-    /* tre rami caduti uno accanto all'altro */
-    rametti(g, r) { const c = [H(0x7d6350), H(0x6b4c3a), H(0x8a6f5a)]; for (let i = 0; i < 3; i++) { const x = (i - 1) * 1.25, d = (r() - .5) * .5, k = c[i]; rod(g, [x - d, .11, -1.6], [x + d, .13, 1.6], .16, k, 5, true, .07); for (const [z, s] of [[-.5, 1], [.4, -1]]) { const e = [x + s * .6, .3 + r() * .25, z + .75]; rod(g, [x, .13, z], e, .07, k, 3, false, .03); rod(g, e, [e[0] + s * .1, e[1] + .1, e[2] + .5], .035, k, 3, false, .01); } } },
+    /* ramo grosso mezzo affondato nella sabbia, lungo z: un capo e il centro sono coperti */
+    ramoSepolto(g, r) {
+      const c = H(0x7a5f4a), A = H(0xe9c9a0), B = H(0xdfb98d), P = [[-.1, -.7, -3.2], [0, -.16, -2.1], [.2, .4, -.4], [-.05, .14, 1.2], [.15, .5, 3.2]];
+      for (let i = 0; i < 4; i++) rod(g, P[i], P[i + 1], .42 - i * .065, Q.shade(c, i & 1 ? 1 : .93), 7, i === 3, .355 - i * .065);
+      for (const [x, y, z, s, l] of [[.1, .35, -.5, 1, 1.3], [.1, .3, .2, -1, 1.1], [.05, .35, 1.8, 1, .9], [.05, .35, 2, -1, .8]]) { const m = [x + s * l * .7, y + .2 + r() * .2, z + l * .75]; rod(g, [x, y, z], m, .14, c, 5, false, .08); rod(g, m, [m[0] + s * .35, m[1] + .15, m[2] + .6], .07, c, 4, false, .01); rod(g, m, [m[0] + s * .5, m[1] + .02, m[2] + .15], .05, c, 4, false, .01); }
+      for (const [x, z, a, h, k] of [[-.1, -2.5, 1.8, .6, A], [.8, -1, 1.5, .2, A], [-.8, -.8, 1.5, .22, A], [0, 1.15, 1.35, .3, A], [.7, .5, 1.2, .15, B]]) g.cone(x, -.12, z, a, a * .55, h * .6 + .12, 11, Q.shade(k, 1.05), 0, k).cone(x, h * .6, z, a * .55, a * .12, h * .4, 11, k, 0, Q.shade(k, 1.03));
+    },
     /* tronchi impilati a piramide, lungo z, tra due coppie di paletti */
-    catasta(g, r) { const R = .56, T = [H(0x7a5a3f), H(0x6b4c3a), H(0x866548)]; for (let y = 0; y < 4; y++) for (let i = 0; i < 4 - y; i++) { const x = (i - (3 - y) / 2) * R * 2.02, h = R - .06 + y * R * 1.75, d = (r() - .5) * .5, q = R * (.9 + r() * .1); rod(g, [x, h, d - 4.2], [x, h, d + 4.2], q, pick(T, r), 8, false); for (const s of [-1, 1]) { rod(g, [x, h, d + s * 4.2], [x, h, d + s * 4.23], q * .97, H(0xd9b67e), 8); rod(g, [x, h, d + s * 4.23], [x, h, d + s * 4.25], q * .5, H(0xc79d63), 6); } } for (const s of [-1, 1]) for (const z of [-2.6, 2.6]) rod(g, [s * R * 4.5, -.4, z], [s * R * 4.3, 1.5, z], .13, WOOD, 5); },
+    catasta(g, r) { const R = .66, T = [H(0x7a5a3f), H(0x6b4c3a), H(0x866548)]; for (let y = 0; y < 4; y++) for (let i = 0; i < 4 - y; i++) { const x = (i - (3 - y) / 2) * R * 2.02, h = R - .06 + y * R * 1.75, d = (r() - .5) * .5, q = R * (.9 + r() * .1); rod(g, [x, h, d - 4.2], [x, h, d + 4.2], q, pick(T, r), 8, false); for (const s of [-1, 1]) { rod(g, [x, h, d + s * 4.2], [x, h, d + s * 4.23], q * .97, H(0xd9b67e), 8); rod(g, [x, h, d + s * 4.23], [x, h, d + s * 4.25], q * .5, H(0xc79d63), 6); } } for (const s of [-1, 1]) for (const z of [-2.6, 2.6]) rod(g, [s * R * 4.5, -.4, z], [s * R * 4.3, 1.5, z], .13, WOOD, 5); },
     /* come tubi, ma con tubi piu' larghi */
-    tubiGrossi(g, r) { const c = pick([H(0x4f7f9a), H(0xb5b9bc), H(0xc9a24a)], r), R = .69; for (let y = 0; y < 3; y++) for (let i = 0; i < 4 - y; i++) { const x = (i - (3 - y) / 2) * R * 2.06, h = R + y * R * 1.77; rod(g, [x, h, -3.5], [x, h, 3.5], R, c, 10, false); for (const s of [-1, 1]) { rod(g, [x, h, s * 3.3], [x, h, s * 3.52], R * 1.05, Q.shade(c, .8), 10); disco(g, x, h, s * 3.54, R * .8, 10, INK); if (s < 0) for (let k = 0; k < 10; k++) { const a = k / 10 * PI2, b = (k + 1) / 10 * PI2; g.tri([x, h, -3.55], [x + Math.cos(b) * R * .8, h + Math.sin(b) * R * .8, -3.55], [x + Math.cos(a) * R * .8, h + Math.sin(a) * R * .8, -3.55], INK); } } } },
+    tubiGrossi(g, r) { const c = pick([H(0x4f7f9a), H(0xb5b9bc), H(0xc9a24a)], r), R = .69; for (let y = 0; y < 4; y++) for (let i = 0; i < 4 - y; i++) { const x = (i - (3 - y) / 2) * R * 2.06, h = R + y * R * 1.77; rod(g, [x, h, -3.5], [x, h, 3.5], R, c, 10, false); for (const s of [-1, 1]) { rod(g, [x, h, s * 3.3], [x, h, s * 3.52], R * 1.05, Q.shade(c, .8), 10); disco(g, x, h, s * 3.54, R * .8, 10, INK); if (s < 0) for (let k = 0; k < 10; k++) { const a = k / 10 * PI2, b = (k + 1) / 10 * PI2; g.tri([x, h, -3.55], [x + Math.cos(b) * R * .8, h + Math.sin(b) * R * .8, -3.55], [x + Math.cos(a) * R * .8, h + Math.sin(a) * R * .8, -3.55], INK); } } } },
     /* magazzino piccolo in lamiera, portone verso +z */
     magazzinetto(g, r) {
-      const c = pick([H(0xc9ccca), H(0xd3c6ac), H(0x9fb4bf)], r), t = H(0x68788a); g.box(0, -.5, 0, 7, 4.7, 8.4, c, 0, t); gable(g, 4.1, 7.8, 9, 1.5, t); for (let i = 0; i < 5; i++) for (const s of [-1, 1]) g.box(s * 3.52, 0, -3.3 + i * 1.65, .1, 4, .16, Q.shade(c, .82));
-      g.box(-.7, 0, 4.2, 3.8, 3.3, .14, H(0x49545f)); for (let i = 1; i < 5; i++) g.box(-.7, i * .64, 4.28, 3.8, .07, .06, H(0x6b7782)); g.box(-.7, 3.45, 4.24, 4.3, .4, .2, H(0xe2703a)); g.box(2.4, 0, 4.22, 1, 2.1, .1, H(0x2f6f8f)); g.box(2.4, 2.4, 4.3, .5, .25, .3, H(0xffe2a0), 1); for (const [x, y] of [[2.6, 0], [1.5, 0]]) g.box(x + 1.6, y, 3.2 - x * .5, .9, .8, .9, WOOD);
+      const c = pick([H(0xc9ccca), H(0xd3c6ac), H(0x9fb4bf)], r), t = pick([H(0x68788a), H(0x8a5a48)], r), t1 = Q.shade(t, 1.16), a = H(0xe2703a), CEM = H(0xb7aa98), B = H(0xf4efe6), L = H(0xbfe0ee);
+      g.box(0, -.6, 0, 7.5, .85, 8.9, CEM).box(0, .2, 0, 7, 4, 8.4, Q.shade(c, .9), 0, t); gable(g, 4.1, 7.8, 9.1, 1.5, t);
+      const falda = (s, u0, u1, z0, z1, col, dy, k = 0) => { const P = (u, z) => [s * u * 3.9, 5.6 - 1.5 * u + dy, z], q = [P(u0, z1), P(u1, z1), P(u1, z0), P(u0, z0)]; if (s < 0) q.reverse(); g.quad(...q, col, k); };
+      for (const s of [-1, 1]) {
+        for (let i = 0; i < 11; i++) g.box(s * 3.51, .25, -3.9 + i * .78, .12, 3.85, .36, c); /* lamiera grecata */
+        for (let i = 0; i < 10; i++) rod(g, [s * .1, 5.63, -4.4 + i * .978], [s * 3.94, 4.15, -4.4 + i * .978], .06, t1, 4, false); /* giunti del tetto */
+        for (const z of [-2.44, 1.47]) { falda(s, .2, .72, z - .62, z + .62, B, .1); falda(s, .24, .68, z - .5, z + .5, L, .13); } /* lucernari */
+        g.box(s * 3.96, 3.95, 0, .2, .18, 9.1, B); for (const z of [-4.3, 4.3]) rod(g, [s * 3.84, .1, z], [s * 3.84, 4, z], .09, B, 5, false); /* gronde e pluviali */
+        for (const z of [-2.3, 0, 2.3]) { g.box(s * 3.55, 1.95, z, .14, 1.25, 1.5, B).box(s * 3.6, 2.07, z, .1, 1, 1.25, GLASS).box(s * 3.63, 2.07, z, .1, 1, .08, B).box(s * 3.63, 2.53, z, .1, .08, 1.25, B).box(s * 3.66, 1.85, z, .3, .09, 1.6, CEM); }
+      }
+      g.box(0, 5.54, 0, .6, .16, 9.15, t1); for (const z of [-3.1, 0, 3.1]) g.cone(0, 5.6, z, .26, .26, .45, 8, STEEL).cone(0, 6.02, z, .46, .5, .2, 8, H(0xb9bcc0)).cone(0, 6.22, z, .5, .1, .25, 8, H(0xd5d8da));
+      for (let i = 0; i < 8; i++) g.box(-3.1 + i * .886, .25, -4.21, .42, 3.85, .12, c); g.box(1.6, .2, -4.3, 1.1, 2.2, .12, H(0x2f6f8f)).box(-1.4, 1.1, -4.55, 1.3, 1.1, .7, H(0xd5d8da)).box(-1.4, 1.25, -4.92, .9, .8, .05, INK); rod(g, [-2.7, .2, -4.45], [-2.7, 6.1, -4.45], .17, STEEL, 7); g.cone(-2.7, 6.1, -4.45, .3, .1, .22, 7, INK);
+      for (const z of [-4.56, 4.56]) for (let i = 0; i < 4; i++) g.box(0, 4.35 + i * .2, z, 1.1 - i * .14, .1, .1, INK); /* griglie nel timpano */
+      g.box(-.7, .1, 4.2, 4.3, 3.5, .16, a).box(-.7, .1, 4.25, 3.8, 3.2, .16, H(0x59656f)); for (let i = 0; i < 10; i++) g.box(-.7, .2 + i * .31, 4.34, 3.8, .09, .08, i & 1 ? H(0x7b8790) : H(0x6b7782)); g.box(-.7, .1, 4.36, 3.8, .16, .1, H(0xf6bf2a)).box(-.7, .9, 4.4, .5, .08, .08, INK);
+      g.box(-.7, 3.66, 4.28, 3.4, .5, .12, B).box(-.7, 3.8, 4.35, 2.8, .2, .05, a); for (const x of [-2.2, .8]) { g.box(x, 3.5, 4.55, .12, .1, .6, INK).box(x, 3.3, 4.85, .4, .2, .3, H(0xffe2a0), 1); }
+      g.box(2.5, .2, 4.24, 1.2, 2.3, .12, B).box(2.5, .2, 4.3, .98, 2.15, .1, H(0x2f6f8f)).box(2.5, 1.45, 4.36, .6, .6, .05, GLASS).box(2.85, 1.15, 4.38, .1, .1, .12, B).box(2.5, 2.6, 4.6, 1.5, .1, .8, t1).box(2.5, -.1, 4.75, 1.4, .25, .7, CEM);
+      for (const x of [-3.1, 1.6]) { rod(g, [x, -.1, 4.95], [x, 1, 4.95], .15, H(0xf6bf2a), 7); rod(g, [x, .45, 4.95], [x, .68, 4.95], .16, INK, 7, false); } /* paletti salvaportone */
+      for (let i = 0; i < 4; i++) g.box(4.35, i * .17, 1, 1.15, .09, 1.15, i & 1 ? H(0xa8825a) : WOOD); g.box(4.3, .68, 1, .85, .75, .85, H(0xc79d63)).box(4.3, .68, 1, .9, .12, .9, WOOD); for (const [z, q] of [[-.4, H(0x2f77a8)], [-1.35, RUST]]) { g.cone(4.2, -.1, z, .4, .4, 1.15, 9, q, 0, Q.shade(q, 1.15)); for (const y of [.25, .7]) g.cone(4.2, y, z, .43, .43, .07, 9, Q.shade(q, .75)); }
     },
     sasso(g, r) { S.roccia(g, r, pick([H(0xd2a47c), H(0xc48f68), H(0xdcb48c)], r)); },
     rupe(g, r) { const c = [H(0xc78f62), H(0xdcae84), H(0xbd8258), H(0xe6bf96)], o = r() * 6, h = [2.2, 1.3, 1.9, 1.2], s = [8.4, 7.2, 6.8, 5.4, 5]; let y = -1; for (let i = 0; i < 4; i++) { g.cone(0, y, 0, s[i], s[i + 1], h[i], 8, c[i], 0, i === 3 ? H(0xf0d3ab) : null, o); y += h[i]; } for (let i = 0; i < 4; i++) { const a = r() * 6.3, k = .8 + r(); g.cone(Math.cos(a) * 7.6, -.5, Math.sin(a) * 7.6, k * 1.3, k * .5, k * 1.4, 6, c[i]); } },
@@ -387,8 +425,8 @@
     giro: { r: 11, h: 3 },    magazzino: { r: 16, h: 8.5, b: [8, 13] }, camion: { r: 6.5, h: 3.6, b: [1.25, 7] }, muletto: { r: 2, h: 2.3, b: [.7, 1.5] }, pallet: { r: 2.4, h: 1.9, b: [2.2, .65] }, faroTorre: { r: 1.2, h: 16, c: .7 }, bitta: { r: .7, h: .8, c: .5 }, coni: { r: 2, h: .8 },
     mesa: { r: 18, h: 14, c: 16 }, guglia: { r: 4, h: 12, c: 3 }, roccia: { r: 2.2, h: 1.8, c: 1.4 }, cactus: { r: 1.5, h: 4.4, c: .5 }, arbusto: { r: 1.1, h: .9 }, stazione: { r: 14, h: 7, b: [7.4, 9] }, relitto: { r: 2.6, h: 1.5, b: [.95, 2.1] }, ossa: { r: 2.8, h: 1.2 }, cartello: { r: 2.5, h: 3.6, b: [2.3, .2] },
     sfera: { r: 5.4, h: 8.8, c: 4 }, colonna: { r: 4, h: 13, c: 2.7 }, compressori: { r: 11, h: 8.6, b: [8.6, 4.6] }, fiaccola: { r: 2.4, h: 13, c: 1.7 }, valvole: { r: 3.8, h: 2.4, b: [3.6, 1.1] }, spezzone: { r: 3.5, h: 2, b: [2.2, 2.9] },
-    contenitore: { r: 6.6, h: 2.7, b: [6.2, 1.3] }, alberoSecco: { r: 1.8, h: 4.6, c: .4 }, pinoSecco: { r: 1.7, h: 4.6, c: .45 }, alberoRami: { r: 1.9, h: 4.6, c: .5 }, tronco: { r: 2.5, h: 1, b: [.5, 2.7] }, ramo: { r: 2, h: .6 }, rametti: { r: 1.9, h: .6 },
-    catasta: { r: 4.6, h: 3.6, b: [2.5, 4.3] }, tubiGrossi: { r: 4.2, h: 3.9, b: [2.9, 3.6] }, magazzinetto: { r: 5.6, h: 5.6, b: [3.6, 4.3] }, sasso: { r: 2.2, h: 1.8, c: 1.4 }, rupe: { r: 9.6, h: 5.8, c: 8 },
+    contenitore: { r: 6.6, h: 2.7, b: [6.2, 1.3] }, alberoSecco: { r: 1.8, h: 4.6, c: .4 }, pinoSecco: { r: 1.7, h: 4.6, c: .45 }, alberoRami: { r: 1.9, h: 4.6, c: .5 }, tronco: { r: 2.5, h: 1, b: [.5, 2.7] }, ramo: { r: 2, h: .6 }, ramoSepolto: { r: 2.4, h: .7 },
+    catasta: { r: 4.8, h: 4.8, b: [2.9, 4.3] }, tubiGrossi: { r: 4.2, h: 5, b: [2.9, 3.6] }, magazzinetto: { r: 5.6, h: 5.6, b: [3.6, 4.3] }, sasso: { r: 2.2, h: 1.8, c: 1.4 }, rupe: { r: 9.6, h: 5.8, c: 8 },
     granaio: { r: 11, h: 11, b: [6.2, 8.8] }, silo: { r: 2.6, h: 11.7, c: 2.4 }, stalla: { r: 10.5, h: 6, b: [4.7, 9.2] }, trattore: { r: 4, h: 2.8, b: [1.2, 3.8] }, balla: { r: 1.5, h: 1.9, c: 1 }, balle: { r: 3.3, h: 2.1, b: [3.1, .7] }, albero: { r: 2.8, h: 6.2, c: .6 }, cespuglio: { r: 1.2, h: 1.4 }, mucca: { r: 1.4, h: 1.8, c: .7 }, steccato: { r: 5.5, h: 1.1 }, spaventapasseri: { r: 1, h: 2.4 }, girasoli: { r: 1.8, h: 1.6 }
   };
   /* near = lungo la pista, far = sul resto del terreno: [nome, peso]; one = pezzi unici [nome, frazione del giro] */
@@ -724,7 +762,7 @@
     };
 
     /* oggetti del disegno: nel punto segnato o, se li' non ci stanno (bordo strada, vuoto, acqua), nel posto libero piu' vicino */
-    const segnati = [], mezzi = {};
+    const segnati = [], mezzi = {}, spazioGru = o => { for (const a of [-1.05, -.5, 0, .5, 1.05]) placed.push([o.x + Math.sin(o.yaw + Math.PI + a) * 8.6, o.z + Math.cos(o.yaw + Math.PI + a) * 8.6, 3.6]); }; /* dove passa il tubo appeso */
     if (D.oggetti) {
       const piedi = []; for (const c of D.ponti) { const q = at(c[0] * L), a = q.th + Math.PI / 2 + c[1]; for (const s of [-1, 1]) { let u = 0; while (edge(q.x + Math.sin(a) * u, q.z + Math.cos(a) * u) < 4.6 && Math.abs(u) < 40) u += s * .5; piedi.push([q.x + Math.sin(a) * u, q.z + Math.cos(a) * u, 2.4]); } } /* dove poggiano le condotte che scavalcano */
       for (const s of [-1, 1]) { const q = pos(0, s * (W + 4.2)); piedi.push([q[0], q[2], .8]); } /* e il portale */
@@ -737,7 +775,7 @@
           if (!free(x, z, e.r) || piedi.some(q => Math.hypot(q[0] - x, q[1] - z) < e.r + q[2]) || pond && pondD(x, z) < 11.5 || !fits(n, x, z, yaw)) continue;
           put(n, x, z, yaw); segnati.push({ n, x, z, via: d }); (mezzi[n] = mezzi[n] || []).push(last); ok = true;
         }
-        const m = { escavatore: [.95, 6, 7], autogru: [0, 8, 5] }[n]; if (ok && m) { const h = yaw + Math.PI + m[0]; placed.push([last.x + Math.sin(h) * m[1], last.z + Math.cos(h) * m[1], m[2]]); } /* spazio per il braccio */
+        if (ok && n === 'escavatore') placed.push([last.x + Math.sin(yaw + Math.PI + .95) * 6, last.z + Math.cos(yaw + Math.PI + .95) * 6, 7]); if (ok && n === 'autogru') spazioGru(last); /* spazio per il braccio */
         if (!ok) console.warn('Gasdotto: nessun posto per ' + n + ' ' + o[1] + ',' + o[2]);
       }
     }
@@ -791,7 +829,7 @@
           for (const v of [-1.9, 1.9]) { rod(g, P(u, gy - .4, v), P(u, Y - R * .6, v * .22), .15, STEEL, 4); rod(g, P(u, gy + 2.6, v * .68), P(u, gy + 2.6, 0), .1, STEEL, 4); } g.at(F0[0], gy - .5, F0[2], a).box(0, 0, 0, 5, .75, 1.9, CEM); g.m = null;
           let v = u, y = y0; const nuovi = [[F0[0], F0[2], 2.6]];
           for (let k = 0; k * 4 < len; k++) {
-            const w = v + s * 4, c = P(w, 0), m = P((v + w) / 2, 0); if (ed(w) < 5.4 || pitD(c[0], c[2]) < 4 || !libero(m[0], m[2], 1.6) || c[0] < bounds.minX + 8 || c[2] < bounds.minZ + 8 || c[0] > bounds.maxX - 8 || c[2] > bounds.maxZ - 8 || pond && pondD(m[0], m[2]) < 13) break;
+            const w = v + s * 4, c = P(w, 0), m = P((v + w) / 2, 0); if (ed(w) < 5.4 || pitD(c[0], c[2]) < 4 || !libero(m[0], m[2], 2.4) || c[0] < bounds.minX + 8 || c[2] < bounds.minZ + 8 || c[0] > bounds.maxX - 8 || c[2] > bounds.maxZ - 8 || pond && pondD(m[0], m[2]) < 13) break;
             const y1 = G0(w) + 1.1, A = P(v, y), B = P(w, y1), h = cell(m[0], m[2]); rod(h, A, B, R, Q.shade(col, k & 1 ? 1 : .96), 9, false); if (k & 1) flangia(h, A, B, R, .96); if (k % 2 === 0) { h.at(m[0], ground(m[0], m[2]) - .5, m[2], a).box(0, 0, 0, R * 2.4, 1.1, .8, CEM); h.m = null; }
             solidBox(m[0], m[2], R + .1, 2.1, a); nuovi.push([m[0], m[2], 2.6]); v = w; y = y1;
           }
@@ -840,9 +878,29 @@
       const trave = SAND || GAS ? parte(g => { g.box(0, -.2, .2, .5, .6, 7, ROSSO); rod(g, [0, -.9, 3.6], [0, .9, 3.6], .34, ROSSO, 6); rod(g, [0, -.6, 3.8], [0, -3, 3.8], .05, STEEL, 3); g.box(0, -.5, -3.1, 1, 1.1, .9, INK); }) : null;
       const pompaPetrolio = fr => { if (mark('pozzoPetrolio', fr)) { const o = last; anima(o.x, o.z, 7, trave, t => M.mul(M.trs(o.x, o.y + 4.2, o.z, o.yaw), M.trs(0, 0, 0, 0, .3 * Math.sin(t * 1.5 + fr * 30)))); } };
       if (GAS) {
-        const casa = parte(g => { g.box(0, 0, -.5, 2.7, 1.2, 3.4, CANTIERE).box(0, .1, -2.2, 2.7, 1.1, .7, INK).box(-.8, 1.2, .3, 1.1, 1.3, 1.5, GLASS).box(-.8, 2.5, .3, 1.2, .14, 1.6, CANTIERE).box(.7, 1.2, -1, .9, .4, 1.2, INK); });
-        const faiBraccio = (m, l) => parte(g => { rod(g, [.35, 0, 0], [.35, m * .42, m], .3, CANTIERE, 4); rod(g, [.35, m * .42, m], [.35, .3, l], .26, CANTIERE, 4); rod(g, [.35, -.2, .5], [.35, m * .35, m * .92], .1, STEEL, 5); });
-        const braccio = faiBraccio(2.6, 5), lungo = D.oggetti ? faiBraccio(3.9, 7.6) : null, avam = parte(g => { rod(g, [.35, 0, -.4], [.35, 0, 2.6], .2, CANTIERE, 4); g.box(.35, -.75, 2.5, 1.3, 1, .9, INK).box(.35, -.75, 3, 1.3, .2, .3, STEEL); });
+        /* cabina: vetri, montanti, tetto, lampeggiante; x,y,z = centro in basso */
+        const cabina = (g, x, y, z, w, h, l, c) => { g.box(x, y, z, w - .08, h, l - .08, GLASS).box(x, y, z, w, h * .3, l, c).box(x, y + h, z, w + .14, .14, l + .2, c).box(x, y + h + .14, z - l * .15, w * .6, .06, l * .4, Q.shade(c, .8)); for (const a of [-1, 1]) for (const b of [-1, 1]) g.box(x + a * (w / 2 - .05), y, z + b * (l / 2 - .05), .11, h, .11, c); g.box(x, y + h * .62, z + l / 2, w, .07, .06, c).cone(x + w * .25, y + h + .14, z - l * .2, .13, .1, .24, 6, H(0xff9a2a), 1); for (const a of [-1, 1]) g.box(x + a * (w / 2 + .18), y + h * .66, z + l / 2 - .05, .2, .28, .06, INK); g.box(x, y + h - .1, z + l / 2 + .1, w * .7, .12, .12, H(0xffe2a0), 1); };
+        const corrimano = (g, x, y, z0, z1, c) => { rod(g, [x, y + .5, z0], [x, y + .5, z1], .04, c, 4, false); for (let i = 0; i < 4; i++) { const z = Q.lerp(z0, z1, i / 3); rod(g, [x, y, z], [x, y + .5, z], .035, c, 4, false); } };
+        const pistone = (g, a, b, R) => { const m = [0, 1, 2].map(i => Q.lerp(a[i], b[i], .58)); rod(g, a, m, R, H(0x33363d), 7); rod(g, m, b, R * .55, H(0xd5d8da), 6); };
+        const perno = (g, x, y, z, w, R) => rod(g, [x - w, y, z], [x + w, y, z], R, H(0x33363d), 8);
+        const casa = parte(g => {
+          const c = CANTIERE, d = Q.shade(c, .8); g.box(0, 0, -.45, 2.7, .3, 3.5, INK).box(0, .25, -.9, 2.66, .85, 2.5, c).box(.72, .25, .75, 1.2, .5, 1, c).frus(0, 1.1, -1.15, 2.6, 1.9, 2.3, 1.6, .34, c);
+          g.frus(0, .1, -2.35, 2.72, .7, 2.5, .5, 1.25, H(0x3a3d44)); for (let i = 0; i < 5; i++) g.box(-1.08 + i * .54, .35, -2.73, .26, .5, .06, i & 1 ? INK : H(0xf6bf2a));
+          for (const s of [-1, 1]) { for (let i = 0; i < 5; i++) g.box(s * 1.34, .5 + i * .1, -1.35, .05, .05, 1, INK); g.box(s * 1.34, .33, -.1, .04, .14, 1.3, WHITE); }
+          for (let i = 0; i < 5; i++) g.box(.35, 1.43, -1.7 + i * .2, 1, .05, .1, INK); g.box(-.6, 1.43, -1.5, .7, .08, .7, d); rod(g, [-.95, 1.3, -1.85], [-.95, 2.05, -1.85], .1, H(0x33363d), 7); g.cone(-.95, 2.03, -1.85, .14, .1, .1, 7, INK);
+          cabina(g, -.78, .3, .55, 1.12, 2.15, 1.6, c); corrimano(g, 1.25, .72, .3, 1.2, INK); corrimano(g, 1.2, 1.4, -1.9, -.5, INK); perno(g, .35, .8, 1.1, .5, .2); for (const s of [0, .7]) g.box(s, .35, 1.15, .12, .75, .6, d); g.box(-1.5, -.15, .6, .3, .08, .7, STEEL);
+        });
+        const faiBraccio = (m, l) => parte(g => {
+          const c = CANTIERE, k = m * .42; rod(g, [.35, 0, 0], [.35, k, m], .25, c, 4, true, .4); rod(g, [.35, k, m], [.35, .3, l], .4, Q.shade(c, .97), 4, true, .22);
+          perno(g, .35, 0, 0, .42, .2); perno(g, .35, k, m, .44, .2); perno(g, .35, .3, l, .4, .19); for (const s of [-1, 1]) { pistone(g, [.35 + s * .42, -.35, .45], [.35 + s * .42, k * .86, m * .93], .15); g.box(.35 + s * .33, Q.lerp(k, .3, .45), Q.lerp(m, l, .42), .03, .16, .9, WHITE); rod(g, [.35 + s * .12, k + .42, m], [.35 + s * .12, .55, l - .1], .045, INK, 4, false); }
+          pistone(g, [.35, k + .55, m + .1], [.35, .95, l - .15], .17); g.box(.35, k + .3, m, .3, .4, .35, c).box(.35, k * .5 + .3, m * .5, .24, .16, .3, H(0xffe2a0), 1);
+        });
+        const braccio = faiBraccio(2.6, 5), lungo = D.oggetti ? faiBraccio(3.9, 7.6) : null, avam = parte(g => {
+          const c = CANTIERE, F = H(0x4a4d54); rod(g, [.35, .1, -.6], [.35, 0, 2.5], .27, c, 4, true, .17); perno(g, .35, .15, -.5, .34, .14); perno(g, .35, 0, 2.45, .5, .15); pistone(g, [.35, .5, -.1], [.35, .32, 2], .13); for (const s of [-.24, .24]) rod(g, [.35 + s, .32, 2], [.35 + s, -.35, 2.95], .07, STEEL, 5);
+          /* benna: schiena curva, fianchi, denti */
+          const P = [[-.05, 2.35], [-.5, 2.2], [-.95, 2.35], [-1.15, 2.75], [-1.1, 3.25]]; for (let i = 0; i < 4; i++) { const [y0, z0] = P[i], [y1, z1] = P[i + 1]; for (const e of [0, .09]) { const q = [[-.4, y0, z0 + e], [1.1, y0, z0 + e], [1.1, y1, z1 + e], [-.4, y1, z1 + e]]; g.quad(...q, i & 1 ? F : INK); g.quad(...q.reverse(), i & 1 ? F : INK); } }
+          for (const x of [-.4, 1.1]) for (let i = 0; i < 4; i++) { const a = [x, P[i][0], P[i][1]], b = [x, P[i + 1][0], P[i + 1][1]], o = [x, -.1, 3]; g.tri(a, b, o, STEEL).tri(b, a, o, STEEL); } for (let i = 0; i < 5; i++) g.box(-.3 + i * .325, -1.2, 3.35, .15, .13, .36, H(0xd5d8da)); g.cone(.35, -.95, 2.8, .55, .3, .5, 7, H(0xb98a5c));
+        });
         const scava = (o, ph, l) => { /* l = lunghezza del braccio */
           const k = cell(o.x, o.z), per = 9, mesh = l > 5 ? lungo : braccio; for (const [a, d] of [[0, l + 1.6], [1.9, l + 1.4]]) { const x = o.x + Math.sin(o.yaw + Math.PI + a) * d, z = o.z + Math.cos(o.yaw + Math.PI + a) * d; if (edge(x, z) > 2) { k.at(x, ground(x, z), z); S.mucchio(k, r); k.m = null; } }
           const moto = t => { const u = ((t + ph) % per) / per, sw = Q.smooth(.32, .48, u) - Q.smooth(.68, .86, u), al = Q.smooth(.2, .34, u) - Q.smooth(.84, .98, u), cu = Q.smooth(.05, .28, u) - Q.smooth(.5, .62, u), B = M.trs(o.x, o.y + 1, o.z, o.yaw + Math.PI + 1.9 * sw); return [B, M.mul(B, M.trs(0, .8, 1.1, 0, -.15 - .45 * al)), -.1 + cu * .75]; };
@@ -851,16 +909,40 @@
         for (const fr of [.144, .476, .655]) if (mark('escavatore', fr, [6, 9, 13, 18])) scava(last, fr * 60, 5);
         for (const o of mezzi.escavatore || []) scava(o, 3, 7.6);
         /* autogru cingolata: la torretta gira e il braccio cala un tubo */
-        const torretta = parte(g => { g.box(0, 0, -.6, 3, 1.7, 4.4, GIALLO).box(0, .2, -3, 3.1, 1.5, .9, INK).box(-1, 1.7, 1, 1.2, 1.4, 1.5, GLASS).box(-1, 3.1, 1, 1.3, .14, 1.6, GIALLO); const A = [.5, .9, 1.4], B = [.5, 11.6, 8.6]; for (const s of [-.42, .42]) for (const h of [-.3, .3]) rod(g, [A[0] + s, A[1] + h, A[2] - h], [B[0] + s * .5, B[1] + h * .5, B[2] - h * .5], .09, GIALLO, 4); for (let i = 0; i < 9; i++) { const u = i / 9, v = (i + 1) / 9, s = i & 1 ? .4 : -.4, p = (t, k) => [A[0] + k * (1 - t * .5), Q.lerp(A[1], B[1], t), Q.lerp(A[2], B[2], t)]; rod(g, p(u, s), p(v, -s), .06, GIALLO, 3, false); } rod(g, [.5, 3, -2.4], B, .05, INK, 3, false); rod(g, [.5, 1.6, -2.4], [.5, 3, -2.4], .12, GIALLO, 4); });
-        const cavo = parte(g => rod(g, [0, -1, 0], [0, 0, 0], .06, INK, 3, false)), carico = parte(g => { rod(g, [-2.6, -1.3, 0], [2.6, -1.3, 0], .6, H(0x7d9cc6), 9); for (const s of [-1, 1]) { rod(g, [s * 1.7, -.8, 0], [0, 0, 0], .05, INK, 3, false); rod(g, [s * 2.6, -1.3, 0], [s * 2.63, -1.3, 0], .46, INK, 9); } });
+        const torretta = parte(g => {
+          const c = GIALLO, d = Q.shade(c, .8), A = [.5, .9, 1.4], B = [.5, 11.6, 8.6], p = (t, k, h) => [A[0] + k * (1 - t * .5), Q.lerp(A[1], B[1], t) + h * (1 - t * .5), Q.lerp(A[2], B[2], t) - h * (1 - t * .5)];
+          g.box(0, 0, -.6, 3, .3, 4.5, INK).box(0, .25, -.9, 2.96, 1.3, 3.7, c).frus(0, 1.55, -1, 2.8, 3.4, 2.5, 3.1, .25, c); for (let i = 0; i < 3; i++) g.box(0, .1 + i * .55, -3.1, 3.3, .48, 1, i & 1 ? H(0x4a4d54) : H(0x33363d)); for (let i = 0; i < 6; i++) g.box(-1.35 + i * .54, .68, -3.62, .28, .42, .05, i & 1 ? INK : H(0xf6bf2a)); /* zavorre */
+          for (const s of [-1, 1]) { for (let i = 0; i < 6; i++) g.box(s * 1.49, .5 + i * .13, -1.7, .05, .06, 1.3, INK); g.box(s * 1.49, .4, .1, .04, .22, 1.5, WHITE); g.box(s * 1.68, .2, -.7, .4, .08, 3.6, STEEL); corrimano(g, s * 1.84, .28, -2.4, 1, INK); }
+          for (let i = 0; i < 6; i++) g.box(-.6, 1.8, -2.1 + i * .22, 1.1, .05, .12, INK); rod(g, [-1.1, 1.7, -2.3], [-1.1, 2.6, -2.3], .11, H(0x33363d), 7); perno(g, .5, 1.95, -.6, .6, .36); for (const s of [-.62, .62]) g.cone(.5 + s, 1.95, -.6, 0, 0, .01, 3, INK).box(.5 + s, 1.7, -.6, .1, .7, .8, d); /* argano */
+          cabina(g, -1.02, .5, 1.3, 1.2, 2.1, 1.6, c); perno(g, .5, .9, 1.35, .75, .22);
+          for (const s of [-.42, .42]) for (const h of [-.32, .32]) rod(g, p(0, s, h), p(1, s, h), .1, c, 4);
+          for (let i = 0; i < 10; i++) { const u = i / 10, v = (i + 1) / 10, s = i & 1 ? .42 : -.42, q = i & 1 ? .32 : -.32; for (const h of [-.32, .32]) rod(g, p(u, s, h), p(v, -s, h), .05, d, 3, false); for (const k of [-.42, .42]) rod(g, p(u, k, q), p(v, k, -q), .05, d, 3, false); }
+          for (const h of [-.32, .32]) for (const s of [-.42, .42]) rod(g, p(.9, s, h), p(1, s, h), .12, ROSSO, 4); g.wheel(B[0], B[1], B[2], .42, .14, H(0x33363d), c); g.box(B[0], B[1] + .35, B[2], .2, .25, .2, H(0xff5a3a), 1);
+          for (const s of [-.5, .5]) { rod(g, [.5 + s, 1.6, -2.4], [.5 + s * .6, 4.1, -2.2], .12, c, 4); rod(g, [.5 + s, 1.6, -.9], [.5 + s * .6, 4.1, -2.2], .08, d, 4); rod(g, [.5 + s * .6, 4.1, -2.2], [B[0] + s * .3, B[1], B[2]], .045, INK, 3, false); } perno(g, .5, 4.1, -2.2, .4, .16); rod(g, [.5, 2.2, -.6], B, .04, INK, 3, false);
+        });
+        /* bozzello con uncino, due brache e un tubo grosso: l'origine e' dove finisce il cavo */
+        const cavo = parte(g => { for (const s of [-.14, .14]) rod(g, [s, -1, 0], [s, 0, 0], .05, INK, 3, false); }), carico = parte(g => {
+          const U = H(0xe2452c), T = H(0x7d9cc6), y = -4.75, R = 1.12, l = 3.3;
+          g.box(0, -.85, 0, .75, .85, .5, GIALLO).box(0, -.62, 0, .8, .14, .54, INK).box(0, -.32, 0, .8, .14, .54, INK); for (const z of [-.3, .3]) rod(g, [0, -.42, z - .03], [0, -.42, z + .03], .24, STEEL, 8); rod(g, [0, -1.15, 0], [0, -.85, 0], .2, STEEL, 8);
+          const C = [0, -1.95], q = .66, n = 11, pt = i => { const a = Math.PI / 2 - i / n * Math.PI * 1.24; return [C[0] + Math.cos(a) * q, C[1] + Math.sin(a) * q, 0]; }; rod(g, [0, -1.1, 0], pt(0), .17, U, 7); for (let i = 0; i < n; i++) { const w = k => .17 + .07 * Math.sin(Math.PI * Math.min(1, k / n * 1.25)) - (k > n - 3 ? (k - n + 3) * .045 : 0); rod(g, pt(i), pt(i + 1), w(i), U, 7, true, w(i + 1)); }
+          rod(g, pt(n), [pt(n)[0] - .3, pt(n)[1] + .36, 0], .13, U, 6, true, .02); /* punta dell'uncino */
+          const F = [0, C[1] - q + .15]; for (const s of [-1, 1]) { for (const z of [-1, 1]) rod(g, [F[0], F[1], 0], [s * 1.9, y + .2, z * R * .98], .06, INK, 4, false); rod(g, [s * 1.9 - .12, y, 0], [s * 1.9 + .12, y, 0], R * 1.045, H(0xf6bf2a), 12, false); }
+          rod(g, [-l, y, 0], [l, y, 0], R, T, 12, false); for (const s of [-1, 1]) { rod(g, [s * (l - .28), y, 0], [s * l, y, 0], R * 1.08, Q.shade(T, .8), 12); const N = 12; for (let i = 0; i < N; i++) { const a = i / N * PI2, b = (i + 1) / N * PI2, u = [s * (l + .02), y + Math.cos(a) * R * .88, Math.sin(a) * R * .88], v = [s * (l + .02), y + Math.cos(b) * R * .88, Math.sin(b) * R * .88]; if (s > 0) g.tri([s * (l + .02), y, 0], u, v, INK); else g.tri([s * (l + .02), y, 0], v, u, INK); } }
+        });
         const gru = (o, ph) => {
-          const m = t => { const y = o.yaw + Math.PI + 1.05 * Math.sin(t * .19 + ph), s = Math.sin(y), c = Math.cos(y); return [y, o.x + c * .5 + s * 8.6, o.z - s * .5 + c * 8.6, 5.6 + 3 * Math.sin(t * .43 + ph)]; }, H0 = o.y + 1.2;
+          const m = t => { const y = o.yaw + Math.PI + 1.05 * Math.sin(t * .19 + ph), s = Math.sin(y), c = Math.cos(y); return [y, o.x + c * .5 + s * 8.6, o.z - s * .5 + c * 8.6, 3.1 + 1.9 * Math.sin(t * .43 + ph)]; }, H0 = o.y + 1.2;
           anima(o.x, o.z, 14, torretta, t => M.trs(o.x, H0, o.z, m(t)[0])); anima(o.x, o.z, 14, cavo, t => { const q = m(t); return M.trs(q[1], H0 + 11.6, q[2], 0, 0, 0, 1, q[3], 1); }); anima(o.x, o.z, 14, carico, t => { const q = m(t); return M.trs(q[1], H0 + 11.6 - q[3], q[2], q[0] + .35 * Math.sin(t * .5 + ph)); });
         };
-        for (const fr of [.073, .448, .701]) if (mark('autogru', fr, [6, 9, 13, 17])) gru(last, fr * 50);
+        for (const fr of [.073, .448, .701]) if (mark('autogru', fr, [6, 9, 13, 17])) { spazioGru(last); gru(last, fr * 50); }
         for (const o of mezzi.autogru || []) gru(o, 1);
         for (const fr of [.281, .784]) pompaPetrolio(fr);
-        const ruspa = parte(g => { for (const s of [-1.1, 1.1]) g.box(s, 0, 0, .6, 1, 3.8, INK); g.box(0, .7, .4, 1.7, 1, 2.6, CANTIERE).box(0, 1.6, -.9, 1.6, 1.3, 1.4, GLASS).box(0, 2.9, -.9, 1.8, .14, 1.6, CANTIERE).box(0, 0, 2.7, 3.6, 1.3, .3, STEEL).box(0, 3, -.9, .3, .25, .3, H(0xff9a2a), 1); for (const s of [-1.1, 1.1]) rod(g, [s, .6, .5], [s, .5, 2.6], .12, CANTIERE, 4); });
+        const ruspa = parte(g => {
+          const c = CANTIERE, d = Q.shade(c, .8); for (const s of [-1, 1]) S.cingolo(g, s, 1.15, 1.5, 1, .62); g.box(0, .45, 0, 1.75, .5, 3.4, INK).box(0, .9, .95, 1.5, .95, 1.9, c).frus(0, 1.85, .95, 1.5, 1.9, 1.25, 1.6, .16, c); for (let i = 0; i < 5; i++) { g.box(0, 1.05 + i * .15, 1.92, 1.2, .07, .06, INK); for (const s of [-1, 1]) g.box(s * .76, 1.15, .4 + i * .24, .05, .5, .12, INK); }
+          rod(g, [.4, 1.9, .9], [.4, 2.75, .9], .1, H(0x33363d), 7); g.cone(-.35, 2, .8, .16, .16, .35, 7, INK); cabina(g, 0, 1, -.8, 1.55, 1.9, 1.5, c); for (const s of [-1, 1]) g.box(s * 1.15, 1.05, -.1, .6, .08, 2.9, d);
+          /* lama concava con spigolo, bracci e pistoni; ripper dietro */
+          const P = [[0, 3.05], [.25, 2.82], [.75, 2.72], [1.2, 2.8], [1.5, 2.98]]; for (let i = 0; i < 4; i++) { const [a, z0] = P[i], [b, z1] = P[i + 1]; g.quad([-1.95, a, z0], [1.95, a, z0], [1.95, b, z1], [-1.95, b, z1], i ? c : H(0xd5d8da)).quad([1.95, a, z0 - .14], [-1.95, a, z0 - .14], [-1.95, b, z1 - .14], [1.95, b, z1 - .14], d); } g.box(0, 1.46, 2.9, 3.9, .1, .22, d); for (const s of [-1, 1]) { g.box(s * 1.95, 0, 2.86, .1, 1.5, .5, d); rod(g, [s * 1.6, .45, .2], [s * 1.6, .45, 2.75], .13, c, 4); pistone(g, [s * .6, 1.5, 1.7], [s * .6, .95, 2.7], .1); }
+          g.box(0, .7, -2.05, 1.6, .3, .5, d); for (const x of [-.6, 0, .6]) { g.box(x, .1, -2.2, .16, .9, .25, H(0x33363d)); rod(g, [x, .15, -2.2], [x, -.1, -1.95], .09, STEEL, 4, true, .02); }
+        });
         giro(.313, ruspa, 7, .5); giro(.762, ruspa, 7, .45);
         /* scintille dei saldatori sulle condotte */
         const lampo = parte(g => g.box(0, 0, 0, .5, .5, .5, H(0xdff2ff), 1)); for (const e of D.bordo) for (const f of [Q.lerp(e[0], e[1], .3), Q.lerp(e[0], e[1], .8)]) { const c = row(Math.round(f * N), e[2] * OUT * (W + e[4]), 1.1); anima(c[0], c[2], 4, lampo, t => { const on = Math.sin(t * .9 + f * 90) > 0 && Math.sin(t * 61 + f * 7) * Math.sin(t * 37) > .1; const s = on ? .6 + .7 * Math.abs(Math.sin(t * 83)) : .001; return M.trs(c[0], c[1], c[2], t * 9, 0, 0, s); }); }
